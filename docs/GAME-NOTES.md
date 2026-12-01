@@ -55,15 +55,6 @@ The counters of the game's exploration UI, per region and category (SPEC §4.2):
   other 30 chests (14 in the south-west, 16 in the south-east) belong to NoteIds 1109 and 1110, which have no
   entry and no name in the game tables. Checked on a 247/247 character: every entry complete, 217/217. The
   site puts them in entries of its own (SPEC §4.3).
-- **Suotuo's chest outside the counters**, at (555, 132): NPC `st_luolu097`. Every normal chest from
-  `st_luolu090` to `st_luolu125` is in `scene_explore` except this one, and its rows in `box_npc`,
-  `nofight_npc`, `interactive_npc` and `magic_pupil_npc` match its neighbours' (`st_luolu120` is
-  `suotuo-0313`). Opening it changes no counter, no exploration value and no entry; on some characters it is
-  there, on others it is not, and where it is missing the Purple Demon Eye shows a chest for a split second
-  before the mark goes away (owner, in-game, 2026-11-24). What decides whether it spawns is not in the client
-  tables. The site does not show it, since it does not count. Four more `TreasureBox` NPCs are outside
-  `scene_explore` (`Adventurebox_05` to `_07` at about (457, 68), `Adventurebox_08` at (664, 171); the last
-  is in `sub_task`): the owner found none of them at those positions (2026-11-24).
 - **Xing Dou Great Forest** (from the game tables; the counters checked in-game by the owner on 2026-11-22):
   exploration value cap 565, every point in the north-west corner, the only part of the map image not under
   fog (the region is the forest's outskirts). 7 normal-chest sets (sum 49), 7 Coffers, 1 crystal set, 1
@@ -82,6 +73,35 @@ The counters of the game's exploration UI, per region and category (SPEC §4.2):
   Its two co-op entries share one name, "Cooperative Chest" (one in the Ancient Battlefield, one in the
   Geothermal Cavern); only the description tells them apart. Its Disguised Chests are inside things the
   player breaks to reveal the chest, like the `hidden` ones elsewhere (owner, in-game, 2026-11-23).
+
+## Chests outside the counters
+
+Some chests (`TreasureBox` NPCs in `scene_static_npc`) are not in `scene_explore`, so no exploration counter,
+exploration value or entry counts them, and `game_data.py` never sees them. Found by listing, per scene, the
+`TreasureBox` NPCs missing from `scene_explore` (2026-11-27). The site shows none of them, since none counts
+for exploration.
+
+| Region | NPC | Position | What it is |
+| --- | --- | --- | --- |
+| Nuoding City Area | `Adventurebox_09` | (507, 830) | the story's first chest, which the player must open; it gives the first green torso equipment. It counts for the achievements of chests opened |
+| Suotuo City Area | `st_luolu097` | (555, 132) | a normal chest that spawns on some characters only |
+| Suotuo City Area | `Adventurebox_05` to `_07` | about (457, 68) | not there |
+| Suotuo City Area | `Adventurebox_08` | (664, 171) | not there; it is in `sub_task` |
+| Tian Dou City Area | `tasknpc_11080090_box_01` | (450, 651) | not there; a task's, by its name |
+| Sunset Forest | `lrsl_luolu137` to `140` | (556, 492), (614, 424), (781, 425), (572, 513) | normal chests, always there |
+| Mixed Area of Xing Dou Forest | `xdzq_box116` | (241, 376) | the goal of the encounter "The Blue Silver Emperor's Gift", which starts once all 8 seeds are collected; it opens only after that |
+
+- What each one is comes from the owner, in-game (Suotuo's on 2026-11-24, the rest by 2026-12-01). Opening
+  any of them changes no counter and no exploration value.
+- **Suotuo's `st_luolu097`:** every normal chest from `st_luolu090` to `st_luolu125` is in `scene_explore`
+  except this one, and its rows in `box_npc`, `nofight_npc`, `interactive_npc` and `magic_pupil_npc` match
+  its neighbours' (`st_luolu120` is `suotuo-0313`). Where it has not spawned and has not been opened, the
+  Purple Demon Eye shows a chest for a split second before the mark goes away. What decides whether it spawns
+  is not in the client tables.
+- **Sunset Forest's four** are the last of its normal-chest series (`lrsl_luolu001` to `140`; the first 136
+  are in `scene_explore`). The Purple Demon Eye shows them like any other chest, and their loot is the most
+  basic of any chest (owner, in-game).
+- Sea God Island, which the site does not plan, has three more, all of tasks (`tasknpc_<task>_box`).
 
 ## Exploration value
 
