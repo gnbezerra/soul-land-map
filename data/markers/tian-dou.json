@@ -341,7 +341,7 @@
   {"id": "tian-dou-0340", "type": "encounter", "entry": "tian-dou-detective-2", "x": 740, "y": 590},
   {"id": "tian-dou-0341", "type": "encounter", "entry": "tian-dou-detective-3", "x": 989, "y": 289},
   {"id": "tian-dou-0342", "type": "encounter", "entry": "ever-changing-transformations-pets", "x": 288, "y": 547},
-  {"id": "tian-dou-0343", "type": "encounter", "entry": "ever-changing-transformations-beasts", "x": 382, "y": 647},
+  {"id": "tian-dou-0343", "type": "encounter", "entry": "ever-changing-transformations-beasts", "x": 382, "y": 347},
   {"id": "tian-dou-0344", "type": "portal", "x": 491, "y": 32, "to": "suotuo"},
   {"id": "tian-dou-0345", "type": "portal", "x": 1010, "y": 931, "to": "sunset-forest"},
   {"id": "tian-dou-0346", "type": "portal", "x": 68, "y": 640, "to": "dragon-island"}

@@ -75,12 +75,14 @@
     "howto": "Fale com o Li Xiaowu 3 vezes."
   },
   "tian-dou-0300": {
-    "note": "Conclua \"Desafio do Artesão: Dualidade\" antes."
+    "note": "Conclua \"Desafio do Artesão: Dualidade\" antes.",
+    "howto": "Fale com o Li Xiaowu."
   },
   "tian-dou-0301": {
     "note": "Conclua \"Dificuldade do Artesão Mestre · Multicolorido\" antes."
   },
   "tian-dou-0302": {
+    "howto": "Fale com o Li Xiaowu 4 vezes.",
     "name": "Posto de Parada Vista do Lago — Ponto de Teletransporte"
   },
   "tian-dou-0303": {

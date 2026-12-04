@@ -75,12 +75,14 @@
     "howto": "Speak with Li Xiaowu 3 times."
   },
   "tian-dou-0300": {
-    "note": "Complete \"Master Craftsman's Challenge: Dualism\" first."
+    "note": "Complete \"Master Craftsman's Challenge: Dualism\" first.",
+    "howto": "Speak with Li Xiaowu."
   },
   "tian-dou-0301": {
     "note": "Complete \"Master Craftsman's Challenge: Splendor\" first."
   },
   "tian-dou-0302": {
+    "howto": "Speak with Li Xiaowu 4 times.",
     "name": "Wanghu Relay Station Teleport"
   },
   "tian-dou-0303": {
