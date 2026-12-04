@@ -1,6 +1,39 @@
 {
+  "tian-dou-0031": {
+    "note": "Behind the building."
+  },
+  "tian-dou-0070": {
+    "note": "On the small platform next to the ramp."
+  },
+  "tian-dou-0071": {
+    "note": "On top of one of the arches supporting the domed tower."
+  },
+  "tian-dou-0074": {
+    "note": "On the small platform next to the ramp."
+  },
+  "tian-dou-0075": {
+    "note": "At the top of the ramp."
+  },
+  "tian-dou-0206": {
+    "note": "On the upper balcony of the tower (use the Grappling Hook to reach it)."
+  },
+  "tian-dou-0207": {
+    "note": "On the roof of the building."
+  },
+  "tian-dou-0208": {
+    "note": "On the roof of the building."
+  },
+  "tian-dou-0215": {
+    "note": "On top of the stone pillar (use the Grappling Hook, or double-jump via the arch and roof)."
+  },
   "tian-dou-0218": {
     "note": "Unlike the rest of this set, this chest needs no Xuanyu Hand."
+  },
+  "tian-dou-0224": {
+    "note": "Underneath the staircase."
+  },
+  "tian-dou-0230": {
+    "note": "On top of the arch at the Imperial Palace entrance (climb up the side ramp)."
   },
   "tian-dou-0266": {
     "name": "Trial of Wisdom: Path of No Regrets"
@@ -25,6 +58,27 @@
   },
   "tian-dou-0273": {
     "name": "Trial of Strength: Using Stillness to Control Movement"
+  },
+  "tian-dou-0274": {
+    "note": "At the top of the cliff."
+  },
+  "tian-dou-0296": {
+    "note": "Complete \"Soldiers' Martial Arts Day: One\" first, then wait until the next day."
+  },
+  "tian-dou-0297": {
+    "note": "Complete \"Soldiers' Martial Arts Day: Two\" first, then wait until the next day."
+  },
+  "tian-dou-0298": {
+    "howto": "Attack the suspicious Training Dummy."
+  },
+  "tian-dou-0299": {
+    "howto": "Speak with Li Xiaowu 3 times."
+  },
+  "tian-dou-0300": {
+    "note": "Complete \"Master Craftsman's Challenge: Dualism\" first."
+  },
+  "tian-dou-0301": {
+    "note": "Complete \"Master Craftsman's Challenge: Splendor\" first."
   },
   "tian-dou-0302": {
     "name": "Wanghu Relay Station Teleport"
@@ -75,52 +129,68 @@
     "name": "Tian Dou City Scenic Spot"
   },
   "tian-dou-0318": {
-    "name": "The Modern Soul Guide Device: Tian Dou Series"
+    "name": "The Modern Soul Guide Device: Tian Dou Series",
+    "note": "Volume 7 of the \"Historical Legends\" series"
   },
   "tian-dou-0319": {
-    "name": "Biography of Emperor Xuehui · Part One"
+    "name": "Biography of Emperor Xuehui · Part One",
+    "note": "Volume 8 of the \"Historical Legends\" series"
   },
   "tian-dou-0320": {
-    "name": "History of the Tian Dou Empire's Founding"
+    "name": "History of the Tian Dou Empire's Founding",
+    "note": "Volume 9 of the \"Historical Legends\" series"
   },
   "tian-dou-0321": {
-    "name": "Origin History of the Upper Three Sects"
+    "name": "Origin History of the Upper Three Sects",
+    "note": "Volume 10 of the \"Historical Legends\" series"
   },
   "tian-dou-0322": {
-    "name": "General Wu Wei's Thousand-Mile Beast-Driving Chronicle"
+    "name": "General Wu Wei's Thousand-Mile Beast-Driving Chronicle",
+    "note": "Volume 11 of the \"Historical Legends\" series"
   },
   "tian-dou-0323": {
-    "name": "Stories of Tian Dou · Part One"
+    "name": "Stories of Tian Dou · Part One",
+    "note": "Volume 4 of the \"Journey of Mountains and Rivers\" series"
   },
   "tian-dou-0324": {
-    "name": "Tian Dou City Travel Guide Handbook"
+    "name": "Tian Dou City Travel Guide Handbook",
+    "note": "Volume 5 of the \"Journey of Mountains and Rivers\" series"
   },
   "tian-dou-0325": {
-    "name": "Dream"
+    "name": "Dream",
+    "note": "Volume 4 of the \"Legends of the Divine Realm\" series"
   },
   "tian-dou-0326": {
-    "name": "Feasibility Report on Ascension to Godhood"
+    "name": "Feasibility Report on Ascension to Godhood",
+    "note": "Volume 5 of the \"Legends of the Divine Realm\" series"
   },
   "tian-dou-0327": {
-    "name": "Royal Household Notes"
+    "name": "Royal Household Notes",
+    "note": "Volume 2 of the \"Miscellaneous Essays and Secret Talks\" series"
   },
   "tian-dou-0328": {
-    "name": "Interview Transcript with Yan Beixing"
+    "name": "Interview Transcript with Yan Beixing",
+    "note": "Volume 3 of the \"Miscellaneous Essays and Secret Talks\" series"
   },
   "tian-dou-0329": {
-    "name": "Moon Pavilion New Student Handbook"
+    "name": "Moon Pavilion New Student Handbook",
+    "note": "Volume 4 of the \"Miscellaneous Essays and Secret Talks\" series"
   },
   "tian-dou-0330": {
-    "name": "Soul Land Times Digest, Issues 225-230"
+    "name": "Soul Land Times Digest, Issues 225-230",
+    "note": "Volume 5 of the \"Miscellaneous Essays and Secret Talks\" series"
   },
   "tian-dou-0331": {
-    "name": "Imperial Authority: Rift of Collapse"
+    "name": "Imperial Authority: Rift of Collapse",
+    "note": "Volume 6 of the \"Miscellaneous Essays and Secret Talks\" series"
   },
   "tian-dou-0332": {
-    "name": "Comprehensive Analysis of Soul Master Tournament Teams"
+    "name": "Comprehensive Analysis of Soul Master Tournament Teams",
+    "note": "Volume 7 of the \"Miscellaneous Essays and Secret Talks\" series"
   },
   "tian-dou-0333": {
-    "name": "Revelations: Unveiling the Secrets of the Lower Four Sects"
+    "name": "Revelations: Unveiling the Secrets of the Lower Four Sects",
+    "note": "Volume 8 of the \"Miscellaneous Essays and Secret Talks\" series"
   },
   "tian-dou-0334": {
     "howto": "Examine the easel chalkboard."

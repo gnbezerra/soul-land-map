@@ -1,6 +1,39 @@
 {
+  "tian-dou-0031": {
+    "note": "Atrás do prédio."
+  },
+  "tian-dou-0070": {
+    "note": "Na pequena plataforma ao lado da rampa."
+  },
+  "tian-dou-0071": {
+    "note": "No topo de um dos arcos que sustentam a torre com cúpula."
+  },
+  "tian-dou-0074": {
+    "note": "Na pequena plataforma ao lado da rampa."
+  },
+  "tian-dou-0075": {
+    "note": "No topo da rampa."
+  },
+  "tian-dou-0206": {
+    "note": "Na varanda superior da torre (use o Gancho para subir)."
+  },
+  "tian-dou-0207": {
+    "note": "No telhado do prédio."
+  },
+  "tian-dou-0208": {
+    "note": "No telhado do prédio."
+  },
+  "tian-dou-0215": {
+    "note": "No topo do pilar de pedra (use o Gancho, ou suba com pulo duplo pelo arco e pelo telhado)."
+  },
   "tian-dou-0218": {
     "note": "Ao contrário dos outros deste conjunto, este baú não precisa da Xuanyu Hand."
+  },
+  "tian-dou-0224": {
+    "note": "No vão embaixo da escada."
+  },
+  "tian-dou-0230": {
+    "note": "No topo do arco de entrada do Palácio Imperial (suba pela rampa lateral)."
   },
   "tian-dou-0266": {
     "name": "Prova da Sabedoria: Caminho sem Arrependimentos"
@@ -25,6 +58,27 @@
   },
   "tian-dou-0273": {
     "name": "Provação da Força: Usar a Imobilidade para Controlar o Movimento"
+  },
+  "tian-dou-0274": {
+    "note": "No topo do penhasco."
+  },
+  "tian-dou-0296": {
+    "note": "Conclua \"Dia de Artes Marciais do Soldado · Um\" primeiro e aguarde até o dia seguinte."
+  },
+  "tian-dou-0297": {
+    "note": "Conclua \"Dia de Artes Marciais do Soldado · Dois\" primeiro e aguarde até o dia seguinte."
+  },
+  "tian-dou-0298": {
+    "howto": "Ataque o Boneco de Treino suspeito."
+  },
+  "tian-dou-0299": {
+    "howto": "Fale com o Li Xiaowu 3 vezes."
+  },
+  "tian-dou-0300": {
+    "note": "Conclua \"Desafio do Artesão: Dualidade\" antes."
+  },
+  "tian-dou-0301": {
+    "note": "Conclua \"Dificuldade do Artesão Mestre · Multicolorido\" antes."
   },
   "tian-dou-0302": {
     "name": "Posto de Parada Vista do Lago — Ponto de Teletransporte"
@@ -75,52 +129,68 @@
     "name": "Ponto Panorâmico da Cidade Tian Dou"
   },
   "tian-dou-0318": {
-    "name": "A Ferramenta Espiritual Moderna: Série Tian Dou"
+    "name": "A Ferramenta Espiritual Moderna: Série Tian Dou",
+    "note": "Volume 7 da série \"Lendas Históricas\""
   },
   "tian-dou-0319": {
-    "name": "Biografia do Imperador Xuehui · Parte Um"
+    "name": "Biografia do Imperador Xuehui · Parte Um",
+    "note": "Volume 8 da série \"Lendas Históricas\""
   },
   "tian-dou-0320": {
-    "name": "História da Fundação do Império Tian Dou"
+    "name": "História da Fundação do Império Tian Dou",
+    "note": "Volume 9 da série \"Lendas Históricas\""
   },
   "tian-dou-0321": {
-    "name": "História da Origem das Três Seitas Superiores"
+    "name": "História da Origem das Três Seitas Superiores",
+    "note": "Volume 10 da série \"Lendas Históricas\""
   },
   "tian-dou-0322": {
-    "name": "Crônica do General Wu Wei: Conduzindo Feras por Milhares de Quilômetros"
+    "name": "Crônica do General Wu Wei: Conduzindo Feras por Milhares de Quilômetros",
+    "note": "Volume 11 da série \"Lendas Históricas\""
   },
   "tian-dou-0323": {
-    "name": "Histórias de Tian Dou · Parte Um"
+    "name": "Histórias de Tian Dou · Parte Um",
+    "note": "Volume 4 da série \"Jornada pelas Montanhas e Rios\""
   },
   "tian-dou-0324": {
-    "name": "Manual de Guia Turístico da Cidade de Tian Dou"
+    "name": "Manual de Guia Turístico da Cidade de Tian Dou",
+    "note": "Volume 5 da série \"Jornada pelas Montanhas e Rios\""
   },
   "tian-dou-0325": {
-    "name": "Sonho"
+    "name": "Sonho",
+    "note": "Volume 4 da série \"Lendas do Reino Divino\""
   },
   "tian-dou-0326": {
-    "name": "Relatório de Viabilidade da Ascensão à Divindade"
+    "name": "Relatório de Viabilidade da Ascensão à Divindade",
+    "note": "Volume 5 da série \"Lendas do Reino Divino\""
   },
   "tian-dou-0327": {
-    "name": "Notas da Rotina Real"
+    "name": "Notas da Rotina Real",
+    "note": "Volume 2 da série \"Ensaios Diversos e Conversas Secretas\""
   },
   "tian-dou-0328": {
-    "name": "Transcrição da Entrevista com Yan Beixing"
+    "name": "Transcrição da Entrevista com Yan Beixing",
+    "note": "Volume 3 da série \"Ensaios Diversos e Conversas Secretas\""
   },
   "tian-dou-0329": {
-    "name": "Manual do Novo Aluno do Pavilhão da Lua"
+    "name": "Manual do Novo Aluno do Pavilhão da Lua",
+    "note": "Volume 4 da série \"Ensaios Diversos e Conversas Secretas\""
   },
   "tian-dou-0330": {
-    "name": "Compilado do Jornal de Soul Land · Edições 225-230"
+    "name": "Compilado do Jornal de Soul Land · Edições 225-230",
+    "note": "Volume 5 da série \"Ensaios Diversos e Conversas Secretas\""
   },
   "tian-dou-0331": {
-    "name": "Autoridade Imperial: Fenda do Colapso"
+    "name": "Autoridade Imperial: Fenda do Colapso",
+    "note": "Volume 6 da série \"Ensaios Diversos e Conversas Secretas\""
   },
   "tian-dou-0332": {
-    "name": "Análise Completa das Equipes do Torneio de Mestres Espirituais"
+    "name": "Análise Completa das Equipes do Torneio de Mestres Espirituais",
+    "note": "Volume 7 da série \"Ensaios Diversos e Conversas Secretas\""
   },
   "tian-dou-0333": {
-    "name": "Revelações: Desvendando os Segredos das Quatro Seitas Inferiores"
+    "name": "Revelações: Desvendando os Segredos das Quatro Seitas Inferiores",
+    "note": "Volume 8 da série \"Ensaios Diversos e Conversas Secretas\""
   },
   "tian-dou-0334": {
     "howto": "Examine o quadro-negro no cavalete."
