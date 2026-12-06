@@ -1,15 +1,151 @@
 {
+  "sunset-forest-0017": {
+    "note": "在地炎窟内。"
+  },
+  "sunset-forest-0018": {
+    "note": "在地炎窟内。"
+  },
+  "sunset-forest-0019": {
+    "note": "在地炎窟内。"
+  },
+  "sunset-forest-0021": {
+    "note": "在地炎窟上方的高地上。"
+  },
+  "sunset-forest-0022": {
+    "note": "在地炎窟上方的高地上。"
+  },
+  "sunset-forest-0023": {
+    "note": "在地炎窟上方的高地上。"
+  },
+  "sunset-forest-0024": {
+    "note": "在地炎窟上方的高地上。"
+  },
+  "sunset-forest-0025": {
+    "note": "在地炎窟上方的高地上。"
+  },
+  "sunset-forest-0026": {
+    "note": "在地炎窟上方的高地上。"
+  },
+  "sunset-forest-0027": {
+    "note": "在地炎窟上方的高地上。"
+  },
+  "sunset-forest-0028": {
+    "note": "在地炎窟上方的高地上。"
+  },
+  "sunset-forest-0029": {
+    "note": "在地炎窟上方的高地上。"
+  },
+  "sunset-forest-0030": {
+    "note": "在悬崖顶部。"
+  },
+  "sunset-forest-0031": {
+    "note": "在地炎窟内。"
+  },
+  "sunset-forest-0032": {
+    "note": "在地炎窟上方的高地上。"
+  },
+  "sunset-forest-0033": {
+    "note": "在悬崖底部。"
+  },
+  "sunset-forest-0035": {
+    "note": "在悬崖顶部。"
+  },
+  "sunset-forest-0045": {
+    "note": "在悬崖顶部。"
+  },
+  "sunset-forest-0051": {
+    "note": "在悬崖底部。"
+  },
+  "sunset-forest-0066": {
+    "note": "在悬崖底部。"
+  },
+  "sunset-forest-0075": {
+    "note": "在悬崖顶部。"
+  },
+  "sunset-forest-0077": {
+    "note": "在地炎窟上方的高地上。"
+  },
   "sunset-forest-0079": {
     "note": "在悬崖顶部。"
   },
+  "sunset-forest-0116": {
+    "note": "在悬崖顶部。"
+  },
+  "sunset-forest-0117": {
+    "note": "在悬崖底部。"
+  },
+  "sunset-forest-0119": {
+    "note": "在悬崖顶部。"
+  },
+  "sunset-forest-0120": {
+    "note": "在地炎窟上方的高地上。"
+  },
+  "sunset-forest-0128": {
+    "note": "在悬崖顶部。"
+  },
+  "sunset-forest-0129": {
+    "note": "在悬崖底部。"
+  },
+  "sunset-forest-0132": {
+    "note": "在悬崖底部。"
+  },
   "sunset-forest-0137": {
     "note": "也可以直接通过普通跳跃爬上树干到达该宝箱。"
+  },
+  "sunset-forest-0138": {
+    "note": "也可以直接通过普通跳跃爬上树干到达该宝箱。"
+  },
+  "sunset-forest-0139": {
+    "note": "也可以直接通过普通跳跃爬上树干到达该宝箱。"
+  },
+  "sunset-forest-0140": {
+    "note": "也可以直接通过普通跳跃爬上树干到达该宝箱。"
+  },
+  "sunset-forest-0141": {
+    "note": "也可以直接通过普通跳跃爬上树干到达该宝箱。"
+  },
+  "sunset-forest-0142": {
+    "note": "也可以直接通过普通跳跃爬上树干到达该宝箱。"
+  },
+  "sunset-forest-0143": {
+    "note": "也可以直接通过普通跳跃爬上树干到达该宝箱。"
+  },
+  "sunset-forest-0145": {
+    "note": "在悬崖底部。"
+  },
+  "sunset-forest-0152": {
+    "note": "在地炎窟内。"
+  },
+  "sunset-forest-0155": {
+    "note": "在地炎窟上方的高地上。"
+  },
+  "sunset-forest-0156": {
+    "note": "在地炎窟上方的高地上。"
+  },
+  "sunset-forest-0160": {
+    "note": "在悬崖底部。"
+  },
+  "sunset-forest-0164": {
+    "note": "在地炎窟内。"
+  },
+  "sunset-forest-0174": {
+    "note": "在悬崖顶部。"
+  },
+  "sunset-forest-0175": {
+    "note": "在地炎窟上方的高地上。"
+  },
+  "sunset-forest-0196": {
+    "note": "在地炎窟上方的高地上。"
+  },
+  "sunset-forest-0202": {
+    "note": "在悬崖顶部。"
   },
   "sunset-forest-0212": {
     "name": "智之试炼·翻转棋局"
   },
   "sunset-forest-0213": {
-    "name": "智之试炼·无悔之路"
+    "name": "智之试炼·无悔之路",
+    "note": "在地炎窟上方的高地上。"
   },
   "sunset-forest-0214": {
     "name": "智之试炼·神念图腾"
@@ -31,6 +167,12 @@
   },
   "sunset-forest-0220": {
     "name": "力之试炼·泡灭"
+  },
+  "sunset-forest-0228": {
+    "note": "在悬崖顶部。"
+  },
+  "sunset-forest-0232": {
+    "note": "在地炎窟顶部洞口的悬浮平台上（可从上方高地跳下，或在洞穴内使用钩爪上去）。"
   },
   "sunset-forest-0241": {
     "name": "冰火两仪眼入口传送点"

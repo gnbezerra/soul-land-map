@@ -1,15 +1,151 @@
 {
+  "sunset-forest-0017": {
+    "note": "Inside Inferno Cavern."
+  },
+  "sunset-forest-0018": {
+    "note": "Inside Inferno Cavern."
+  },
+  "sunset-forest-0019": {
+    "note": "Inside Inferno Cavern."
+  },
+  "sunset-forest-0021": {
+    "note": "On the plateau above Inferno Cavern."
+  },
+  "sunset-forest-0022": {
+    "note": "On the plateau above Inferno Cavern."
+  },
+  "sunset-forest-0023": {
+    "note": "On the plateau above Inferno Cavern."
+  },
+  "sunset-forest-0024": {
+    "note": "On the plateau above Inferno Cavern."
+  },
+  "sunset-forest-0025": {
+    "note": "On the plateau above Inferno Cavern."
+  },
+  "sunset-forest-0026": {
+    "note": "On the plateau above Inferno Cavern."
+  },
+  "sunset-forest-0027": {
+    "note": "On the plateau above Inferno Cavern."
+  },
+  "sunset-forest-0028": {
+    "note": "On the plateau above Inferno Cavern."
+  },
+  "sunset-forest-0029": {
+    "note": "On the plateau above Inferno Cavern."
+  },
+  "sunset-forest-0030": {
+    "note": "At the top of the cliff."
+  },
+  "sunset-forest-0031": {
+    "note": "Inside Inferno Cavern."
+  },
+  "sunset-forest-0032": {
+    "note": "On the plateau above Inferno Cavern."
+  },
+  "sunset-forest-0033": {
+    "note": "At the bottom of the cliff."
+  },
+  "sunset-forest-0035": {
+    "note": "At the top of the cliff."
+  },
+  "sunset-forest-0045": {
+    "note": "At the top of the cliff."
+  },
+  "sunset-forest-0051": {
+    "note": "At the bottom of the cliff."
+  },
+  "sunset-forest-0066": {
+    "note": "At the bottom of the cliff."
+  },
+  "sunset-forest-0075": {
+    "note": "At the top of the cliff."
+  },
+  "sunset-forest-0077": {
+    "note": "On the plateau above Inferno Cavern."
+  },
   "sunset-forest-0079": {
     "note": "At the top of the cliff."
   },
+  "sunset-forest-0116": {
+    "note": "At the top of the cliff."
+  },
+  "sunset-forest-0117": {
+    "note": "At the bottom of the cliff."
+  },
+  "sunset-forest-0119": {
+    "note": "At the top of the cliff."
+  },
+  "sunset-forest-0120": {
+    "note": "On the plateau above Inferno Cavern."
+  },
+  "sunset-forest-0128": {
+    "note": "At the top of the cliff."
+  },
+  "sunset-forest-0129": {
+    "note": "At the bottom of the cliff."
+  },
+  "sunset-forest-0132": {
+    "note": "At the bottom of the cliff."
+  },
   "sunset-forest-0137": {
     "note": "It's also possible to reach this chest by climbing the tree using regular jumps."
+  },
+  "sunset-forest-0138": {
+    "note": "It's also possible to reach this chest by climbing the tree using regular jumps."
+  },
+  "sunset-forest-0139": {
+    "note": "It's also possible to reach this chest by climbing the tree using regular jumps."
+  },
+  "sunset-forest-0140": {
+    "note": "It's also possible to reach this chest by climbing the tree using regular jumps."
+  },
+  "sunset-forest-0141": {
+    "note": "It's also possible to reach this chest by climbing the tree using regular jumps."
+  },
+  "sunset-forest-0142": {
+    "note": "It's also possible to reach this chest by climbing the tree using regular jumps."
+  },
+  "sunset-forest-0143": {
+    "note": "It's also possible to reach this chest by climbing the tree using regular jumps."
+  },
+  "sunset-forest-0145": {
+    "note": "At the bottom of the cliff."
+  },
+  "sunset-forest-0152": {
+    "note": "Inside Inferno Cavern."
+  },
+  "sunset-forest-0155": {
+    "note": "On the plateau above Inferno Cavern."
+  },
+  "sunset-forest-0156": {
+    "note": "On the plateau above Inferno Cavern."
+  },
+  "sunset-forest-0160": {
+    "note": "At the bottom of the cliff."
+  },
+  "sunset-forest-0164": {
+    "note": "Inside Inferno Cavern."
+  },
+  "sunset-forest-0174": {
+    "note": "At the top of the cliff."
+  },
+  "sunset-forest-0175": {
+    "note": "On the plateau above Inferno Cavern."
+  },
+  "sunset-forest-0196": {
+    "note": "On the plateau above Inferno Cavern."
+  },
+  "sunset-forest-0202": {
+    "note": "At the top of the cliff."
   },
   "sunset-forest-0212": {
     "name": "Trial of Wisdom: Reversing the Chessboard"
   },
   "sunset-forest-0213": {
-    "name": "Trial of Wisdom: Path of No Regrets"
+    "name": "Trial of Wisdom: Path of No Regrets",
+    "note": "On the plateau above Inferno Cavern."
   },
   "sunset-forest-0214": {
     "name": "Trial of Wisdom: Totem of Mind Essence"
@@ -31,6 +167,12 @@
   },
   "sunset-forest-0220": {
     "name": "Trial of Strength: Annihilation"
+  },
+  "sunset-forest-0228": {
+    "note": "At the top of the cliff."
+  },
+  "sunset-forest-0232": {
+    "note": "On the suspended platform in the ceiling opening of Inferno Cavern (jump down from the plateau above, or use the Grappling Hook from inside the cave)."
   },
   "sunset-forest-0241": {
     "name": "Ice and Fire Yin-yang Well Teleport"

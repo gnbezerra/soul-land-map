@@ -1,15 +1,151 @@
 {
+  "sunset-forest-0017": {
+    "note": "Dentro da Caverna do Fogo Infernal."
+  },
+  "sunset-forest-0018": {
+    "note": "Dentro da Caverna do Fogo Infernal."
+  },
+  "sunset-forest-0019": {
+    "note": "Dentro da Caverna do Fogo Infernal."
+  },
+  "sunset-forest-0021": {
+    "note": "No platô acima da Caverna do Fogo Infernal."
+  },
+  "sunset-forest-0022": {
+    "note": "No platô acima da Caverna do Fogo Infernal."
+  },
+  "sunset-forest-0023": {
+    "note": "No platô acima da Caverna do Fogo Infernal."
+  },
+  "sunset-forest-0024": {
+    "note": "No platô acima da Caverna do Fogo Infernal."
+  },
+  "sunset-forest-0025": {
+    "note": "No platô acima da Caverna do Fogo Infernal."
+  },
+  "sunset-forest-0026": {
+    "note": "No platô acima da Caverna do Fogo Infernal."
+  },
+  "sunset-forest-0027": {
+    "note": "No platô acima da Caverna do Fogo Infernal."
+  },
+  "sunset-forest-0028": {
+    "note": "No platô acima da Caverna do Fogo Infernal."
+  },
+  "sunset-forest-0029": {
+    "note": "No platô acima da Caverna do Fogo Infernal."
+  },
+  "sunset-forest-0030": {
+    "note": "No topo do penhasco."
+  },
+  "sunset-forest-0031": {
+    "note": "Dentro da Caverna do Fogo Infernal."
+  },
+  "sunset-forest-0032": {
+    "note": "No platô acima da Caverna do Fogo Infernal."
+  },
+  "sunset-forest-0033": {
+    "note": "Na base do penhasco."
+  },
+  "sunset-forest-0035": {
+    "note": "No topo do penhasco."
+  },
+  "sunset-forest-0045": {
+    "note": "No topo do penhasco."
+  },
+  "sunset-forest-0051": {
+    "note": "Na base do penhasco."
+  },
+  "sunset-forest-0066": {
+    "note": "Na base do penhasco."
+  },
+  "sunset-forest-0075": {
+    "note": "No topo do penhasco."
+  },
+  "sunset-forest-0077": {
+    "note": "No platô acima da Caverna do Fogo Infernal."
+  },
   "sunset-forest-0079": {
     "note": "No topo do penhasco."
   },
+  "sunset-forest-0116": {
+    "note": "No topo do penhasco."
+  },
+  "sunset-forest-0117": {
+    "note": "Na base do penhasco."
+  },
+  "sunset-forest-0119": {
+    "note": "No topo do penhasco."
+  },
+  "sunset-forest-0120": {
+    "note": "No platô acima da Caverna do Fogo Infernal."
+  },
+  "sunset-forest-0128": {
+    "note": "No topo do penhasco."
+  },
+  "sunset-forest-0129": {
+    "note": "Na base do penhasco."
+  },
+  "sunset-forest-0132": {
+    "note": "Na base do penhasco."
+  },
   "sunset-forest-0137": {
     "note": "Também é possível alcançar este baú subindo na árvore com pulos simples."
+  },
+  "sunset-forest-0138": {
+    "note": "Também é possível alcançar este baú subindo na árvore com pulos simples."
+  },
+  "sunset-forest-0139": {
+    "note": "Também é possível alcançar este baú subindo na árvore com pulos simples."
+  },
+  "sunset-forest-0140": {
+    "note": "Também é possível alcançar este baú subindo na árvore com pulos simples."
+  },
+  "sunset-forest-0141": {
+    "note": "Também é possível alcançar este baú subindo na árvore com pulos simples."
+  },
+  "sunset-forest-0142": {
+    "note": "Também é possível alcançar este baú subindo na árvore com pulos simples."
+  },
+  "sunset-forest-0143": {
+    "note": "Também é possível alcançar este baú subindo na árvore com pulos simples."
+  },
+  "sunset-forest-0145": {
+    "note": "Na base do penhasco."
+  },
+  "sunset-forest-0152": {
+    "note": "Dentro da Caverna do Fogo Infernal."
+  },
+  "sunset-forest-0155": {
+    "note": "No platô acima da Caverna do Fogo Infernal."
+  },
+  "sunset-forest-0156": {
+    "note": "No platô acima da Caverna do Fogo Infernal."
+  },
+  "sunset-forest-0160": {
+    "note": "Na base do penhasco."
+  },
+  "sunset-forest-0164": {
+    "note": "Dentro da Caverna do Fogo Infernal."
+  },
+  "sunset-forest-0174": {
+    "note": "No topo do penhasco."
+  },
+  "sunset-forest-0175": {
+    "note": "No platô acima da Caverna do Fogo Infernal."
+  },
+  "sunset-forest-0196": {
+    "note": "No platô acima da Caverna do Fogo Infernal."
+  },
+  "sunset-forest-0202": {
+    "note": "No topo do penhasco."
   },
   "sunset-forest-0212": {
     "name": "Provação da Sabedoria: Virando o Tabuleiro"
   },
   "sunset-forest-0213": {
-    "name": "Prova da Sabedoria: Caminho sem Arrependimentos"
+    "name": "Prova da Sabedoria: Caminho sem Arrependimentos",
+    "note": "No platô acima da Caverna do Fogo Infernal."
   },
   "sunset-forest-0214": {
     "name": "Provação da Sabedoria: Totem da Mente Divina"
@@ -31,6 +167,12 @@
   },
   "sunset-forest-0220": {
     "name": "Provação da Força: Aniquilação"
+  },
+  "sunset-forest-0228": {
+    "note": "No topo do penhasco."
+  },
+  "sunset-forest-0232": {
+    "note": "Na plataforma suspensa na abertura do teto da Caverna do Fogo Infernal (pule do platô acima ou use o Gancho de dentro da caverna)."
   },
   "sunset-forest-0241": {
     "name": "Entrada do Poço Yin-Yang de Gelo e Fogo — Ponto de Teletransporte"
