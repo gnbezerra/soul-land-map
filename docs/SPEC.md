@@ -373,8 +373,9 @@ its popup says why there is no map (`popup.mapNotOnSite.dragon-island`, §4.2 `p
   switching reloads the page.
 - **Files.** UI texts are in `i18n/<lang>.json` (flat keys), entry names and descriptions in
   `i18n/entries.<map>.<lang>.json`, marker names, notes and howtos in `i18n/markers.<map>.<lang>.json`. Data
-  JSONs are language-neutral: all text is in i18n files keyed by id. Keys missing from a language (for
-  example `type.book`) fall back to English.
+  JSONs are language-neutral: all text is in i18n files keyed by id. Keys missing from a language fall
+  back to English. A test checks that every language has every key of `en.json`,
+  except those listed with their reason in `tests/test_ui_strings.py`.
 - **Adding a language.** Create `i18n/<lang>.json` with the keys of `i18n/en.json`, list it in
   `i18n/languages.json` (`{"pt": "Português"}`), and try it with `?lang=pt`.
 - **Marker titles.** The marker's own name (trials, books, teleports, viewpoints), else the entry name, else,
