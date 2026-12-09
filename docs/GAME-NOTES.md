@@ -26,7 +26,10 @@ The game has eight regions; the site maps the first seven:
   value (owner, 2026-11-26).
 - The Mixed Area's magic mechanisms build a bridge with the right Blue Silver Grass seed. The bridge goes away
   after a while (long enough to leave the region and come back to find it gone), and the seed is not used
-  up, so the same mechanism can be used again on every visit (owner, 2026-11-26).
+  up, so the same mechanism can be used again on every visit (owner, 2026-11-26). "Mechanism" is the site's
+  word: the NPCs have no name in the tables, and the game's texts speak of the bridge ("Blue Silver Bridge"
+  in its guide, "The Blue Silver Grass Bridge has been opened." on activation) and of a "sealed Blue Silver
+  Grass soul power" that resonates only with the right seed.
 - Their map images in the game's assets: three are 4096², Nuoding's among them; five are 2048², Suotuo's
   among them.
 - The game tables have every region's data and calibration.

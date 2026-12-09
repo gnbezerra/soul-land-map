@@ -258,8 +258,10 @@ Normal chests carry no reward of their own: it comes from the category's default
   collected in-game the field is empty and the build warns. Seeds count in the game's "Other" counter and
   in the `seeds` exploration rule (§4.2).
 - `mechanism`: the magic mechanism near each seed, which builds a bridge only with the right seed;
-  `requires_seed` links it to the seed. Auxiliary group, outside the counters, `untracked`: the bridge goes
-  away after a while and the seed is not used up (`docs/GAME-NOTES.md` "Regions").
+  `requires_seed` links it to the seed. The game gives the NPC no name; the site shows the name its guide
+  gives the bridge, "Blue Silver Bridge" (`ExplainGuide_101101`; owner, 2026-12-08). Auxiliary group,
+  outside the counters, `untracked`: the bridge goes away after a while and the seed is not used up
+  (`docs/GAME-NOTES.md` "Regions").
 - `book`: a lore book, in the extras group. It has no entry: its official title is a `name` in
   `marker_texts.csv` and is the popup title.
 
