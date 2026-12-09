@@ -285,14 +285,14 @@ not read from the game code. It was checked against the points the owner measure
 last column. Nuoding and Suotuo were calibrated from least-squares fits of measured points until 2026-11-16,
 and from `map_position` since.
 
-| Map | Image | Scale (px per game unit) | Offsets | Against the measured points |
-| --- | --- | --- | --- | --- |
-| Nuoding | 4096² | ±3.574799 | 424.419577, 3659.14634 | RMS 2.5 px (0.7 game units) over 11 points, a constant 0.65 units in X (2026-11-16) |
-| Suotuo | 2048² | ±1.645002 | 297.624327, 1751.80611 | RMS 3.1 px (1.9 game units) over 10 points (2026-11-16) |
-| Xing Dou Great Forest | 2048² | ±1.874597 | 64.206321, 1943.041569 | RMS 1.8 px (1.0 game units) over 9 points, a constant 0.85 units in X (2026-11-22) |
-| Tian Dou City Area | 2048² | ±1.28 | 472.709565, 1863.012174 | RMS 1.0 px (0.8 game units) over 10 points, worst 1.5 px (2026-11-22) |
-| Sunset Forest | 2048² | ±2 | 0, 2048 | RMS 1.2 px (0.6 game units) over 10 points, worst 2.2 px (2026-11-24) |
-| Mixed Area of Xing Dou Forest | 4096² | ±3.770796 | 123.910353, 3988.484412 | RMS 2.2 px (0.6 game units) over 10 points, worst 3.1 px (2026-12-08) |
+| Map | Image | Against the measured points |
+| --- | --- | --- |
+| Nuoding | 4096² | RMS 2.5 px (0.7 game units) over 11 points, a constant 0.65 units in X (2026-11-16) |
+| Suotuo | 2048² | RMS 3.1 px (1.9 game units) over 10 points (2026-11-16) |
+| Xing Dou Great Forest | 2048² | RMS 1.8 px (1.0 game units) over 9 points, a constant 0.85 units in X (2026-11-22) |
+| Tian Dou City Area | 2048² | RMS 1.0 px (0.8 game units) over 10 points, worst 1.5 px (2026-11-22) |
+| Sunset Forest | 2048² | RMS 1.2 px (0.6 game units) over 10 points, worst 2.2 px (2026-11-24) |
+| Mixed Area of Xing Dou Forest | 4096² | RMS 2.2 px (0.6 game units) over 10 points, worst 3.1 px (2026-12-08) |
 
 The game's readout is rounded to whole units, and Suotuo's own map draws the character a few pixels off, so
 these errors are within what the points can tell. Markers store game coordinates, so changing the calibration
@@ -322,9 +322,7 @@ its image:
 The steps, in order (each one is described above or under "Assets"):
 
 1. **Pick the map id.** Map ids use hyphens, as they go in the address (`#tian-dou`), and are permanent.
-   Portals already use `tian-dou` (Tian Dou City Area), `xing-dou-mixed-area` (Mixed Area of Xing Dou
-   Forest), `sunset-forest`, `city-of-slaughter` (City of Slaughter, the last region; chosen by the owner on
-   2026-12-08) and `dragon-island` (a map the site leaves out, SPEC §4.9).
+   When a portal already leads to the region, its `to` in `markers.csv` is the id: use that one.
 2. **Name it** in `i18n/en.json`, `pt.json` and `zh.json` (`map.<id>`, the official name). `game_data.py`
    finds the region by the English one.
 3. **Make the tiles** from the map image ("Assets"). The image stays in `maps/` (ignored by git) and may keep

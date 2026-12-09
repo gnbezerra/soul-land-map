@@ -36,12 +36,12 @@ game's counts: `docs/GAME-NOTES.md` "Exploration counts".
   type-specific fields and "Copy link"; deep links; the game's sprites as markers, sized by importance; Divine
   Trial layers (SPEC §4.6); a bottom sheet and a drawer on phones.
 - Progress and settings in localStorage, with backup export and import (SPEC §6).
-- The published version under the sidebar's disclaimer: the day the data last changed and the commit (SPEC §7.1),
-  since 2026-11-21.
+- The published version under the sidebar's disclaimer: the day the data last changed and the commit (SPEC
+  §7.1).
 - "Report a problem" above the sidebar's disclaimer, a new GitHub issue filled in with the open marker and the
-  version (SPEC §7.1), since 2026-11-21.
+  version (SPEC §7.1).
 - i18n: en/pt/zh UI with a language selector (SPEC §5).
-- A map can open on part of its image (`view` in `data/maps.json`, SPEC §4.1), since 2026-11-22: Xing Dou
+- A map can open on part of its image (`view` in `data/maps.json`, SPEC §4.1): Xing Dou
   Great Forest opens on its points, in the corner not under fog.
 
 **Tests.** The checks in README "Checks" run on the owner's machine and in CI. The browser test drives
@@ -82,7 +82,7 @@ helps players more, and rewards need a lot of data collected in-game.
 | --- | --- | --- |
 | Nuoding | which normal chests have the 2, 5 and 10 blue gem looks | the loot (`docs/GAME-NOTES.md` "Loot observed in-game") |
 | Nuoding | final names of the respawned-chest entries, and a native speaker for their ZH | they are provisional |
-| Mixed Area | the 3 High-Level Chests: their positions checked, and notes or howtos for their puzzles | 2 need level 60; the owner was at 55 on 2026-12-08 |
+| Mixed Area | the 3 High-Level Chests: their positions checked, and notes or howtos for their puzzles | 2 need level 60 |
 | Mixed Area | the location-specific tags (`wind_chime_feather` on the chests up high, among others) and height notes | the tables do not have them |
 | next regions | their map images | tiles (`docs/DATA.md` "Adding a region") |
 | all | a native review of the ZH UI strings | they are the site's own translations |
@@ -178,6 +178,6 @@ in the repo to blame.
   to 3 s, for the reason in the comment above it.
 - If a check fails again, rerun it (`--only <text>`) and read the times and the page state it prints before
   changing anything.
-- The "distinct titles" count that the every-marker check prints varies between runs (e.g. 274 to 285): a
+- The "distinct titles" count that the every-marker check prints varies between runs: a
   just-closed popup stays in the page while it fades out, and is sometimes read instead. Only the count is
   affected; the check itself looks at every title.

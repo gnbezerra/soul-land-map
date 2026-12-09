@@ -75,15 +75,16 @@ Then open <http://localhost:8000>.
 
 ### Checks
 
-Run them all before pushing (`CLAUDE.md` "Before finishing or pushing"); CI runs the same ones.
+Run them all before pushing (`CLAUDE.md` "Before finishing or pushing"); CI runs the same ones. Together they
+take about a minute, most of it the browser test.
 
-| Check | Command | Needs | Time |
-| --- | --- | --- | --- |
-| Unit tests (the pure `js/` modules) | `node --test tests/` | Node | under 1 s |
-| Pipeline tests (`tools/`, on made-up CSVs), the docs' cross-references and SPEC §3's file lists, and the UI strings of every language | `python -m unittest discover -s tests` | Python | about 10 s |
-| Browser test (the real site in headless Chrome) | `node tests/browser.mjs` | Node, Chrome | about 15 s |
-| Data of each map | `python tools/build_data.py <map> --check` | Python | under 1 s |
-| Markdown lint | `npm run lint:md` (after `npm ci` once) | Node | about 1 s |
+| Check | Command | Needs |
+| --- | --- | --- |
+| Unit tests (the pure `js/` modules) | `node --test tests/` | Node |
+| Pipeline tests (`tools/`, on made-up CSVs) and the repo's own consistency checks (docs, UI strings) | `python -m unittest discover -s tests` | Python |
+| Browser test (the real site in headless Chrome) | `node tests/browser.mjs` | Node, Chrome |
+| Data of each map | `python tools/build_data.py <map> --check` | Python |
+| Markdown lint | `npm run lint:md` (after `npm ci` once) | Node |
 
 The browser test takes `--shots <dir>` to save screenshots, `--only <text>` to run the checks whose name
 contains that text, and `CHROME=<path>` when Chrome is not in a standard place. The lint rules are in
