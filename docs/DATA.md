@@ -338,13 +338,32 @@ The steps, in order (each one is described above or under "Assets"):
    its exploration value cap and its reward milestones, from `docs/GAME-NOTES.md` when it has them, else from
    a screenshot of the game's exploration panel. The tables do not always say what the game shows: the
    milestones were once read from a column that gave 150 to 1500 for a cap of 565 (Xing Dou Great Forest).
-7. **Complete the data in-game** ("Game data" lists what the tables lack), and check the calibration with a
-   few measured points ("Calibration").
-8. **Build** (`build_data.py <id>`) and read the warnings. CI checks every map in `maps.json` on its own.
-9. **Publish:** remove `"draft"` when the owner decides the map has its data. Until then its link (`#<id>`)
-   opens it, but the region selector lists it only while it is the current map (`js/maps.js`), so players do
-   not land on an empty map.
-10. **Record it:** the game's counts in `docs/GAME-NOTES.md`, the state in `docs/ROADMAP.md`.
+7. **Build** (`build_data.py <id>`) right after the export, and read the warnings. On a draft map the build
+   accepts co-op chests without `players` (one warning each), so the map works on the local site before any
+   in-game work. CI checks every map in `maps.json` on its own.
+8. **Check the calibration** with a few points the owner measures ("Calibration"). The owner reads them on
+   the built map on the local site, so ask for them before the rest of the in-game data, not with it.
+9. **Complete the data in-game** ("Game data" lists what the tables lack), the co-op players among it, and
+   build again.
+10. **Record it** in the docs, with the draft. Every region touches these:
+    - `docs/GAME-NOTES.md` "Exploration counts": a row of the counters table, and a bullet with the
+      exploration value cap, where the counters were checked, and the region's quirks seen in-game;
+    - `docs/GAME-NOTES.md` "Exploration value": its total and its reward milestones;
+    - this file: a row of "Region sources" and of the "Calibration" table;
+    - `docs/ROADMAP.md`: its row in "Current state", what is left in "Waiting on the owner", and its expected
+      `--check` warnings in "Known gaps".
+
+    Some regions also touch these:
+    - a map id that portals already use, or a new one they point to: step 1 above;
+    - chests the game counts nowhere: `docs/GAME-NOTES.md` "Chests outside the counters";
+    - names or texts the game gets wrong: `docs/GAME-NOTES.md` "The game's texts";
+    - a new type, tag or exploration rule: SPEC §4.2, §4.3 or §4.5, its icon in SPEC §9 and "Marker icons"
+      below, its columns and checks in "The CSV files" and "Checks", and what `game_data.py` reads for it
+      in "Game data".
+11. **Publish:** remove `"draft"` when the owner decides the map has its data. Until then its link (`#<id>`)
+    opens it, but the region selector lists it only while it is the current map (`js/maps.js`), so players
+    do not land on an empty map. Without `"draft"` the build requires `players` on every co-op chest. Update
+    its row in `docs/ROADMAP.md` "Current state".
 
 ## Assets
 
