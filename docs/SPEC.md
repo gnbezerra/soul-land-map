@@ -189,6 +189,7 @@ cannot open yet:
 | `hidden` | the game's 遮蔽: inside a box, a bush or under a rock, reached by striking it. The Purple Demon Eye only highlights it, so it is not tagged `purple_demon_eye`. |
 | `ghostly_trace` | needs the Tang Sect skill Ghostly Trace |
 | `poison_seal`, `fire_seal`, `frost_seal` | from Suotuo on: a chest in green gas, on fire, or in an icy mist with snowflakes (frost, first seen in the Mixed Area), opened only with the Tang Sect skill Xuanyu Hand (level 1 for poison, 2 for fire and frost). The tag is the seal the player sees; its hint names the skill level. |
+| `wind_chime_feather`, `lizard_skeleton_fire` | from the Mixed Area on: needs the skill Wind Chime Feather (to jump high on its mushrooms and reach high places) or Lizard Skeleton Fire (to light its fog lamps), both from the encounter "Wind Feather, Vulture Fire", started at level 60. The names are the skills' (`SkillNameskill0919_lv0`, `SkillNameskill0920_lv0`); the game's other texts say "Wind Bell Feather" and "the fire of Lizard Corpse". |
 
 A marker may add its own tags on top of its entry's (one Tang Sect Chest Two chest also needs the Grappling
 Hook); its effective tags are the union. The popup shows the effective tags of the marker; the sidebar will

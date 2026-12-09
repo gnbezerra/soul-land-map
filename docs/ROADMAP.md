@@ -128,7 +128,7 @@ helps players more, and rewards need a lot of data collected in-game.
 | Tian Dou | the location-specific tags and height notes | the tables do not have them |
 | Sunset Forest | the location-specific tags and height notes | the tables do not have them |
 | Mixed Area | the 3 High-Level Chests: their positions checked, and notes or howtos for their puzzles | 2 need level 60 |
-| Mixed Area | the location-specific tags and height notes | the tables do not have them |
+| Mixed Area | the location-specific tags (`wind_chime_feather` on the chests up high, among others) and height notes | the tables do not have them |
 | next regions | their map images | tiles (`docs/DATA.md` "Adding a region") |
 | all | a native review of the ZH UI strings | they are the site's own translations |
 

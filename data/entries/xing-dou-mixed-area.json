@@ -100,11 +100,17 @@
   },
   "mushroom-forest-high-level": {
     "type": "chest_puzzle",
-    "size": 1
+    "size": 1,
+    "tags": [
+      "wind_chime_feather"
+    ]
   },
   "mist-forest-high-level": {
     "type": "chest_puzzle",
-    "size": 1
+    "size": 1,
+    "tags": [
+      "lizard_skeleton_fire"
+    ]
   },
   "mixed-zone-crystal-1": {
     "type": "crystal",
