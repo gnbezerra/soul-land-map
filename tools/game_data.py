@@ -491,7 +491,7 @@ def export(region, map_id, out_dir):
         mid = f"{map_id}-{n:04d}"
         kind = item["type"]
         if kind == "chest_coop":
-            todo.append(f"{mid}: players (chest_coop; required)")
+            todo.append(f"{mid}: players (chest_coop; the build warns while the map is a draft, then requires it)")
         if item.get("seal"):
             todo.append(f"{mid}: tag {SEAL_LIST} (Xuanyu Hand chest)")
         if item.get("hook_or_seal"):

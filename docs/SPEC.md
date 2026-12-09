@@ -103,7 +103,7 @@ Each map has an entry in `data/maps.json`:
 | `calibration` | `scaleX`, `offsetX`, `scaleY`, `offsetY` (below) |
 | `exploration` | `milestones`: the reward milestones of the exploration value (§7.3) |
 | `view` | optional; the rectangle the map opens on, in image pixels (`x`, `y`, `width`, `height`), for a region whose points fill only part of its image (Xing Dou Great Forest, the rest under fog); without it the map opens on the whole image |
-| `draft` | optional; `true` while the region's data is still being collected: its link opens it, but the region selector leaves it out |
+| `draft` | optional; `true` while the region's data is still being collected: its link opens it, but the region selector leaves it out, and the build lets co-op chests lack `players` for now (`docs/DATA.md` "Checks") |
 
 The calibration is two independent linear equations, without rotation:
 `px = scaleX * x + offsetX` and `py = scaleY * y + offsetY`. Game Y grows upward (like Leaflet's

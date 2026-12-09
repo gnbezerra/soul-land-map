@@ -27,7 +27,7 @@ markers.csv columns
     entry                                  entry id, or its English name (types that belong to an entry)
     entry_index                            number of the [Location N] link in the game's answer
     subtype      (divine_trial)            puzzle | combat
-    players      (chest_coop)              1 to 4
+    players      (chest_coop)              1 to 4; on a draft map it may stay empty while unknown (a warning)
                  (chest_challenge)         optional, 1 to 4; empty means a single player
     contract     (chest_contract)          wood | flame | frost
     pillar_x, pillar_y (chest_challenge)   optional, both or neither
@@ -100,6 +100,9 @@ REQUIRED_EXTRAS = {
     "mechanism": ["requires_seed"],
     "portal": ["to"],
 }
+# Required extras that a draft map may leave empty for now, with a warning: the tables do not have them, and
+# the map must build before the owner can calibrate it on the local site (docs/DATA.md "Adding a region").
+DRAFT_OPTIONAL = {("chest_coop", "players")}
 ENUMS = {"subtype": {"puzzle", "combat"}, "contract": {"wood", "flame", "frost"}}
 MARKER_COLUMNS = {"id", "type", "x", "y", "entry", "entry_index", "links", "tags", *EXTRA_COLUMNS}
 ENTRY_COLUMNS = {"id", "type", "name_en", "size", "tags",
@@ -249,7 +252,7 @@ def make_bounds_check(map_cfg, rep):
     return inside
 
 
-def load_markers(rows, map_id, entries, by_name, inside, rep):
+def load_markers(rows, map_id, entries, by_name, inside, rep, draft=False):
     markers = {}
     seen_index = {}
     id_pattern = re.compile(rf"^{re.escape(map_id)}-\d{{4,}}$")
@@ -283,7 +286,11 @@ def load_markers(rows, map_id, entries, by_name, inside, rep):
             if r.get(col) and mtype not in types:
                 rep.error(where, f"column '{col}' is only valid for type {', '.join(sorted(types))}")
         for col in REQUIRED_EXTRAS.get(mtype, []):
-            if not r.get(col):
+            if r.get(col):
+                continue
+            if draft and (mtype, col) in DRAFT_OPTIONAL:
+                rep.warn(where, f"no {col} yet for this {mtype} (allowed while the map is a draft)")
+            else:
                 rep.error(where, f"type '{mtype}' requires column '{col}'")
         for col, allowed in ENUMS.items():
             if r.get(col) and r[col] not in allowed:
@@ -557,7 +564,8 @@ def main():
 
     entries, texts, by_name = load_entries(entry_rows, rep)
     inside = make_bounds_check(maps[map_id], rep)
-    markers = load_markers(marker_rows, map_id, entries, by_name, inside, rep)
+    markers = load_markers(marker_rows, map_id, entries, by_name, inside, rep,
+                           draft=bool(maps[map_id].get("draft")))
     marker_texts = load_texts(text_rows, markers, rep)
     load_trials(stage_rows, markers, rep)
     cross_check(markers, entries, maps, rep)

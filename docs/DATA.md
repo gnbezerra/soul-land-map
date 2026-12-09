@@ -60,7 +60,7 @@ In every CSV file:
 | `entry` | for chests, crystals, encounters, teleports, viewpoints and seeds | entry id, or its English name when no other entry has it |
 | `entry_index` | optional | number of the `[Location N]` link in the in-game answer |
 | `subtype` | `divine_trial` | `puzzle` or `combat` |
-| `players` | `chest_coop`; optional for `chest_challenge` | 1 to 4; on a challenge, empty means a single player |
+| `players` | `chest_coop` (empty allowed on a draft map, with a warning); optional for `chest_challenge` | 1 to 4; on a challenge, empty means a single player |
 | `contract` | `chest_contract` | `wood`, `flame` or `frost` |
 | `pillar_x`, `pillar_y` | optional, `chest_challenge` | both or neither |
 | `seed` | optional, `seed` | number shown by the game when picking the seed up; leave it empty while unknown (the build warns) |
@@ -156,6 +156,7 @@ Errors (nothing is written):
 Warnings (the build still writes; `--strict` makes them errors):
 
 - entries that are still incomplete, `entry_index` gaps, ids that disappeared since the last build;
+- on a draft map, co-op chests without `players` yet (an error once the map is published);
 - seeds without a number yet, mechanisms and seeds that do not match, portals to maps not in `maps.json` yet;
 - Divine Trials, books, teleports and viewpoints without a name; Divine Trials without stages; combat stages
   without a recommended CP yet; stage levels that go down;

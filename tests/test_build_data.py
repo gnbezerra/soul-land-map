@@ -152,6 +152,13 @@ def remove(rows, row):
     rows.remove(row)
 
 
+def add_coop(f, players):
+    """A co-op chest in an entry of its own (the base fixture has none)."""
+    f["entries"].append({"id": "coop", "type": "chest_coop", "name_en": "Cooperative Chest", "size": "1"})
+    f["markers"].append({"id": "testmap-0012", "type": "chest_coop", "x": "900", "y": "900", "entry": "coop",
+                         "players": players})
+
+
 # (description, change to the fixture, expected text in one of the error lines)
 ERROR_CASES = [
     # markers.csv
@@ -185,6 +192,11 @@ ERROR_CASES = [
     ("extra column on another type", lambda f: marker(f, "testmap-0003").update(players="2"),
      "column 'players' is only valid for type chest_challenge, chest_coop"),
     ("required extra column missing", lambda f: marker(f, "testmap-0009").update(to=""),
+     "type 'portal' requires column 'to'"),
+    ("co-op chest without players on a published map", lambda f: add_coop(f, players=""),
+     "type 'chest_coop' requires column 'players'"),
+    ("other required extra missing on a draft map",
+     lambda f: (f["maps"][MAP].update(draft=True), marker(f, "testmap-0009").update(to="")),
      "type 'portal' requires column 'to'"),
     ("value outside an enum", lambda f: marker(f, "testmap-0008").update(subtype="riddle"),
      "subtype 'riddle' must be one of: combat, puzzle"),
@@ -258,6 +270,9 @@ WARNING_CASES = [
      "seed 1 has no mechanism yet"),
     ("seed without its number yet", lambda f: marker(f, "testmap-0010").update(seed=""),
      "no seed number yet for testmap-0010"),
+    ("co-op chest without players on a draft map",
+     lambda f: (f["maps"][MAP].update(draft=True), add_coop(f, players="")),
+     "no players yet for this chest_coop (allowed while the map is a draft)"),
     ("portal to a map not added yet", lambda f: marker(f, "testmap-0009").update(to="suotuo"),
      "portal destination 'suotuo' is not in maps.json yet"),
     ("teleport without a name", lambda f: remove(f["texts"], text(f, "testmap-0006", "name")),
