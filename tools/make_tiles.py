@@ -7,8 +7,9 @@ Usage:
 Convention: in pixel and tile space the origin is the top-left corner and y
 grows downwards (tiles are written to {z}/{x}/{y}.webp). This is what
 L.CRS.Simple uses by default: LatLng has lat pointing up, but the CRS
-transformation flips the sign when converting to pixels. The max zoom is the
-native one: at that zoom, 1 image pixel = 1 screen pixel. Images whose size is
+transformation flips the sign when converting to pixels. The deepest zoom
+written is the native one: at that zoom, 1 image pixel = 1 screen pixel.
+Images whose size is
 not tile * 2^n get a transparent margin on the right and bottom, without
 moving the origin.
 """
@@ -64,8 +65,10 @@ def main():
         print(f"zoom {z}: {n}x{n} tiles")
 
     print(f"\n{total_files} tiles, {total_bytes / 1e6:.1f} MB in {out}")
+    # maxZoom is one step above the native zoom: two steps (4x upscaled) was too blurry on a phone
+    # (docs/ROADMAP.md "Known gaps").
     print(f'\nFor data/maps.json:\n  "image": {{"width": {w}, "height": {h}}},\n'
-          f'  "tiles": {{"tileSize": {a.tile}, "maxNativeZoom": {max_z}, "maxZoom": {max_z + 2}}}')
+          f'  "tiles": {{"tileSize": {a.tile}, "maxNativeZoom": {max_z}, "maxZoom": {max_z + 1}}}')
 
 
 if __name__ == "__main__":
