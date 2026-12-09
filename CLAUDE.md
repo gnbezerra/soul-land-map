@@ -1,10 +1,10 @@
 # CLAUDE.md
 
 **Soul Land Map** is an unofficial interactive-map fansite for *Soul Land: New World*, live at
-<https://gnbezerra.github.io/soul-land-map/> (GitHub Pages, deployed from `main` by CI). Read `README.md` (running it),
-`docs/DATA.md` (data pipeline, game data, calibration, adding a region), `docs/SPEC.md` (design and behavior),
-`docs/GAME-NOTES.md` (facts about the game: counts, rules, loot) and `docs/ROADMAP.md` (state, next steps,
-known gaps). This file holds the rules; the details live there.
+<https://gnbezerra.github.io/soul-land-map/> (GitHub Pages, deployed from `main` by CI). Read `README.md` first.
+Then read the documents your task needs (README "Documentation" says which): `docs/DATA.md` to change data or
+add a region, `docs/SPEC.md` to change behavior, `docs/GAME-NOTES.md` for facts about the game,
+`docs/ROADMAP.md` for state and next steps. This file holds the rules; the details live there.
 
 ## Invariants
 
@@ -44,7 +44,7 @@ change (see "Adding complexity").
 
 | Decision | Why | Revisit when |
 | --- | --- | --- |
-| Plain HTML and JS ES modules, no framework, no bundler | ~1k lines of UI; nothing a framework would remove | UI state gets hard to keep consistent by hand, or the site grows many views |
+| Plain HTML and JS ES modules, no framework, no bundler | ~1.4k lines of UI; nothing a framework would remove | UI state gets hard to keep consistent by hand, or the site grows many views |
 | Third-party code is vendored (`vendor/leaflet`), no CDN | no third-party requests, reproducible, survives CDN outages | a dependency is impractical to vendor |
 | `package.json` holds dev tools only (today the Markdown linter), pinned by `package-lock.json`; the site has no npm dependency, and Node stays a dev tool | the linter pays for itself; nothing else needs npm | a runtime dependency or a bundler is proposed, or the dev tools get many or slow |
 | Static site, no backend or database; progress lives in the browser | nothing needs accounts or shared state | cross-device sync, user accounts, in-site community contributions |

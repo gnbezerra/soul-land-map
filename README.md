@@ -22,8 +22,8 @@ marker's link ("Copy link" in its popup).
 ## Documentation
 
 This table is the map of the documentation: which document answers which question, and so where each new
-piece of information goes. Read them in this order: `CLAUDE.md` first (AI agents load it on their own), then
-the others from top to bottom. `docs/LICENSING.md` is a reference, read when needed.
+piece of information goes. Read `CLAUDE.md` first (AI agents load it on their own) and this file, then the
+documents your task needs. `docs/LICENSING.md` is a reference, read when needed.
 
 | Document | Answers | Put there |
 | --- | --- | --- |
