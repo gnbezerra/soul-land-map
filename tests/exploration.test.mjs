@@ -33,14 +33,27 @@ test("rules and types with no data add nothing and are left out", () => {
 
 test("the real rules give the game's total for a map like Nuoding (3080)", () => {
   // Nuoding's game counters (SPEC 11): 264 normal and 16 decryption chests, 65 trial layers, 28 crystals,
-  // 5 encounters, 6 teleports and 4 viewpoints. Seeds are in no rule (their points are unconfirmed).
-  const { explorationRules } = JSON.parse(readFileSync(new URL("../data/categories.json", import.meta.url), "utf8"));
+  // 5 encounters, 6 teleports and 4 viewpoints.
   const value = explorationValue(modelOf({
     chest_normal: [0, 264], chest_coop: [0, 4], chest_challenge: [0, 6], chest_contract: [0, 6],
-    divine_trial: [0, 65], crystal: [0, 28], encounter: [0, 5], teleport: [0, 6], viewpoint: [0, 4], seed: [0, 8],
-  }), explorationRules);
+    divine_trial: [0, 65], crystal: [0, 28], encounter: [0, 5], teleport: [0, 6], viewpoint: [0, 4],
+  }), realRules());
   assert.equal(value.total, 3080);
 });
+
+test("the real rules give the game's cap for the Mixed Area (1635), its seeds at 5 each", () => {
+  // docs/GAME-NOTES.md "Exploration counts": 172 normal and 9 decryption chests (3 of them puzzle chests),
+  // 12 trial layers, 20 crystals, 2 encounters, 6 teleports and 8 seeds.
+  const value = explorationValue(modelOf({
+    chest_normal: [0, 172], chest_coop: [0, 2], chest_challenge: [0, 2], chest_contract: [0, 2], chest_puzzle: [0, 3],
+    divine_trial: [0, 12], crystal: [0, 20], encounter: [0, 2], teleport: [0, 6], seed: [0, 8],
+  }), realRules());
+  assert.equal(value.total, 1635);
+});
+
+function realRules() {
+  return JSON.parse(readFileSync(new URL("../data/categories.json", import.meta.url), "utf8")).explorationRules;
+}
 
 const milestones = [250, 500, 1000, 1500, 2000, 2500];
 

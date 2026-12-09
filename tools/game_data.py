@@ -59,10 +59,12 @@ TRIGGER_NAMES = {"4": "item", "8": "task", "20": "mount", "22": "other"}
 # although the game's English calls them "hidden" too: they need the Purple Demon Eye (紫极魔瞳), so they are
 # purple_demon_eye only.
 DESC_TAGS = {"钩爪": "grappling_hook", "紫极魔瞳": "purple_demon_eye", "遮蔽": "hidden"}
-# Xuanyu Hand chests carry a poison (Lv. 1) or fire (Lv. 2) seal; the tables do not say which.
+# Xuanyu Hand chests carry a poison (Lv. 1), fire or frost (Lv. 2) seal; the tables do not say which. The frost
+# seal is first seen in the Mixed Area, and the entry descriptions do not name it.
 SEAL_HINT = "玄玉手"
 HOOK_HINT = "钩爪"
-SEALS = {"poison_seal", "fire_seal"}
+SEALS = {"poison_seal", "fire_seal", "frost_seal"}
+SEAL_LIST = "poison_seal, fire_seal or frost_seal"
 # Tags the game data can tell (guarded: box_npc.BoxType 8; hidden: also a ShowNpc chest). Others, like a
 # grappling hook needed by one chest of an entry, are about where the chest is.
 DERIVED_TAGS = {"guarded", "hidden", *DESC_TAGS.values()}
@@ -78,9 +80,10 @@ NUMBER_WORDS = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5", 
 MARKER_HEADER = ["id", "type", "entry", "entry_index", "x", "y", "subtype", "players", "contract",
                  "pillar_x", "pillar_y", "seed", "requires_seed", "to", "links", "tags"]
 ENTRY_HEADER = ["id", "type", "name_en", "size", "tags", "name_pt", "name_zh", "desc_en", "desc_pt", "desc_zh"]
-TYPE_ORDER = ["chest_normal", "chest_coop", "chest_challenge", "chest_contract", "chest_boss", "divine_trial",
-              "crystal",
-              "encounter", "teleport", "viewpoint", "book", "chest_respawn"]
+TYPE_ORDER = ["chest_normal", "chest_coop", "chest_challenge", "chest_contract", "chest_boss", "chest_puzzle",
+              "divine_trial", "crystal", "encounter", "teleport", "viewpoint", "seed", "book", "chest_respawn"]
+# The decryption chest types, which are in no [Location N] list of their own (each is an entry of size 1).
+DECRYPTION_TYPES = ("chest_coop", "chest_challenge", "chest_contract", "chest_boss", "chest_puzzle")
 
 
 def game_xy(pos):
@@ -123,6 +126,9 @@ def decryption_kind(name_en):
         return "chest_coop", {}
     if name_en.startswith("Pillar of Empty Path"):
         return "chest_challenge", {}
+    if "High-Level Chest" in name_en:
+        # The Mixed Area's: each opens after a puzzle of its place (Blue Silver Bridge, Mushroom Forest...).
+        return "chest_puzzle", {}
     for prefix, contract in CONTRACTS.items():
         if name_en.startswith(prefix) and "Coffer" in name_en:
             return "chest_contract", {"contract": contract}
@@ -198,9 +204,6 @@ class Region:
                 entry["kind"] = kind
             else:
                 extra = {}
-            if kind == "seed":
-                self.skipped.append(("seeds are not exported yet (their number is not in these tables)", npc_id))
-                continue
             npc = self.npc.get(npc_id)
             if npc is None:
                 self.skipped.append(("no position in scene_static_npc", f"{npc_id} ({kind})"))
@@ -490,16 +493,18 @@ def export(region, map_id, out_dir):
         if kind == "chest_coop":
             todo.append(f"{mid}: players (chest_coop; required)")
         if item.get("seal"):
-            todo.append(f"{mid}: tag poison_seal or fire_seal (Xuanyu Hand chest)")
+            todo.append(f"{mid}: tag {SEAL_LIST} (Xuanyu Hand chest)")
         if item.get("hook_or_seal"):
-            todo.append(f"{mid}: tag grappling_hook, poison_seal or fire_seal (its entry mixes Grappling Hook and "
+            todo.append(f"{mid}: tag grappling_hook, {SEAL_LIST} (its entry mixes Grappling Hook and "
                         "Xuanyu Hand chests)")
+        if kind == "seed":
+            todo.append(f"{mid}: seed, the number the game shows on pickup (not in the tables)")
         if item["extra"].get("subtype") == "combat":
             unknown = [s for s in item.get("stages", []) if s["level"] is None]
             if unknown:
                 todo.append(f"{mid}: level of {len(unknown)} of its {len(item['stages'])} stages in stages.csv "
                             "(combat; required)")
-        lists = kind not in ("encounter", "chest_coop", "chest_challenge", "chest_contract", "chest_boss")
+        lists = kind != "encounter" and kind not in DECRYPTION_TYPES
         for x, y in item["points"]:
             row = dict.fromkeys(MARKER_HEADER, "")
             row.update(id=mid, type=kind, x=x, y=y, entry=entry_ids.get(item.get("note"), ""),
@@ -625,10 +630,10 @@ def compare(region, map_id, src_dir, maps):
             for tag in sorted((have - item["tags"]) & FULL_TAGS):
                 problems.append(f"{m['id']}: '{tag}' in the CSV, the game does not say so")
             if item.get("seal") and not have & SEALS:
-                problems.append(f"{m['id']}: a Xuanyu Hand chest without poison_seal or fire_seal")
+                problems.append(f"{m['id']}: a Xuanyu Hand chest without {SEAL_LIST}")
             if item.get("hook_or_seal") and len(have & (SEALS | {"grappling_hook"})) != 1:
                 problems.append(f"{m['id']}: its entry mixes Grappling Hook and Xuanyu Hand chests; the CSV must "
-                                "give it one of grappling_hook, poison_seal or fire_seal")
+                                f"give it one of grappling_hook, {SEAL_LIST}")
     section("Marker differences", problems)
 
     problems = []

@@ -31,7 +31,7 @@ markers.csv columns
                  (chest_challenge)         optional, 1 to 4; empty means a single player
     contract     (chest_contract)          wood | flame | frost
     pillar_x, pillar_y (chest_challenge)   optional, both or neither
-    seed         (seed)                    number shown by the game when picking it up
+    seed         (seed)                    optional until collected: number shown by the game when picking it up
     requires_seed (mechanism)              seed number needed to activate it
     to           (portal)                  id of the destination map
     links                                  related marker ids separated by ';'
@@ -71,13 +71,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 MARKER_TYPES = {
-    "chest_normal", "chest_coop", "chest_challenge", "chest_contract", "chest_boss", "chest_respawn", "crystal",
+    "chest_normal", "chest_coop", "chest_challenge", "chest_contract", "chest_boss", "chest_puzzle", "chest_respawn",
+    "crystal",
     "divine_trial", "encounter", "teleport", "viewpoint", "seed", "mechanism",
     "portal", "book",
 }
 # Types whose markers belong to an exploration entry (the in-game list).
 ENTRY_TYPES = {
-    "chest_normal", "chest_coop", "chest_challenge", "chest_contract", "chest_boss", "chest_respawn", "crystal",
+    "chest_normal", "chest_coop", "chest_challenge", "chest_contract", "chest_boss", "chest_puzzle", "chest_respawn",
+    "crystal",
     "encounter", "teleport", "viewpoint", "seed",
 }
 # Extra column -> the only marker types where it may be filled in.
@@ -95,7 +97,6 @@ REQUIRED_EXTRAS = {
     "divine_trial": ["subtype"],
     "chest_coop": ["players"],
     "chest_contract": ["contract"],
-    "seed": ["seed"],
     "mechanism": ["requires_seed"],
     "portal": ["to"],
 }
@@ -485,6 +486,9 @@ def cross_check(markers, entries, maps, rep):
                 rep.warn(eid, f"entry_index gaps: {gaps}")
 
     seeds = [m for m in markers.values() if m["type"] == "seed"]
+    no_number = sorted(m["id"] for m in seeds if "seed" not in m)
+    if no_number:
+        rep.warn("seed", f"no seed number yet for {', '.join(no_number)}")
     seed_numbers = Counter(m["seed"] for m in seeds if "seed" in m)
     for n, c in seed_numbers.items():
         if c > 1:

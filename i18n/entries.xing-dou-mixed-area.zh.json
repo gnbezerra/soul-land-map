@@ -1,0 +1,118 @@
+{
+  "mushroom-forest-lower-level-1": {
+    "name": "蘑菇森林下层宝箱一",
+    "description": "找到蘑菇森林下层散落的初级宝箱。"
+  },
+  "mushroom-forest-lower-level-2": {
+    "name": "蘑菇森林下层宝箱二",
+    "description": "找到蘑菇森林下层散落的初级宝箱。"
+  },
+  "mushroom-forest-lower-level-3": {
+    "name": "蘑菇森林下层宝箱三",
+    "description": "找到蘑菇森林下层散落的初级宝箱。"
+  },
+  "mushroom-forest-upper-level": {
+    "name": "蘑菇森林上层宝箱",
+    "description": "找到蘑菇森林上层散落的初级宝箱。"
+  },
+  "training-woodland": {
+    "name": "九练林地宝箱",
+    "description": "找到九练林地散落的初级宝箱。"
+  },
+  "mist-forest-1": {
+    "name": "迷雾之森宝箱一",
+    "description": "找到迷雾之森散落的初级宝箱。"
+  },
+  "mist-forest-2": {
+    "name": "迷雾之森宝箱二",
+    "description": "找到迷雾之森散落的初级宝箱。"
+  },
+  "land-torment": {
+    "name": "苦痛之地宝箱",
+    "description": "找到苦痛之地散落的初级宝箱。"
+  },
+  "tang-sect-1": {
+    "name": "唐门宝箱一",
+    "description": "使用紫极魔瞳，找到地图内所有散落的隐形唐门宝箱。"
+  },
+  "tang-sect-2": {
+    "name": "唐门宝箱二",
+    "description": "使用紫极魔瞳，找到地图内所有散落的隐形唐门宝箱。"
+  },
+  "tang-sect-3": {
+    "name": "唐门宝箱三",
+    "description": "使用紫极魔瞳，找到地图内所有散落的变形唐门宝箱。"
+  },
+  "tang-sect-4": {
+    "name": "唐门宝箱四",
+    "description": "使用玄玉手，找到地图内散落的元素唐门宝箱。"
+  },
+  "guardian": {
+    "name": "守护宝箱",
+    "description": "找到在星斗大森林混合区所有怪物守护的宝箱。"
+  },
+  "mist": {
+    "name": "迷雾宝箱",
+    "description": "使用蜥骸之火点亮雾灯，找到地图内所有的初级迷雾宝箱。"
+  },
+  "coop-1": {
+    "name": "合作宝箱一",
+    "description": "找到九练林地的高级宝箱，与其他魂师合作开启宝箱。"
+  },
+  "coop-2": {
+    "name": "合作宝箱二",
+    "description": "找到苦痛之地的高级宝箱，与其他魂师合作开启宝箱。"
+  },
+  "pillar-empty-path-1": {
+    "name": "空行之柱一",
+    "description": "通过空行之柱，找到九练林地隐藏的高级宝箱。"
+  },
+  "pillar-empty-path-2": {
+    "name": "空行之柱二",
+    "description": "通过空行之柱，找到苦痛之地隐藏的高级宝箱。"
+  },
+  "dragonwood-coffer-1": {
+    "name": "龙木契匣一",
+    "description": "有神明取东方龙木之精，结为神契，用以守护珍贵之物。神契牢不可破，唯有寻得契石，方能解开。"
+  },
+  "dragonwood-coffer-2": {
+    "name": "龙木契匣二",
+    "description": "有神明取东方龙木之精，结为神契，用以守护珍贵之物。神契牢不可破，唯有寻得契石，方能解开。"
+  },
+  "blue-silver-bridge-high-level": {
+    "name": "蓝银桥高级宝箱",
+    "description": "使用蓝银之种，通过蓝银桥玩法找到高级宝箱。"
+  },
+  "mushroom-forest-high-level": {
+    "name": "蘑菇森林高级宝箱",
+    "description": "使用风铃之羽在蘑菇伞上探索，找到蘑菇森林高级宝箱。"
+  },
+  "mist-forest-high-level": {
+    "name": "迷雾之森高级宝箱",
+    "description": "使用蜥骸之火点亮雾灯，找到迷雾之森高级宝箱。"
+  },
+  "mixed-zone-crystal-1": {
+    "name": "星斗大森林混合区结晶一",
+    "description": "找到散落在星斗大森林混合区的所有修罗神念结晶。"
+  },
+  "mixed-zone-crystal-2": {
+    "name": "星斗大森林混合区结晶二",
+    "description": "找到散落在星斗大森林混合区的所有修罗神念结晶。"
+  },
+  "blue-silver-emperors-gift": {
+    "name": "蓝银皇的馈赠",
+    "description": "收集全部的蓝银草籽，获得蓝银皇馈赠的宝藏"
+  },
+  "wind-feather-vulture-fire": {
+    "name": "风之羽，鹫之火",
+    "description": "最近星斗大森林异动频繁，猎魂协会的荀鸿会长正为人手不足发愁"
+  },
+  "blue-silver-grass-seeds": {
+    "name": "蓝银草籽",
+    "description": "探索并收集星斗大森林混合区的所有蓝银草籽"
+  },
+  "light-up-teleport": {
+    "name": "点亮！传送",
+    "description": "激活星斗大森林混合区内所有传送点。"
+  }
+}

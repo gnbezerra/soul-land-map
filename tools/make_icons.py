@@ -10,8 +10,9 @@ ExportedProject/Assets/ui/atlas/ with the atlas PNG and one <sprite>.asset (YAML
 The sprite's m_Rect is its place in the atlas, in pixels, with y counted from the bottom.
 Only plain rectangles are supported (settingsRaw 0: not rotated, not tightly packed).
 
-Output: one PNG per entry of ICONS, plus one per entry of TINTS (an icon of ICONS multiplied by a color), trimmed to the drawing (alpha > ALPHA_CUT) and centered on a
-transparent square, so every icon fills its box the same way. Icons larger than MAX_SIZE are
+Output: one PNG per entry of ICONS, plus one per entry of TINTS (an icon of ICONS multiplied by a
+color) and of SILHOUETTES (a sprite filled with one color), trimmed to the drawing (alpha > ALPHA_CUT)
+and centered on a transparent square, so every icon fills its box the same way. Icons larger than MAX_SIZE are
 scaled down. data/categories.json refers to the output names.
 
 The raw atlases are game assets and stay out of git (maps/ is ignored); only the output is
@@ -38,12 +39,21 @@ ICONS = {
     "portal": ("worldmappanel", "dt_icon_csd"),
     "book": ("commonui", "handbook_icon_title"),
     "boss": ("worldmappanel", "sjsl_icon_boss"),
+    "seed": ("worlduipanel", "dt_icon_cz"),                       # the seed's emblem on the world UI
 }
 # Output name -> (icon of ICONS, RGB it is multiplied by): white turns into the color, the outline stays dark.
 # The respawned chests are the chest in purple, after the Purple Demon Eye that shows them (chosen with the
 # owner in a preview against a badge, which the map hides when zoomed out).
 TINTS = {
     "chest_respawn": ("chest", (214, 120, 255)),
+    # The High-Level Chests are the chest in gold: a corner badge vanished at chest size (preview, 2026-12-08).
+    "chest_puzzle": ("chest", (255, 200, 90)),
+}
+# Output name -> (atlas, sprite, RGB): the sprite's drawing filled with the color, alpha kept. The mechanism
+# is the green sprout of the map (dt_icon_cz) in white, like the white plant emblem the game shows on it
+# (chosen with the owner in a preview, 2026-12-08); the sprout itself is not used.
+SILHOUETTES = {
+    "mechanism": ("worldmappanel", "dt_icon_cz", (255, 255, 255)),
 }
 ALPHA_CUT = 16
 MAX_SIZE = 64
@@ -107,6 +117,13 @@ def tint(icon, rgb):
     return Image.merge("RGBA", (r, g, b, a))
 
 
+def fill(icon, rgb):
+    """The icon's drawing in one color: every pixel becomes `rgb`; alpha unchanged."""
+    out = Image.new("RGBA", icon.size, (*rgb, 0))
+    out.putalpha(icon.getchannel("A"))
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     root = Path(__file__).resolve().parent.parent
@@ -117,15 +134,20 @@ def main(argv=None):
     atlases, errors = {}, []
     a.out.mkdir(parents=True, exist_ok=True)
     icons = {}
-    for name, (atlas, sprite) in ICONS.items():
+    sources = [(name, atlas, sprite, None) for name, (atlas, sprite) in ICONS.items()]
+    sources += [(name, atlas, sprite, rgb) for name, (atlas, sprite, rgb) in SILHOUETTES.items()]
+    for name, atlas, sprite, rgb in sources:
         try:
             folder = atlas_dir(a.raw, atlas)
             if atlas not in atlases:
                 atlases[atlas] = load_atlas(folder)
             icon = cut(atlases[atlas], sprite_rect(folder, sprite))
+            if rgb is None:
+                icons[name] = icon
+            else:
+                icon = fill(icon, rgb)
             icon.save(a.out / f"{name}.png", optimize=True)
-            icons[name] = icon
-            print(f"{name}.png  {icon.width}x{icon.height}  ({atlas}/{sprite})")
+            print(f"{name}.png  {icon.width}x{icon.height}  ({atlas}/{sprite}{'' if rgb is None else f' filled {rgb}'})")
         except (IconError, OSError) as e:
             errors.append(f"ERROR {name}: {e}")
     for name, (base, rgb) in TINTS.items():

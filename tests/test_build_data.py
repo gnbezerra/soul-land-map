@@ -256,6 +256,8 @@ WARNING_CASES = [
      "requires seed 2 but no seed marker has that number"),
     ("seed without its mechanism", lambda f: marker(f, "testmap-0011").update(requires_seed="2"),
      "seed 1 has no mechanism yet"),
+    ("seed without its number yet", lambda f: marker(f, "testmap-0010").update(seed=""),
+     "no seed number yet for testmap-0010"),
     ("portal to a map not added yet", lambda f: marker(f, "testmap-0009").update(to="suotuo"),
      "portal destination 'suotuo' is not in maps.json yet"),
     ("teleport without a name", lambda f: remove(f["texts"], text(f, "testmap-0006", "name")),

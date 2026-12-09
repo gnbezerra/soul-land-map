@@ -301,6 +301,7 @@ class Extraction(unittest.TestCase):
     def test_decryption_kind_finds_the_type_anywhere_in_the_name(self):
         self.assertEqual(game_data.decryption_kind("Moon Pavilion Cooperative Chest Two"), ("chest_coop", {}))
         self.assertEqual(game_data.decryption_kind("Odd Chest"), (None, {}))
+        self.assertEqual(game_data.decryption_kind("Mist Forest High-Level Chest"), ("chest_puzzle", {}))
 
     def test_trials_teleports_books_and_encounters(self):
         [trial] = self.items("divine_trial")
@@ -430,6 +431,40 @@ class CommandLine(unittest.TestCase):
         self.assertNotIn("in entry 'Guardian Chest' in the CSV", out)
         self.assertNotIn("North Teleport Point", out)
 
+    def test_puzzle_chests_and_seeds(self):
+        # The Mixed Area's High-Level Chests are decryption chests of a type of their own, with no entry_index;
+        # its seeds are exported with their position and entry_index, and their number is left to the owner.
+        explore_cols, explore = TABLES["scene_explore"]
+        notes_cols, notes = TABLES["scene_explore_note"]
+        npcs_cols, npcs = TABLES["scene_static_npc"]
+        tables = {**TABLES,
+                  "scene_explore": (explore_cols, explore + [
+                      {"Id": 20, "SceneId": SCENE, "Type": 1, "ShowType": 2, "NpcId": "box_hl", "NoteId": 114},
+                      {"Id": 21, "SceneId": SCENE, "Type": 8, "ShowType": 6, "NpcId": "seed_2", "NoteId": 801},
+                      {"Id": 22, "SceneId": SCENE, "Type": 8, "ShowType": 6, "NpcId": "seed_1", "NoteId": 801}]),
+                  "scene_explore_note": (notes_cols, notes + [{"Id": 114, "Order": 6, "NoteName": "N114"},
+                                                              {"Id": 801, "Order": 10, "NoteName": "N801"}]),
+                  "scene_static_npc": (npcs_cols, npcs + [npc("box_hl", 550, 550), npc("seed_1", 560, 560, "ShowNpc"),
+                                                          npc("seed_2", 570, 570, "ShowNpc")])}
+        game = Path(self.tmp.name) / "game5"
+        make_game(game, tables)
+        texts = {"N114": "Bridge High-Level Chest", "N801": "Seeds"}
+        for name, lang in (("language_english", "en"), ("language_portuguese", "pt"), ("language", "zh")):
+            columns, rows = cols("Id:string Zhs:string"), [{"Id": k, "Zhs": v} for k, v in {**TEXTS, **texts}.items()]
+            (game / "BuildRes" / "config" / f"{name}.xc").write_bytes(encode_table(columns, rows))
+        self.game = game
+        code, out = self.run_tool("export")
+        self.assertEqual(code, 0, out)
+        markers = read_rows(self.src / "markers.csv")
+        [puzzle] = [m for m in markers if m["type"] == "chest_puzzle"]
+        self.assertEqual((puzzle["entry"], puzzle["entry_index"], puzzle["x"]), ("bridge-high-level", "", "550"))
+        seeds = [m for m in markers if m["type"] == "seed"]
+        self.assertEqual([(m["entry"], m["entry_index"], m["x"], m["seed"]) for m in seeds],
+                         [("seeds", "1", "570", ""), ("seeds", "2", "560", "")])
+        for m in seeds:
+            self.assertIn(f"to fill in: {m['id']}: seed, the number the game shows on pickup", out)
+        self.assertNotIn("seeds are not exported", out)
+
     def test_milestones_above_the_value_cap_are_flagged(self):
         code, out = self.run_tool("export")
         self.assertNotIn("above the exploration value cap", out)  # 10, 20, 30 under a cap of 300
@@ -464,7 +499,8 @@ class CommandLine(unittest.TestCase):
         entries = {e["id"]: e["tags"] for e in read_rows(self.src / "entries.csv")}
         self.assertEqual((entries["lake-1"], entries["tang-sect-1"], entries["guardian"]),
                          ("hidden", "purple_demon_eye", "guarded"))
-        self.assertIn("to fill in: testmap-0001: tag grappling_hook, poison_seal or fire_seal (its entry mixes", out)
+        self.assertIn("to fill in: testmap-0001: tag grappling_hook, poison_seal, fire_seal or frost_seal (its entry "
+                      "mixes", out)
         mixed = "testmap-0001: its entry mixes Grappling Hook and Xuanyu Hand chests"
         self.assertIn(mixed, self.run_tool("compare")[1])
         markers = read_rows(self.src / "markers.csv")

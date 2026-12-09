@@ -55,7 +55,7 @@ In every CSV file:
 | Column | Required | Meaning |
 | --- | --- | --- |
 | `id` | always | `<map>-0001`: unique, permanent, never reused |
-| `type` | always | `chest_normal`, `chest_coop`, `chest_challenge`, `chest_contract`, `chest_boss`, `chest_respawn`, `crystal`, `divine_trial`, `encounter`, `teleport`, `viewpoint`, `seed`, `mechanism`, `portal`, `book` |
+| `type` | always | `chest_normal`, `chest_coop`, `chest_challenge`, `chest_contract`, `chest_boss`, `chest_puzzle`, `chest_respawn`, `crystal`, `divine_trial`, `encounter`, `teleport`, `viewpoint`, `seed`, `mechanism`, `portal`, `book` |
 | `x`, `y` | always | game coordinates, as shown in the game UI |
 | `entry` | for chests, crystals, encounters, teleports, viewpoints and seeds | entry id, or its English name when no other entry has it |
 | `entry_index` | optional | number of the `[Location N]` link in the in-game answer |
@@ -63,7 +63,7 @@ In every CSV file:
 | `players` | `chest_coop`; optional for `chest_challenge` | 1 to 4; on a challenge, empty means a single player |
 | `contract` | `chest_contract` | `wood`, `flame` or `frost` |
 | `pillar_x`, `pillar_y` | optional, `chest_challenge` | both or neither |
-| `seed` | `seed` | number shown by the game when picking the seed up |
+| `seed` | optional, `seed` | number shown by the game when picking the seed up; leave it empty while unknown (the build warns) |
 | `requires_seed` | `mechanism` | seed number needed to activate it |
 | `to` | `portal` | destination map id |
 | `links` | optional | related marker ids, separated by `;` |
@@ -156,7 +156,7 @@ Errors (nothing is written):
 Warnings (the build still writes; `--strict` makes them errors):
 
 - entries that are still incomplete, `entry_index` gaps, ids that disappeared since the last build;
-- mechanisms and seeds that do not match, portals to maps not in `maps.json` yet;
+- seeds without a number yet, mechanisms and seeds that do not match, portals to maps not in `maps.json` yet;
 - Divine Trials, books, teleports and viewpoints without a name; Divine Trials without stages; combat stages
   without a recommended CP yet; stage levels that go down;
 - marker tags already on the entry.
@@ -198,7 +198,7 @@ What comes from the tables:
 | their game coordinates | `scene_static_npc`, the NPC's spawn point: `round(X + 512)`, `round(Z + 512)`; the in-game readout matches them exactly or within 1 |
 | entries, in the in-game order, with their official names and descriptions | `scene_explore_note`; an entry with no name there takes its one object's name, as the game's list does |
 | `entry_index` | the order of the `[Location N]` links |
-| the decryption chest kinds and the contract elements | the entry's English name ("Cooperative Chest" anywhere in it, "Pillar of Empty Path", the Coffers' elements), else `box_npc` (`BoxType` 8, a chest guarded by a boss, is a `chest_boss`). `BoxType` alone does not tell co-op from challenge chests: Nuoding's mix 5, 9 and 12 |
+| the decryption chest kinds and the contract elements | the entry's English name ("Cooperative Chest" anywhere in it, "Pillar of Empty Path", "High-Level Chest" anywhere in it, the Coffers' elements), else `box_npc` (`BoxType` 8, a chest guarded by a boss, is a `chest_boss`). `BoxType` alone does not tell co-op from challenge chests: Nuoding's mix 5, 9 and 12 |
 | the tags `guarded`, `hidden`, `grappling_hook` and `purple_demon_eye` | `box_npc` (`BoxType` 8 is `guarded`), the NPC's `Script` (`ShowNpc` is `hidden`) and the entry's Chinese description: 遮蔽 is `hidden`, 钩爪 `grappling_hook`, 紫极魔瞳 `purple_demon_eye`. The invisible (隐形) Tang Sect chests are `purple_demon_eye` only, although the game's English calls them "hidden" too |
 | Divine Trial names, subtypes, stars and recommended CP | `discover_controller*` |
 | the `level` of combat stages | each layer's `Condition` in `discover_controller_level`, a `player_condition` row (`Type` 1, `Param` `1,<level>`); it matched all 80 levels collected in-game in Nuoding and Suotuo (2026-11-22) |
@@ -218,7 +218,7 @@ Objects the game counts but lists in no entry get an entry of the site's own, `u
 Not in the tables, so still collected in-game:
 
 - the `players` of co-op chests;
-- the poison or fire seal on Xuanyu Hand chests, and the location-specific tags;
+- the poison, fire or frost seal on Xuanyu Hand chests, and the location-specific tags;
 - which chests of an entry that names both the Grappling Hook and the Xuanyu Hand need which (Xing Dou Great
   Forest's Tang Sect Chest Three): `export` asks for each chest's tag and `compare` checks that it has one.
   Ask the owner to check in-game. The grappling-hook points (`scene_static_hoolclaw`) do not tell it: the
@@ -227,7 +227,9 @@ Not in the tables, so still collected in-game:
   one;
 - the pillars of challenge chests;
 - notes, howtos and `links`;
-- portals and seeds;
+- portals;
+- the number of each seed (`export` asks for it), and the mechanisms: the tables have no link between a
+  seed and the mechanism that takes it;
 - encounters triggered by an item, a task or a mount (Ownerless Objects is one).
 
 ## Collecting in-game
@@ -269,6 +271,7 @@ not read from the game code. It was checked against the points the owner measure
 | Xing Dou Great Forest | 2048² | ±1.874597 | 64.206321, 1943.041569 | RMS 1.8 px (1.0 game units) over 9 points, a constant 0.85 units in X |
 | Tian Dou City Area | 2048² | ±1.28 | 472.709565, 1863.012174 | RMS 1.0 px (0.8 game units) over 10 points, worst 1.5 px |
 | Sunset Forest | 2048² | ±2 | 0, 2048 | RMS 1.2 px (0.6 game units) over 10 points, worst 2.2 px |
+| Mixed Area of Xing Dou Forest | 4096² | ±3.770796 | 123.910353, 3988.484412 | RMS 2.2 px (0.6 game units) over 10 points, worst 3.1 px |
 
 The game's readout is rounded to whole units, and Suotuo's own map draws the character a few pixels off, so
 these errors are within what the points can tell. Markers store game coordinates, so changing the calibration
@@ -299,9 +302,8 @@ The steps, in order (each one is described above or under "Assets"):
 
 1. **Pick the map id.** Map ids use hyphens, as they go in the address (`#tian-dou`), and are permanent.
    Portals already use `tian-dou` (Tian Dou City Area), `xing-dou-mixed-area` (Mixed Area of Xing Dou
-   Forest), `sunset-forest` and `dragon-island` (a map the site leaves out, SPEC §4.9). Proposed for the last
-   region, to confirm with the owner when it
-   is added: `city-of-slaughter`.
+   Forest), `sunset-forest`, `city-of-slaughter` (City of Slaughter, the last region; chosen by the owner on
+   2026-12-08) and `dragon-island` (a map the site leaves out, SPEC §4.9).
 2. **Name it** in `i18n/en.json`, `pt.json` and `zh.json` (`map.<id>`, the official name). `game_data.py`
    finds the region by the English one.
 3. **Make the tiles** from the map image ("Assets"). The image stays in `maps/` (ignored by git) and may keep
@@ -348,7 +350,8 @@ The icons in `icons/*.png` are sprites from the game's UI atlases.
    drawing and centers it on a square.
 
 Which sprite becomes which icon is the `ICONS` table at the top of the script; `TINTS` lists the icons made by
-tinting another (the purple respawned chest). Which sprite a type uses, and why, is designed in SPEC §9.
+tinting another (the purple respawned chest, the gold puzzle chest), and `SILHOUETTES` the sprites filled with
+one color (the white mechanism). Which sprite a type uses, and why, is designed in SPEC §9.
 
 ### Site icon
 

@@ -1,0 +1,118 @@
+{
+  "mushroom-forest-lower-level-1": {
+    "name": "Mushroom Forest Lower-Level Chest 1",
+    "description": "Find the scattered beginner chests in the Mushroom Forest Lower-Level."
+  },
+  "mushroom-forest-lower-level-2": {
+    "name": "Mushroom Forest Lower-Level Chest 2",
+    "description": "Find the scattered beginner chests in the Mushroom Forest Lower-Level."
+  },
+  "mushroom-forest-lower-level-3": {
+    "name": "Mushroom Forest Lower-Level Chest 3",
+    "description": "Find the scattered beginner chests in the Mushroom Forest Lower-Level."
+  },
+  "mushroom-forest-upper-level": {
+    "name": "Mushroom Forest Upper-Level Chest",
+    "description": "Find the scattered beginner chests in the Mushroom Forest Upper-Level."
+  },
+  "training-woodland": {
+    "name": "Training Woodland Chest",
+    "description": "Find the scattered beginner chests in the Training Woodland."
+  },
+  "mist-forest-1": {
+    "name": "Mist Forest Chest 1",
+    "description": "Find the scattered beginner chests in the Mist Forest."
+  },
+  "mist-forest-2": {
+    "name": "Mist Forest Chest 2",
+    "description": "Find the scattered beginner chests in the Mist Forest."
+  },
+  "land-torment": {
+    "name": "Land of Torment Chest",
+    "description": "Find the scattered beginner chests in the Land of Torment."
+  },
+  "tang-sect-1": {
+    "name": "Tang Sect Chest One",
+    "description": "Use the Purple Demon Eye to locate all the scattered hidden Tang Sect chests on the map."
+  },
+  "tang-sect-2": {
+    "name": "Tang Sect Chest Two",
+    "description": "Use the Purple Demon Eye to locate all the scattered hidden Tang Sect chests on the map."
+  },
+  "tang-sect-3": {
+    "name": "Tang Sect Chest Three",
+    "description": "Use the Purple Demon Eye to locate all the scattered transformed Tang Sect chests on the map."
+  },
+  "tang-sect-4": {
+    "name": "Tang Sect Chest Four",
+    "description": "Use the Xuanyu Hand to find the elemental Tang Sect chests scattered on the map."
+  },
+  "guardian": {
+    "name": "Guardian Chest",
+    "description": "Find all chests guarded by monsters in the Xing Dou Forest Mixed Zone."
+  },
+  "mist": {
+    "name": "Mist Chest",
+    "description": "Use the fire of Lizard Corpse to light up the fog lamps and find all the primary mist treasure chests on the map."
+  },
+  "coop-1": {
+    "name": "Cooperative Chest One",
+    "description": "Find the advanced treasure chest in Training Woods and collaborate with other soul masters to open it."
+  },
+  "coop-2": {
+    "name": "Cooperative Chest Two",
+    "description": "Find the advanced treasure chest in the Land of Suffering and cooperate with other Soul Masters to open it."
+  },
+  "pillar-empty-path-1": {
+    "name": "Pillar of Empty Path I",
+    "description": "Use the Pillar of Empty Path to find the hidden advanced treasure chest in the Training Woodland."
+  },
+  "pillar-empty-path-2": {
+    "name": "Pillar of Empty Path II",
+    "description": "Use the Pillar of Empty Path to find the hidden advanced treasure chest in the Land of Suffering."
+  },
+  "dragonwood-coffer-1": {
+    "name": "Dragonwood Coffer I",
+    "description": "Gods took the essence of the eastern Dragonwood and formed a divine covenant to protect precious items. Find the covenant stone to unlock it."
+  },
+  "dragonwood-coffer-2": {
+    "name": "Dragonwood Coffer II",
+    "description": "Gods took the essence of the eastern Dragonwood and formed a divine covenant to protect precious items. Find the covenant stone to unlock it."
+  },
+  "blue-silver-bridge-high-level": {
+    "name": "Blue Silver Bridge High-Level Chest",
+    "description": "Use Blue Silver Seeds to find the high-level chests in the Blue Silver Bridge gameplay."
+  },
+  "mushroom-forest-high-level": {
+    "name": "Mushroom Forest High-Level Chest",
+    "description": "Use Wind Bell Feathers to explore the Mushroom Umbrella and find the Mushroom Forest High-Level Chest."
+  },
+  "mist-forest-high-level": {
+    "name": "Mist Forest High-Level Chest",
+    "description": "Use the fire of Lizard Corpse to light up the fog lamps and find the advanced treasure chest in the Misty Forest."
+  },
+  "mixed-zone-crystal-1": {
+    "name": "Xing Dou Forest Mixed Zone Crystal 1",
+    "description": "Find all Asura God Mind Crystals scattered in the Xing Dou Forest Mixed Zone."
+  },
+  "mixed-zone-crystal-2": {
+    "name": "Xing Dou Forest Mixed Zone Crystal 2",
+    "description": "Find all Asura God Mind Crystals scattered in the Xing Dou Forest Mixed Zone."
+  },
+  "blue-silver-emperors-gift": {
+    "name": "The Blue Silver Emperor's Gift",
+    "description": "Collect all the Blue Silver Grass Seeds to receive a treasure bestowed by the Blue Silver Emperor."
+  },
+  "wind-feather-vulture-fire": {
+    "name": "Wind Feather, Vulture Fire",
+    "description": "Recently, the Xing Dou Forest has been experiencing frequent disturbances, and President Xun Hong of the Soul Hunting Association is worried about the shortage of personnel."
+  },
+  "blue-silver-grass-seeds": {
+    "name": "Blue Silver Grass Seeds",
+    "description": "Explore and collect all Blue Silver Grass Seeds in the Xing Dou Forest Mixed Zone"
+  },
+  "light-up-teleport": {
+    "name": "Light Up! Teleport",
+    "description": "Activate all teleport points in the Xing Dou Forest Mixed Zone."
+  }
+}

@@ -23,6 +23,7 @@ checks pass (README "CI and deploy").
 | Xing Dou Great Forest | 2048² | 0–3, `maxZoom` 4 | Published on 2026-11-22: 64 markers, 16 entries, all from the game tables, matching every counter of the game, plus the owner's tags and portals; location-specific tags and height notes still to come |
 | Tian Dou City Area | 2048² | 0–3, `maxZoom` 4 | Published on 2026-11-23: 346 markers, 61 entries, from the game tables plus the owner's in-game data, matching every counter of the game; location-specific tags and height notes still to come |
 | Sunset Forest | 2048² | 0–3, `maxZoom` 4 | Published on 2026-11-24: 251 markers, 29 entries, from the game tables plus the owner's in-game data, matching every counter of the game; calibration checked; location-specific tags and height notes still to come |
+| Mixed Area of Xing Dou Forest | 4096² | 0–4, `maxZoom` 5 | Draft since 2026-12-08: 231 markers, 29 entries, from the game tables plus the owner's in-game data, matching every counter of the game; calibration checked; the High-Level Chests' notes, the location-specific tags and height notes still to come |
 
 - Nuoding was checked against the game tables on 2026-11-16 (`tools/game_data.py compare nuoding`: no
   differences). The recommended CP of the combat stages, the stars of their layers 4 and 7, two books and the
@@ -50,6 +51,16 @@ checks pass (README "CI and deploy").
   10 points the owner measured (`docs/DATA.md` "Calibration"). Its two co-op entries share one name in the
   game, so the build now allows a shared `name_en` (`docs/DATA.md` "The CSV files"). The owner made it
   public on 2026-11-24.
+- The Mixed Area's CSVs were exported from the game tables on 2026-12-06, then completed with the owner's
+  in-game data on 2026-12-08: co-op players, the challenge pillars, the seals (a new one, the frost seal),
+  the seed numbers, the 8 mechanisms, the portals, and the encounter "The Blue Silver Emperor's Gift" at its
+  chest, linked to the 8 seeds. The region brought a decryption chest type (`chest_puzzle`, its 3 High-Level
+  Chests), the first seeds, which `export` now writes without their number, and a `seeds` exploration rule
+  (SPEC §4.2). Their icons (the gold chest, the seed emblem, the white mechanism) were chosen with the owner
+  in a preview on 2026-12-08 (SPEC §9). `compare` finds its 220 points from the tables exact. Its calibration comes from
+  `map_position`, checked on 2026-12-08 against 10 points the owner measured (`docs/DATA.md` "Calibration").
+  Part of the region is out of reach before level 60 (`docs/GAME-NOTES.md` "Exploration counts"), and the
+  owner is at level 55, so some of its data comes later.
 - Until 2026-11-22, `compare` reported 27 invisible Tang Sect chests of Nuoding and Suotuo as missing the
   `hidden` tag; that was the same wrong rule, and the CSVs were right.
 - The counts of each region, by category: `docs/GAME-NOTES.md` "Exploration counts".
@@ -103,8 +114,7 @@ helps players more, and rewards need a lot of data collected in-game.
    in the data already). Needs a preview.
 4. **Rewards, items and loot** (SPEC §4.8): popup rewards with icons, including the Divine Trial layer
    rewards.
-5. **Icon leftovers**, when they come up: sprites for `seed` (candidate `dt_icon_cz`) and `mechanism`,
-   when the Mixed Area arrives; sharper major icons on 2x screens if the softness shows ("Known gaps").
+5. **Icon leftovers**: sharper major icons on 2x screens if the softness shows ("Known gaps").
 
 ## Waiting on the owner
 
@@ -117,15 +127,16 @@ helps players more, and rewards need a lot of data collected in-game.
 | Xing Dou Great Forest | the location-specific tags and height notes | the tables do not have them |
 | Tian Dou | the location-specific tags and height notes | the tables do not have them |
 | Sunset Forest | the location-specific tags and height notes | the tables do not have them |
-| Mixed Area | two PT descriptions that were cut off in screenshots | for when the region is added |
+| Mixed Area | the 3 High-Level Chests: their positions checked, and notes or howtos for their puzzles | 2 need level 60 |
+| Mixed Area | the location-specific tags and height notes | the tables do not have them |
 | next regions | their map images | tiles (`docs/DATA.md` "Adding a region") |
 | all | a native review of the ZH UI strings | they are the site's own translations |
 
 ## Known gaps
 
-- **Expected `build_data.py --check` warnings today:** none for Nuoding and Suotuo. For Xing Dou
-  Great Forest, its portal to `xing-dou-mixed-area`; for Tian Dou, its portal to `dragon-island`: maps not in
-  `maps.json` (Dragon Island never will be, SPEC §4.9).
+- **Expected `build_data.py --check` warnings today:** none for Nuoding, Suotuo, Xing Dou Great Forest and
+  Sunset Forest. For Tian Dou, its portal to `dragon-island`, a map not in `maps.json` (it never will be, SPEC
+  §4.9). For the Mixed Area, its portal to `city-of-slaughter`, not added yet.
 - **Suotuo looks crowded at the whole-map view.** Marker size follows the tile zoom (full size from
   `maxNativeZoom` up), not the game's scale. Suotuo has 1.65 image px per game unit at its native zoom against
   Nuoding's 3.57, so at full size its markers sit about 2.2 times closer together on screen. On a phone
@@ -137,15 +148,11 @@ helps players more, and rewards need a lot of data collected in-game.
   view is 2×. Suotuo at 5 was a 4× blur on a phone (owner, 2026-11-16).
 - **A map with no data** shows an empty sidebar and a `0/0` exploration value (a new draft map, before its
   data).
-- **Some UI keys exist only in English** on purpose: `type.book` and `type.mechanism` fall back
-  to `en.json`.
+- **Some UI keys exist only in English** on purpose: `type.book` falls back to `en.json`.
 - **Settings are not in the backup**, only the progress (SPEC §6).
 - **Switching the language reloads the page**, so the map goes back to the whole-map view (an open marker
   opens again through its deep link). The owner judged it minor (2026-11-15); keeping the view would mean
   saving and restoring it across the reload.
-- **Seeds are in no exploration rule** until their points are confirmed: the Mixed Area reconciles only if a
-  seed is +5 (`docs/GAME-NOTES.md` "Exploration value"). Then add `seed` to the chests rule, or give it a rule
-  of its own.
 - **The Divine Trial stage total is not checked** against the game's counter, which is stored nowhere yet; the
   build only prints it (SPEC §8).
 - **Major markers may look soft on 2x screens:** the source sprites are 43–57 px and major markers are drawn at

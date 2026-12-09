@@ -124,7 +124,7 @@ The game's exploration UI has 6 categories, mirrored as the first groups of the 
 | Group | Types |
 | --- | --- |
 | Normal Chest | `chest_normal` |
-| Decryption Chest | `chest_coop`, `chest_challenge`, `chest_contract`, `chest_boss` |
+| Decryption Chest | `chest_coop`, `chest_challenge`, `chest_contract`, `chest_boss`, `chest_puzzle` |
 | Divine Trial | `divine_trial` (counted per layer) |
 | Divine Mind Crystal | `crystal` |
 | Encounter | `encounter` |
@@ -137,16 +137,18 @@ The site's own groups are outside the game's counters and the exploration value:
 
 - `groups`: the sidebar groups, in order, each with its `id` and its `types`.
 - `explorationRules`: one rule per line of the game's exploration rules popup, with its `types` and
-  `points` (the game's rules: `docs/GAME-NOTES.md` "Exploration value").
+  `points` (the game's rules: `docs/GAME-NOTES.md` "Exploration value"). The `seeds` rule is the site's own:
+  the popup does not list seeds, but each is worth 5 points in the game's tables, and its wording
+  (`xp.rule.seeds`) is the site's.
 - `types`: per marker type, how it is drawn and listed:
 
 | Field | Required | Meaning |
 | --- | --- | --- |
 | `color` | yes | the category color: glow, pillar line, and the dot of a type with no icon |
-| `glyph` | yes | the letter in the colored dot when a type has no icon (`seed`, `mechanism` today) |
+| `glyph` | yes | the letter in the colored dot when a type has no icon (every type has one today) |
 | `icon` | for types with a sprite | path in `icons/`; the sidebar shows it too (§9) |
 | `tier` | yes | `common`, `major` or `minor`: the marker's size and glow (§7.2) |
-| `size` | optional | box in px, which overrides the tier: the teleport and scenic spot sprites are thin, so they get 26 px to weigh about as much as a chest |
+| `size` | optional | box in px, which overrides the tier: the teleport and scenic spot sprites are thin, so they get 26 px to weigh about as much as a chest; the mechanism gets 24 px, a little above its seed's neighbors |
 | `iconFound` | optional | replaces the icon once found: the opened contract chest |
 | `badge` | optional | short text on the icon's corner, for chests that share a sprite (unused today) |
 | `badgeField` | optional | the badge shows that marker field instead: a co-op chest shows its `players`, 1 to 4 |
@@ -186,7 +188,7 @@ cannot open yet:
 | `guarded` | guarded by a few weak monsters |
 | `hidden` | the game's 遮蔽: inside a box, a bush or under a rock, reached by striking it. The Purple Demon Eye only highlights it, so it is not tagged `purple_demon_eye`. |
 | `ghostly_trace` | needs the Tang Sect skill Ghostly Trace |
-| `poison_seal`, `fire_seal` | from Suotuo on: a chest in green gas or on fire, opened only with the Tang Sect skill Xuanyu Hand (level 1 for poison, 2 for fire). The tag is the seal the player sees; its hint names the skill level. |
+| `poison_seal`, `fire_seal`, `frost_seal` | from Suotuo on: a chest in green gas, on fire, or in an icy mist with snowflakes (frost, first seen in the Mixed Area), opened only with the Tang Sect skill Xuanyu Hand (level 1 for poison, 2 for fire and frost). The tag is the seal the player sees; its hint names the skill level. |
 
 A marker may add its own tags on top of its entry's (one Tang Sect Chest Two chest also needs the Grappling
 Hook); its effective tags are the union. The popup shows the effective tags of the marker; the sidebar will
@@ -247,8 +249,14 @@ Normal chests carry no reward of their own: it comes from the category's default
   destination on the portal that leads back, where the player comes out (`js/portals.js`), or on the whole
   map when there is not exactly one; a destination not on the site, or a draft, gets a note instead: "not on
   the site yet", or a map's own reason (`popup.mapNotOnSite.<map>`: Dragon Island, §4.9).
+- `chest_puzzle`: a decryption chest reached through a puzzle of its place, with the game's name "High-Level
+  Chest" (the Mixed Area's three: the Blue Silver Bridge, the Mushroom Forest's jumping mushrooms, the Mist
+  Forest's lamps). The puzzle is told in text. Drawn as the chest in gold (§9). In the game tables: a
+  decryption chest whose entry name has "High-Level Chest".
 - `seed`: a Blue Silver Grass seed (Mixed Area), with the field `seed`, the number the game shows on pickup
-  (it can differ from `entry_index`; both are stored).
+  (it can differ from `entry_index`; both are stored). The number is not in the game tables: until it is
+  collected in-game the field is empty and the build warns. Seeds count in the game's "Other" counter and
+  in the `seeds` exploration rule (§4.2).
 - `mechanism`: the magic mechanism near each seed, which builds a bridge only with the right seed;
   `requires_seed` links it to the seed. Auxiliary group, outside the counters, `untracked`: the bridge goes
   away after a while and the seed is not used up (`docs/GAME-NOTES.md` "Regions").
@@ -484,9 +492,9 @@ The markers are the game's sprites (§9), sized by tier (`TIER_SIZE` in `js/laye
 
 | Tier | Size | Glow | Types |
 | --- | --- | --- | --- |
-| `major` | 38 px | yes, in the category color | Divine Trials, crystals, encounters, books: what the player hunts for. Drawn above the chests. |
+| `major` | 38 px | yes, in the category color | Divine Trials, crystals, encounters, seeds, books: what the player hunts for. Drawn above the chests. |
 | `common` | 22 px | no | chests |
-| `minor` | 20 px | no | teleports, scenic spots and portals, which the game's own minimap already shows (teleports and scenic spots override the size, §4.2 `size`) |
+| `minor` | 20 px | no | teleports, scenic spots and portals, which the game's own minimap already shows, and mechanisms (teleports, scenic spots and mechanisms override the size, §4.2 `size`) |
 
 - Found markers turn grey and faded, with a green check (the contract chest swaps to its opened sprite), or
   vanish with "Hide found markers".
@@ -626,7 +634,11 @@ pinch, or a map gets far more of them.
 `icons/` (PNG, trimmed square, at most 64 px) and referenced from `categories.json`, so they can be swapped
 without touching the rest. A type that shares a sprite may get a tinted copy instead (`TINTS`): the respawned
 chest is the chest in purple, chosen with the owner over a corner badge, which disappears at the whole-map
-view. Types without a sprite keep the colored circle with a letter.
+view, and the puzzle chest (High-Level Chest) is the chest in gold, for the same reason. The seed is the
+game's seed emblem (`worlduipanel/dt_icon_cz`); the mechanism is the map's green sprout
+(`worldmappanel/dt_icon_cz`) filled white (`SILHOUETTES`), after the white plant emblem the game shows on
+it (preview with the owner, 2026-12-08). A type without a sprite would keep the colored circle with a
+letter.
 
 The style was chosen with the owner in a preview, against other styles (a sprite in a disc, a mix):
 

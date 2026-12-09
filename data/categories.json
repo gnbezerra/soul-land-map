@@ -1,7 +1,7 @@
 {
   "groups": [
     { "id": "normal_chest",        "types": ["chest_normal"] },
-    { "id": "decryption_chest",    "types": ["chest_coop", "chest_challenge", "chest_contract", "chest_boss"] },
+    { "id": "decryption_chest",    "types": ["chest_coop", "chest_challenge", "chest_contract", "chest_boss", "chest_puzzle"] },
     { "id": "divine_trial",        "types": ["divine_trial"] },
     { "id": "divine_mind_crystal", "types": ["crystal"] },
     { "id": "encounter",           "types": ["encounter"] },
@@ -11,12 +11,13 @@
     { "id": "auxiliary",           "types": ["mechanism", "portal"] }
   ],
   "explorationRules": [
-    { "id": "chests",     "types": ["chest_normal", "chest_coop", "chest_challenge", "chest_contract", "chest_boss"], "points": 5 },
+    { "id": "chests",     "types": ["chest_normal", "chest_coop", "chest_challenge", "chest_contract", "chest_boss", "chest_puzzle"], "points": 5 },
     { "id": "teleports",  "types": ["teleport"],     "points": 35 },
     { "id": "viewpoints", "types": ["viewpoint"],    "points": 35 },
     { "id": "crystals",   "types": ["crystal"],      "points": 10 },
     { "id": "trials",     "types": ["divine_trial"], "points": 10 },
-    { "id": "encounters", "types": ["encounter"],    "points": 80 }
+    { "id": "encounters", "types": ["encounter"],    "points": 80 },
+    { "id": "seeds",      "types": ["seed"],         "points": 5 }
   ],
   "types": {
     "chest_normal":    { "color": "#5aa9ff", "glyph": "C", "icon": "icons/chest.png", "tier": "common" },
@@ -24,15 +25,16 @@
     "chest_challenge": { "color": "#c58bff", "glyph": "J", "icon": "icons/chest.png", "tier": "common" },
     "chest_contract":  { "color": "#c58bff", "glyph": "K", "icon": "icons/chest_contract.png", "iconFound": "icons/chest_contract_open.png", "tier": "common" },
     "chest_boss":      { "color": "#c58bff", "glyph": "H", "icon": "icons/chest.png", "badgeIcon": "icons/boss.png", "tier": "common" },
+    "chest_puzzle":    { "color": "#c58bff", "glyph": "P", "icon": "icons/chest_puzzle.png", "tier": "common" },
     "chest_respawn":   { "color": "#e070ff", "glyph": "R", "icon": "icons/chest_respawn.png", "tier": "common", "defaultHidden": true, "unlockedBy": "chest_normal" },
     "divine_trial":    { "color": "#ff6b6b", "glyph": "D", "icon": "icons/divine_trial.png", "tier": "major" },
     "crystal":         { "color": "#ffa43a", "glyph": "M", "icon": "icons/crystal.png", "tier": "major" },
     "encounter":       { "color": "#4ad6a7", "glyph": "?", "icon": "icons/encounter.png", "tier": "major" },
     "teleport":        { "color": "#e6ecf2", "glyph": "T", "icon": "icons/teleport.png", "tier": "minor", "size": 26 },
     "viewpoint":       { "color": "#7fd1ff", "glyph": "V", "icon": "icons/viewpoint.png", "tier": "minor", "size": 26 },
-    "seed":            { "color": "#9be564", "glyph": "S" },
+    "seed":            { "color": "#9be564", "glyph": "S", "icon": "icons/seed.png", "tier": "major" },
     "book":            { "color": "#8a97a8", "glyph": "B", "icon": "icons/book.png", "tier": "major" },
-    "mechanism":       { "color": "#c9b458", "glyph": "L", "untracked": true },
+    "mechanism":       { "color": "#c9b458", "glyph": "L", "icon": "icons/mechanism.png", "tier": "minor", "size": 24, "untracked": true },
     "portal":          { "color": "#ff9ecb", "glyph": "O", "icon": "icons/portal.png", "tier": "minor", "untracked": true }
   }
 }

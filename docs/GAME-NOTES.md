@@ -46,7 +46,7 @@ The counters of the game's exploration UI, per region and category (SPEC §4.2):
 | Xing Dou Great Forest | 49 | 7 (all Coffers) | 20 layers (2 pillars) | 5 | 0 | 1 (1 teleport, no viewpoints) |
 | Tian Dou City Area | 251 | 14 (2 cooperative, 2 challenge, 10 Coffers) | 45 layers (8 pillars) | 20 | 18 | 16 (11 teleports, 5 viewpoints) |
 | Sunset Forest | 201 | 10 (2 cooperative, 2 Pillar of Empty Path, 6 Coffers) | 48 layers (9 pillars) | 20 | 0 (no Encounter counter) | 10 (6 teleports, 4 viewpoints) |
-| Mixed Area of Xing Dou Forest | 172 | 9 | 12 | 20 | 2 | 14 (8 seeds, 6 teleports, no viewpoints) |
+| Mixed Area of Xing Dou Forest | 172 | 9 (2 cooperative, 2 Pillar of Empty Path, 2 Coffers, 3 High-Level Chests) | 12 layers (4 pillars) | 20 | 2 | 14 (8 seeds, 6 teleports, no viewpoints) |
 
 - **Nuoding's entries:** 20 normal-chest sets (sum 264); 16 decryption chests (4 cooperative, 6 Pillar of Empty
   Path, 6 Coffers), each an entry of size 1; 6 crystal sets (sum 28); 5 encounters; 2 "Other" entries (Light
@@ -73,6 +73,24 @@ The counters of the game's exploration UI, per region and category (SPEC §4.2):
   Its two co-op entries share one name, "Cooperative Chest" (one in the Ancient Battlefield, one in the
   Geothermal Cavern); only the description tells them apart. Its Disguised Chests are inside things the
   player breaks to reveal the chest, like the `hidden` ones elsewhere (owner, in-game, 2026-11-23).
+- **Mixed Area of Xing Dou Forest** (from the game tables, scene 8; the counters and milestones match the
+  owner's screenshot of the exploration panel, 2026-12-08): exploration value cap 1635. 14 normal-chest sets
+  (sum 172), 2 crystal sets, 4 puzzle trials of 3 layers, 2 encounters, and the seeds in the "Other" counter.
+  Owner, in-game, 2026-12-08:
+  - Its jumping mushrooms throw the player only about 2 m up, unlike those of every other region, unless the
+    player uses Wind Chime Feather (the entry descriptions say "Wind Bell Feathers"). That skill, and Lizard
+    Skeleton Fire, which lights the Mist Forest's lamps for good, come from the encounter "Wind Feather,
+    Vulture Fire", started by a main story quest of level 60. So part of the region, 2 of the 8 seeds among
+    it, is out of reach before level 60.
+  - Its 3 High-Level Chests each open after a puzzle of their place: a Blue Silver Bridge built with the
+    seeds, the Mushroom Forest's mushrooms with Wind Chime Feather, and a lamp of the Mist Forest lit with
+    Lizard Skeleton Fire, which makes the chest appear.
+  - It has the first frost seal seen: a Xuanyu Hand chest in an icy mist with snowflakes forming around it.
+    The entry descriptions do not name it; Xuanyu Hand opens it at the level that opens fire seals.
+  - Each seed's number is its `[Location N]` in the Answer, and each of the 8 magic mechanisms takes one
+    seed (the owner, partly from a video, 2026-12-08; the tables link neither).
+  - The encounter "The Blue Silver Emperor's Gift" starts when the player picks up any seed, and is complete
+    when the chest at (241, 376) is opened. The chest stays sealed until all 8 seeds are collected.
 
 ## Chests outside the counters
 
@@ -89,7 +107,7 @@ for exploration.
 | Suotuo City Area | `Adventurebox_08` | (664, 171) | not there; it is in `sub_task` |
 | Tian Dou City Area | `tasknpc_11080090_box_01` | (450, 651) | not there; a task's, by its name |
 | Sunset Forest | `lrsl_luolu137` to `140` | (556, 492), (614, 424), (781, 425), (572, 513) | normal chests, always there |
-| Mixed Area of Xing Dou Forest | `xdzq_box116` | (241, 376) | the goal of the encounter "The Blue Silver Emperor's Gift", which starts once all 8 seeds are collected; it opens only after that |
+| Mixed Area of Xing Dou Forest | `xdzq_box116` | (241, 376) | the goal of the encounter "The Blue Silver Emperor's Gift": sealed until all 8 seeds are collected, and opening it completes the encounter |
 
 - What each one is comes from the owner, in-game (Suotuo's on 2026-11-24, the rest by 2026-12-01). Opening
   any of them changes no counter and no exploration value.
@@ -119,7 +137,9 @@ viewpoints.
 | Divine Trial | +10 per layer | Completing divine trials (each layer counts as 1 trial in multi-layer challenges) | Concluir Provações Divinas (em desafios com várias camadas, cada camada conta como 1 provação) | 完成神意试炼（多层挑战时，每层算作1个试炼） |
 | Encounter | +80 each | Completing encounters | Concluir encontros | 完成奇遇 |
 
-- Seeds are not in the list. The Mixed Area's 240 points reconcile only if a seed is +5 (unconfirmed).
+- Seeds are not in the list, but count +5 each: their `ExploreValue` in `scene_explore` is 5, and the Mixed
+  Area's cap of 1635 is its other objects' 1595 plus 8 seeds at 5. Checked in-game: picking up one seed
+  took the value from 210 to 215 (owner, 2026-12-08).
 - Nuoding totals 3080 exactly; Xing Dou Great Forest 565 (56 chests, 20 layers, 5 crystals, 1 teleport);
   Sunset Forest 2085 (211 chests, 48 layers, 20 crystals, 10 teleports and viewpoints).
 - Reward milestones: 250, 500, 1000, 1500, 2000 and 2500 (Nuoding, Suotuo and Tian Dou); 150, 300, 400, 500
@@ -177,8 +197,6 @@ Why the site leaves it out (owner, 2026-11-26):
   give, so players do not open the map to find them.
 - Ancient Tooth Peak, in the centre, is an arena used once so far, in an event with a world boss that
   appeared every two hours.
-| Soul Rest Island (north) | Combatant Wolf Thief Leader | Wolf Thief |
-| Soul Rest Island (south) | Sly Diamond Mammoth | Diamond Mammoth |
 
 ## The game's texts
 

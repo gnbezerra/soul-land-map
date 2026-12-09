@@ -104,5 +104,26 @@
     "exploration": {
       "milestones": [150, 300, 600, 900, 1200, 1500]
     }
+  },
+  "xing-dou-mixed-area": {
+    "draft": true,
+    "image": {
+      "width": 4096,
+      "height": 4096
+    },
+    "tiles": {
+      "tileSize": 256,
+      "maxNativeZoom": 4,
+      "maxZoom": 5
+    },
+    "calibration": {
+      "scaleX": 3.770796,
+      "offsetX": 123.910353,
+      "scaleY": -3.770796,
+      "offsetY": 3988.484412
+    },
+    "exploration": {
+      "milestones": [75, 150, 300, 600, 900, 1200]
+    }
   }
 }

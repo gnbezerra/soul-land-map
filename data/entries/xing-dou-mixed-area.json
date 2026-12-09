@@ -1,0 +1,133 @@
+{
+  "mushroom-forest-lower-level-1": {
+    "type": "chest_normal",
+    "size": 13
+  },
+  "mushroom-forest-lower-level-2": {
+    "type": "chest_normal",
+    "size": 13
+  },
+  "mushroom-forest-lower-level-3": {
+    "type": "chest_normal",
+    "size": 14
+  },
+  "mushroom-forest-upper-level": {
+    "type": "chest_normal",
+    "size": 14
+  },
+  "training-woodland": {
+    "type": "chest_normal",
+    "size": 12
+  },
+  "mist-forest-1": {
+    "type": "chest_normal",
+    "size": 9
+  },
+  "mist-forest-2": {
+    "type": "chest_normal",
+    "size": 12
+  },
+  "land-torment": {
+    "type": "chest_normal",
+    "size": 17
+  },
+  "tang-sect-1": {
+    "type": "chest_normal",
+    "size": 9,
+    "tags": [
+      "purple_demon_eye"
+    ]
+  },
+  "tang-sect-2": {
+    "type": "chest_normal",
+    "size": 11,
+    "tags": [
+      "purple_demon_eye"
+    ]
+  },
+  "tang-sect-3": {
+    "type": "chest_normal",
+    "size": 15,
+    "tags": [
+      "purple_demon_eye"
+    ]
+  },
+  "tang-sect-4": {
+    "type": "chest_normal",
+    "size": 10
+  },
+  "guardian": {
+    "type": "chest_normal",
+    "size": 15,
+    "tags": [
+      "guarded"
+    ]
+  },
+  "mist": {
+    "type": "chest_normal",
+    "size": 8,
+    "tags": [
+      "hidden"
+    ]
+  },
+  "coop-1": {
+    "type": "chest_coop",
+    "size": 1
+  },
+  "coop-2": {
+    "type": "chest_coop",
+    "size": 1
+  },
+  "pillar-empty-path-1": {
+    "type": "chest_challenge",
+    "size": 1
+  },
+  "pillar-empty-path-2": {
+    "type": "chest_challenge",
+    "size": 1
+  },
+  "dragonwood-coffer-1": {
+    "type": "chest_contract",
+    "size": 1
+  },
+  "dragonwood-coffer-2": {
+    "type": "chest_contract",
+    "size": 1
+  },
+  "blue-silver-bridge-high-level": {
+    "type": "chest_puzzle",
+    "size": 1
+  },
+  "mushroom-forest-high-level": {
+    "type": "chest_puzzle",
+    "size": 1
+  },
+  "mist-forest-high-level": {
+    "type": "chest_puzzle",
+    "size": 1
+  },
+  "mixed-zone-crystal-1": {
+    "type": "crystal",
+    "size": 10
+  },
+  "mixed-zone-crystal-2": {
+    "type": "crystal",
+    "size": 10
+  },
+  "blue-silver-emperors-gift": {
+    "type": "encounter",
+    "size": 1
+  },
+  "wind-feather-vulture-fire": {
+    "type": "encounter",
+    "size": 1
+  },
+  "blue-silver-grass-seeds": {
+    "type": "seed",
+    "size": 8
+  },
+  "light-up-teleport": {
+    "type": "teleport",
+    "size": 6
+  }
+}

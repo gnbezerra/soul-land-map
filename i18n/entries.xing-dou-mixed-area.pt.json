@@ -1,0 +1,118 @@
+{
+  "mushroom-forest-lower-level-1": {
+    "name": "Baú de Tesouro da Camada Inferior da Floresta dos Cogumelos 1",
+    "description": "Encontre os Baús de Tesouro Iniciantes espalhados na Camada Inferior da Floresta dos Cogumelos."
+  },
+  "mushroom-forest-lower-level-2": {
+    "name": "Baú de Tesouro da Camada Inferior da Floresta dos Cogumelos 2",
+    "description": "Encontre os Baús de Tesouro Iniciantes espalhados na Camada Inferior da Floresta dos Cogumelos."
+  },
+  "mushroom-forest-lower-level-3": {
+    "name": "Baú de Tesouro da Camada Inferior da Floresta dos Cogumelos 3",
+    "description": "Encontre os Baús de Tesouro Iniciantes espalhados na Camada Inferior da Floresta dos Cogumelos."
+  },
+  "mushroom-forest-upper-level": {
+    "name": "Baú de Tesouro da Camada Superior da Floresta dos Cogumelos",
+    "description": "Encontre os Baús de Tesouro Iniciantes espalhados na Camada Superior da Floresta dos Cogumelos."
+  },
+  "training-woodland": {
+    "name": "Baú de Tesouro do Bosque de Treinamento",
+    "description": "Encontre os Baús de Tesouro Iniciantes espalhados no Bosque de Treinamento."
+  },
+  "mist-forest-1": {
+    "name": "Baú de Tesouro da Floresta da Névoa 1",
+    "description": "Encontre os Baús de Tesouro Iniciantes espalhados na Floresta da Névoa."
+  },
+  "mist-forest-2": {
+    "name": "Baú de Tesouro da Floresta da Névoa 2",
+    "description": "Encontre os Baús de Tesouro Iniciantes espalhados na Floresta da Névoa."
+  },
+  "land-torment": {
+    "name": "Baú de Tesouro da Terra do Tormento",
+    "description": "Encontre os Baús de Tesouro Iniciantes espalhados na Terra do Tormento."
+  },
+  "tang-sect-1": {
+    "name": "Baú de Tesouro Um da Seita Tang",
+    "description": "Use o Olho Demoníaco Púrpura para encontrar todos os Baús de Tesouro da Seita Tang espalhados pelo mapa."
+  },
+  "tang-sect-2": {
+    "name": "Baú Dois da Seita Tang",
+    "description": "Use o Olho Demoníaco Púrpura para encontrar todos os Baús de Tesouro da Seita Tang espalhados pelo mapa."
+  },
+  "tang-sect-3": {
+    "name": "Baú Três da Seita Tang",
+    "description": "Use o Olho Demoníaco Púrpura para Encontrar todos os Baús de Tesouro da Seita Tang Transformados espalhados pelo mapa."
+  },
+  "tang-sect-4": {
+    "name": "Baú de Tesouro da Seita Tang IV",
+    "description": "Use a Mão de Jade Negra para encontrar os Baús da Seita Tang Elementais espalhados pelo mapa."
+  },
+  "guardian": {
+    "name": "Baú de Tesouro do Guardião",
+    "description": "Encontre todos os Baús de Tesouro protegidos por Monstros na Zona Mista da Floresta Xing Dou."
+  },
+  "mist": {
+    "name": "Baú de Tesouro da Névoa",
+    "description": "Use o fogo dos restos do Lagarto para acender as lâmpadas de neblina e encontrar todos os Baús de Tesouro Básicos de Névoa no mapa."
+  },
+  "coop-1": {
+    "name": "Baú de Tesouro Cooperativo Um",
+    "description": "Encontre o Baú de Tesouro Avançado no Bosque de Treinamento e colabore com outros Mestres Espirituais para abri-lo."
+  },
+  "coop-2": {
+    "name": "Baú de Tesouro Cooperativo Dois",
+    "description": "Encontre o Baú de Tesouro Avançado na Terra do Sofrimento e coopere com outros Mestres Espirituais para abri-lo."
+  },
+  "pillar-empty-path-1": {
+    "name": "Pilar do Caminho Vazio I",
+    "description": "Use o Pilar do Caminho Vazio para encontrar o Baú de Tesouro Avançado oculto no Bosque de Treinamento."
+  },
+  "pillar-empty-path-2": {
+    "name": "Pilar do Caminho Vazio II",
+    "description": "Use o Pilar do Caminho Vazio para encontrar o Baú de Tesouro Avançado oculto na Terra do Sofrimento."
+  },
+  "dragonwood-coffer-1": {
+    "name": "Baú de Contrato de Madeira de Dragão I",
+    "description": "Deuses retiraram a essência da Madeira-Dragão Oriental e formaram um pacto divino para proteger itens preciosos. Encontre a pedra do pacto para desbloqueá-lo."
+  },
+  "dragonwood-coffer-2": {
+    "name": "Baú de Contrato de Madeira de Dragão II",
+    "description": "Deuses retiraram a essência da Madeira-Dragão Oriental e formaram um pacto divino para proteger itens preciosos. Encontre a pedra do pacto para desbloqueá-lo."
+  },
+  "blue-silver-bridge-high-level": {
+    "name": "Baú de Tesouro Avançado da Ponte de Prata Azul",
+    "description": "Use Sementes de Prata Azul para encontrar os Baús de Tesouro Avançados no modo Ponte de Prata Azul."
+  },
+  "mushroom-forest-high-level": {
+    "name": "Baú de Tesouro Avançado da Floresta dos Cogumelos",
+    "description": "Use Penas do Sino de Vento para explorar o Guarda-Chuva de Cogumelo e encontrar o Baú de Tesouro Avançado da Floresta dos Cogumelos."
+  },
+  "mist-forest-high-level": {
+    "name": "Baú de Tesouro Avançado da Floresta Nebulosa",
+    "description": "Use o fogo dos restos do Lagarto para acender as lâmpadas de neblina e encontrar o Baú de Tesouro Avançado da Floresta Nebulosa."
+  },
+  "mixed-zone-crystal-1": {
+    "name": "Cristal 1 da Zona Mista da Floresta Xing Dou",
+    "description": "Encontre todos os Cristais da Mente Divina do Deus Asura espalhados na Zona Mista da Floresta Xing Dou."
+  },
+  "mixed-zone-crystal-2": {
+    "name": "Cristal 2 da Zona Mista da Floresta Xing Dou",
+    "description": "Encontre todos os Cristais da Mente Divina do Deus Asura espalhados na Zona Mista da Floresta Xing Dou."
+  },
+  "blue-silver-emperors-gift": {
+    "name": "Presente do Imperador Azul-Prata",
+    "description": "Colete Todas as Sementes de Erva Azul-Prata para Receber um Tesouro Concedido pelo Imperador Azul-Prata."
+  },
+  "wind-feather-vulture-fire": {
+    "name": "Pluma do Vento, Fogo do Abutre",
+    "description": "Recentemente, anomalias têm ocorrido com frequência na Floresta Xing Dou, e Xun Hong, presidente da Associação de Caça Espiritual, está preocupado com a falta de pessoal."
+  },
+  "blue-silver-grass-seeds": {
+    "name": "Sementes de Erva Azul-Prata",
+    "description": "Explore e colete todas as Sementes de Erva Azul-Prata na Zona Mista da Floresta Xing Dou"
+  },
+  "light-up-teleport": {
+    "name": "Acenda! Teletransporte",
+    "description": "Ative todos os Pontos de Teletransporte na Zona Mista da Floresta Xing Dou."
+  }
+}
