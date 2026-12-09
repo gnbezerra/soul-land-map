@@ -7,6 +7,9 @@ The documents cite each other by document and section (`docs/DATA.md` "Calibrati
 SPEC §4.5), and so do comments in the code. A section renamed or removed, a SPEC section renumbered, or a
 link to a moved file would leave those references pointing nowhere; the Markdown lint does not see that.
 README "Documentation" explains the convention.
+
+The other way round, the repository layout in SPEC §3 must name every `js/` module, `tools/` script and
+`docs/` file, so a new one is not left out of it.
 """
 import re
 import subprocess
@@ -60,6 +63,29 @@ def headings(text):
         numbered = SPEC_NUMBER.match(heading)
         names.add(numbered.group(2) if numbered else heading)
     return names
+
+
+def layout_entry(prefix):
+    """The text of one top-level entry of the SPEC §3 layout block (`js/`, `tools/`...), continuation lines
+    included, without its parentheticals: the entry's own line and the indented lines that follow it."""
+    spec = read(ROOT / DOCS["SPEC"])
+    section = spec.split("## 3. Repository layout", 1)[1].split("\n## ", 1)[0]
+    block = FENCE.search(section).group(0).splitlines()
+    for i, line in enumerate(block):
+        if line.startswith(prefix):
+            lines = [line[len(prefix):]]
+            for ln in block[i + 1:]:
+                if not ln.startswith("    "):
+                    break
+                lines.append(ln)
+            return re.sub(r"\([^)]*\)", "", " ".join(lines))
+    raise AssertionError(f"SPEC §3 has no {prefix} entry")
+
+
+def tracked(pattern):
+    out = subprocess.run(["git", "ls-files", "--", pattern], cwd=ROOT, capture_output=True, text=True,
+                         check=True, encoding="utf-8").stdout
+    return {Path(p) for p in out.splitlines()}
 
 
 def spec_numbers():
@@ -117,6 +143,28 @@ class DocsTest(unittest.TestCase):
                 if not (path.parent / target).exists():
                     problems.append(f"{path.relative_to(ROOT).as_posix()}: link to {target}, which does not exist")
         self.assertEqual(problems, [], "\n" + "\n".join(problems))
+
+    # The other tests check that what the docs name exists; these check the other way round, that the
+    # repository layout in SPEC §3 names every module, tool and document, so a new file is not left out.
+
+    def assert_listed(self, entry, listed, actual):
+        self.assertEqual(
+            ([f"{n} is not in the repo" for n in sorted(listed - actual)]
+             + [f"{n} is missing from the list" for n in sorted(actual - listed)]),
+            [], f"SPEC §3, the {entry} entry")
+
+    def test_spec_layout_lists_every_js_module(self):
+        text = layout_entry("js/").split(":", 1)[1]  # after "ES modules:"
+        listed = {name.strip() for name in re.split(r"[,;]", text) if name.strip()}
+        self.assert_listed("js/", listed, {p.stem for p in tracked("js/*.js")})
+
+    def test_spec_layout_lists_every_tool(self):
+        listed = set(re.findall(r"[\w-]+\.py", layout_entry("tools/")))
+        self.assert_listed("tools/", listed, {p.name for p in tracked("tools/*.py")})
+
+    def test_spec_layout_lists_every_document(self):
+        listed = set(re.findall(r"[\w-]+\.\w+", layout_entry("docs/")))
+        self.assert_listed("docs/", listed, {p.name for p in tracked("docs/*")})
 
 
 if __name__ == "__main__":
