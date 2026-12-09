@@ -1,10 +1,10 @@
 # Data and assets guide
 
 **This document:** how the map data and the assets are made, checked and changed: the CSV files, the build,
-the game tables, collecting in-game, calibration, adding a region, and the tiles and icons. **Not here:** what
-the data means to the site (SPEC §4) and facts about the game (`docs/GAME-NOTES.md`). The rules that protect
-this data (permanent ids, generated files never edited by hand, the owner's CSVs) are in `CLAUDE.md`
-"Invariants". **Which document holds what:** README "Documentation".
+the game tables, collecting in-game, where each region's data came from, calibration, adding a region, and the
+tiles and icons. **Not here:** what the data means to the site (SPEC §4) and facts about the game
+(`docs/GAME-NOTES.md`). The rules that protect this data (permanent ids, generated files never edited by hand,
+the owner's CSVs) are in `CLAUDE.md` "Invariants". **Which document holds what:** README "Documentation".
 
 ## How the data flows
 
@@ -245,6 +245,24 @@ For what the tables lack, and to check what they give. Per entry:
 Crystals, special chests and sets follow the same flow. Trials, pillars, mechanisms and encounter points are
 noted separately.
 
+## Region sources
+
+Where each region's data came from. The tables give what `compare` checks ("Game data"); the owner added the
+rest in-game. Every region but the Mixed Area also has its location-specific tags and height notes, added
+in-game by the owner.
+
+| Region | From the game tables | Added in-game by the owner | `compare` on 2026-12-09 |
+| --- | --- | --- | --- |
+| Nuoding City Area | checked against them on 2026-11-16, after every point was collected in-game; the recommended CP, the stars of layers 4 and 7, two books, the official texts and the 150 respawned chests (SPEC §4.5) came from there | every point; the 31 respawned chests at new places, and a sample of the others (2026-11-21) | no differences |
+| Suotuo City Area | exported on 2026-11-16 | co-op players, combat levels, seals, the encounters with no NPC, the pillar, the portals; positions sampled | no differences |
+| Xing Dou Great Forest | exported on 2026-11-22, combat levels included | the tags of Tang Sect Chests Two and Three, the portals | no differences |
+| Tian Dou City Area | exported on 2026-11-22 | co-op players, challenge pillars, seals, the 10 encounters with no position in the tables, the portals | three differences, all errors of the game (`docs/GAME-NOTES.md` "Exploration counts") |
+| Sunset Forest | exported on 2026-11-23 | co-op players, challenge pillars, seals, the portal | no differences |
+| Mixed Area of Xing Dou Forest | exported on 2026-12-06 | on 2026-12-08: co-op players, challenge pillars, seals, seed numbers, the 8 mechanisms, the portals, and the encounter "The Blue Silver Emperor's Gift" at its chest | no differences |
+
+`compare` also lists what it cannot find in the tables: encounters started by an item, a task or a mount,
+portals and mechanisms. Those are expected.
+
 ## Calibration
 
 `data/maps.json` holds each map's `scaleX`, `scaleY`, `offsetX` and `offsetY`. Game Y grows upward and image
@@ -262,16 +280,18 @@ offsetX = W/2 − scale × centreX     offsetY = W/2 + scale × centreY     scal
 ```
 
 2.3 is `WorldMapMultiple`, the same for every region with a map. Dividing the image offset by it is inferred,
-not read from the game code. It was checked against the points the owner measured in-game:
+not read from the game code. It was checked against the points the owner measured in-game, on the date in the
+last column. Nuoding and Suotuo were calibrated from least-squares fits of measured points until 2026-11-16,
+and from `map_position` since.
 
 | Map | Image | Scale (px per game unit) | Offsets | Against the measured points |
 | --- | --- | --- | --- | --- |
-| Nuoding | 4096² | ±3.574799 | 424.419577, 3659.14634 | RMS 2.5 px (0.7 game units) over 11 points, a constant 0.65 units in X |
-| Suotuo | 2048² | ±1.645002 | 297.624327, 1751.80611 | RMS 3.1 px (1.9 game units) over 10 points |
-| Xing Dou Great Forest | 2048² | ±1.874597 | 64.206321, 1943.041569 | RMS 1.8 px (1.0 game units) over 9 points, a constant 0.85 units in X |
-| Tian Dou City Area | 2048² | ±1.28 | 472.709565, 1863.012174 | RMS 1.0 px (0.8 game units) over 10 points, worst 1.5 px |
-| Sunset Forest | 2048² | ±2 | 0, 2048 | RMS 1.2 px (0.6 game units) over 10 points, worst 2.2 px |
-| Mixed Area of Xing Dou Forest | 4096² | ±3.770796 | 123.910353, 3988.484412 | RMS 2.2 px (0.6 game units) over 10 points, worst 3.1 px |
+| Nuoding | 4096² | ±3.574799 | 424.419577, 3659.14634 | RMS 2.5 px (0.7 game units) over 11 points, a constant 0.65 units in X (2026-11-16) |
+| Suotuo | 2048² | ±1.645002 | 297.624327, 1751.80611 | RMS 3.1 px (1.9 game units) over 10 points (2026-11-16) |
+| Xing Dou Great Forest | 2048² | ±1.874597 | 64.206321, 1943.041569 | RMS 1.8 px (1.0 game units) over 9 points, a constant 0.85 units in X (2026-11-22) |
+| Tian Dou City Area | 2048² | ±1.28 | 472.709565, 1863.012174 | RMS 1.0 px (0.8 game units) over 10 points, worst 1.5 px (2026-11-22) |
+| Sunset Forest | 2048² | ±2 | 0, 2048 | RMS 1.2 px (0.6 game units) over 10 points, worst 2.2 px (2026-11-24) |
+| Mixed Area of Xing Dou Forest | 4096² | ±3.770796 | 123.910353, 3988.484412 | RMS 2.2 px (0.6 game units) over 10 points, worst 3.1 px (2026-12-08) |
 
 The game's readout is rounded to whole units, and Suotuo's own map draws the character a few pixels off, so
 these errors are within what the points can tell. Markers store game coordinates, so changing the calibration

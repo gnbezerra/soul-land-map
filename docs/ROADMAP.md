@@ -14,59 +14,18 @@ DevTools mobile emulation included). The Mixed Area is still a draft (SPEC §4.1
 **Site.** Live at <https://gnbezerra.github.io/soul-land-map/> (GitHub Pages), deployed by CI after the
 checks pass (README "CI and deploy").
 
-**Regions.**
+**Regions.** Where each region's data came from and how it was checked: `docs/DATA.md` "Region sources". The
+game's counts: `docs/GAME-NOTES.md` "Exploration counts".
 
-| Region | Image | Zooms | State |
-| --- | --- | --- | --- |
-| Nuoding City Area | 4096² | 0–4, `maxZoom` 5 | Fully mapped: 339 markers, 49 entries, all named in en/pt/zh, plus 150 respawned chests |
-| Suotuo City Area | 2048² | 0–3, `maxZoom` 4 | Published on 2026-11-16: 331 markers, 55 entries, matching every count of the game |
-| Xing Dou Great Forest | 2048² | 0–3, `maxZoom` 4 | Published on 2026-11-22: 64 markers, 16 entries, all from the game tables, matching every counter of the game, plus the owner's tags, notes and portals |
-| Tian Dou City Area | 2048² | 0–3, `maxZoom` 4 | Published on 2026-11-23: 346 markers, 61 entries, from the game tables plus the owner's in-game data, matching every counter of the game |
-| Sunset Forest | 2048² | 0–3, `maxZoom` 4 | Published on 2026-11-24: 251 markers, 29 entries, from the game tables plus the owner's in-game data, matching every counter of the game; calibration checked |
-| Mixed Area of Xing Dou Forest | 4096² | 0–4, `maxZoom` 5 | Draft since 2026-12-08: 231 markers, 29 entries, from the game tables plus the owner's in-game data, matching every counter of the game; calibration checked; the High-Level Chests' notes, the location-specific tags and height notes still to come |
-
-- Nuoding was checked against the game tables on 2026-11-16 (`tools/game_data.py compare nuoding`: no
-  differences). The recommended CP of the combat stages, the stars of their layers 4 and 7, two books and the
-  official texts came from there. The 150 respawned chests (SPEC §4.5) came from the tables too, in 5 entries
-  of the site's own; the owner checked in-game the 31 at new places and sampled the others (2026-11-21).
-- Suotuo's CSVs were exported from the game tables, then completed in-game by the owner: co-op players,
-  combat levels, seals, the encounters with no NPC, the pillar, the portals. Its positions were sampled
-  in-game. The owner made it public on 2026-11-16.
-- Xing Dou Great Forest's CSVs were exported from the game tables on 2026-11-22, combat levels included
-  (`docs/DATA.md` "Game data"), then corrected by the owner: the tags of Tang Sect Chests Two and Three
-  (the export read the invisible chests as `hidden`, a rule fixed in `tools/game_data.py` the same day) and
-  the two portals. `compare` finds no difference. Every point is in the north-west corner, the only part of
-  the map image not under fog. Its calibration comes from `map_position`, checked on 2026-11-22 against 9
-  points the owner measured (`docs/DATA.md` "Calibration"). The owner checked it in production and made it
-  public on 2026-11-22.
-- Tian Dou City Area's CSVs were exported from the game tables on 2026-11-22, then completed with the owner's
-  in-game data: co-op players, the challenge pillars, the seals, the 10 encounters with no position in the
-  tables, the portals. `compare` reports three differences, all errors of the game (`docs/GAME-NOTES.md`
-  "Exploration counts"): two challenge chests named "Cooperative", and a Tang Sect Chest Three chest with no
-  seal. Its calibration comes from `map_position`, checked on 2026-11-22 against 10 points the owner measured
-  (`docs/DATA.md` "Calibration"). The owner made it public on 2026-11-23.
-- Sunset Forest's CSVs were exported from the game tables on 2026-11-23, then completed with the owner's
-  in-game data: co-op players, the challenge pillars, the seals, the portal. `compare` finds every point
-  exact. Its calibration from `map_position` is a plain 2 px per game unit, checked on 2026-11-24 against
-  10 points the owner measured (`docs/DATA.md` "Calibration"). Its two co-op entries share one name in the
-  game, so the build now allows a shared `name_en` (`docs/DATA.md` "The CSV files"). The owner made it
-  public on 2026-11-24.
-- The Mixed Area's CSVs were exported from the game tables on 2026-12-06, then completed with the owner's
-  in-game data on 2026-12-08: co-op players, the challenge pillars, the seals (a new one, the frost seal),
-  the seed numbers, the 8 mechanisms, the portals, and the encounter "The Blue Silver Emperor's Gift" at its
-  chest, linked to the 8 seeds. The region brought a decryption chest type (`chest_puzzle`, its 3 High-Level
-  Chests), the first seeds, which `export` now writes without their number, and a `seeds` exploration rule
-  (SPEC §4.2). Their icons (the gold chest, the seed emblem, the white mechanism) were chosen with the owner
-  in a preview on 2026-12-08 (SPEC §9). `compare` finds its 220 points from the tables exact. Its calibration comes from
-  `map_position`, checked on 2026-12-08 against 10 points the owner measured (`docs/DATA.md` "Calibration").
-  Part of the region is out of reach before level 60 (`docs/GAME-NOTES.md` "Exploration counts"), and the
-  owner is at level 55, so some of its data comes later.
-- Until 2026-11-22, `compare` reported 27 invisible Tang Sect chests of Nuoding and Suotuo as missing the
-  `hidden` tag; that was the same wrong rule, and the CSVs were right.
-- The counts of each region, by category: `docs/GAME-NOTES.md` "Exploration counts".
-- Every map is calibrated from the game's `map_position` table (Nuoding and Suotuo since 2026-11-16, before
-  that from least-squares fits of points measured in-game), and checked against points measured in-game
-  (`docs/DATA.md` "Calibration").
+| Region | State |
+| --- | --- |
+| Nuoding City Area | published, the first region |
+| Suotuo City Area | published on 2026-11-16 |
+| Xing Dou Great Forest | published on 2026-11-22 |
+| Tian Dou City Area | published on 2026-11-23 |
+| Sunset Forest | published on 2026-11-24 |
+| Mixed Area of Xing Dou Forest | draft since 2026-12-08; the rest of its data waits on level 60 ("Waiting on the owner") |
+| City of Slaughter | next, as a draft, before the Mixed Area is complete |
 
 **Features.**
 
@@ -123,7 +82,7 @@ helps players more, and rewards need a lot of data collected in-game.
 | --- | --- | --- |
 | Nuoding | which normal chests have the 2, 5 and 10 blue gem looks | the loot (`docs/GAME-NOTES.md` "Loot observed in-game") |
 | Nuoding | final names of the respawned-chest entries, and a native speaker for their ZH | they are provisional |
-| Mixed Area | the 3 High-Level Chests: their positions checked, and notes or howtos for their puzzles | 2 need level 60 |
+| Mixed Area | the 3 High-Level Chests: their positions checked, and notes or howtos for their puzzles | 2 need level 60; the owner was at 55 on 2026-12-08 |
 | Mixed Area | the location-specific tags (`wind_chime_feather` on the chests up high, among others) and height notes | the tables do not have them |
 | next regions | their map images | tiles (`docs/DATA.md` "Adding a region") |
 | all | a native review of the ZH UI strings | they are the site's own translations |
