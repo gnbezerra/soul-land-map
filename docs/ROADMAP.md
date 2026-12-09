@@ -8,8 +8,8 @@ file names it and points there), how to edit data (`docs/DATA.md`), facts about 
 
 ## Current state
 
-Everything below works and was verified by the owner in a real browser (Chrome, DevTools mobile emulation
-included).
+The published regions and the features below work and were verified by the owner in a real browser (Chrome,
+DevTools mobile emulation included). The Mixed Area is still a draft (SPEC §4.1 `draft`).
 
 **Site.** Live at <https://gnbezerra.github.io/soul-land-map/> (GitHub Pages), deployed by CI after the
 checks pass (README "CI and deploy").
@@ -20,9 +20,9 @@ checks pass (README "CI and deploy").
 | --- | --- | --- | --- |
 | Nuoding City Area | 4096² | 0–4, `maxZoom` 5 | Fully mapped: 339 markers, 49 entries, all named in en/pt/zh, plus 150 respawned chests |
 | Suotuo City Area | 2048² | 0–3, `maxZoom` 4 | Published on 2026-11-16: 331 markers, 55 entries, matching every count of the game |
-| Xing Dou Great Forest | 2048² | 0–3, `maxZoom` 4 | Published on 2026-11-22: 64 markers, 16 entries, all from the game tables, matching every counter of the game, plus the owner's tags and portals; location-specific tags and height notes still to come |
-| Tian Dou City Area | 2048² | 0–3, `maxZoom` 4 | Published on 2026-11-23: 346 markers, 61 entries, from the game tables plus the owner's in-game data, matching every counter of the game; location-specific tags and height notes still to come |
-| Sunset Forest | 2048² | 0–3, `maxZoom` 4 | Published on 2026-11-24: 251 markers, 29 entries, from the game tables plus the owner's in-game data, matching every counter of the game; calibration checked; location-specific tags and height notes still to come |
+| Xing Dou Great Forest | 2048² | 0–3, `maxZoom` 4 | Published on 2026-11-22: 64 markers, 16 entries, all from the game tables, matching every counter of the game, plus the owner's tags, notes and portals |
+| Tian Dou City Area | 2048² | 0–3, `maxZoom` 4 | Published on 2026-11-23: 346 markers, 61 entries, from the game tables plus the owner's in-game data, matching every counter of the game |
+| Sunset Forest | 2048² | 0–3, `maxZoom` 4 | Published on 2026-11-24: 251 markers, 29 entries, from the game tables plus the owner's in-game data, matching every counter of the game; calibration checked |
 | Mixed Area of Xing Dou Forest | 4096² | 0–4, `maxZoom` 5 | Draft since 2026-12-08: 231 markers, 29 entries, from the game tables plus the owner's in-game data, matching every counter of the game; calibration checked; the High-Level Chests' notes, the location-specific tags and height notes still to come |
 
 - Nuoding was checked against the game tables on 2026-11-16 (`tools/game_data.py compare nuoding`: no
@@ -104,12 +104,13 @@ zoom headless Chrome. Check them by hand.
 In this order, agreed with the owner on 2026-11-15: the next region comes before rewards, because a new map
 helps players more, and rewards need a lot of data collected in-game.
 
-1. **Other regions**, one at a time (`docs/DATA.md` "Adding a region"). Next on Suotuo: the location-specific
-   tags and the notes on chests at a non-obvious height (the owner, in-game), and the marker density at full
-   size ("Known gaps").
+1. **The last regions** (`docs/DATA.md` "Adding a region"). City of Slaughter, the last region, comes in as a
+   draft before the Mixed Area is complete, because the rest of the Mixed Area's data waits on the owner
+   reaching level 60 ("Waiting on the owner"); until then each region was completed before the next one began.
+   Then the marker density at full size, decided once for every region ("Known gaps").
 2. **`links` in the popup**, needed by Suotuo's Ownerless Objects (SPEC §4.7): the encounter's popup lists its
    three chests (found or not, with "Show on map"), and each chest's popup names the encounter. Needs a
-   preview. It can be done while the owner collects Suotuo's data, which does not depend on it.
+   preview.
 3. **Tags in the sidebar**, then a tag filter (e.g. only the chests that need the Grappling Hook; the tags are
    in the data already). Needs a preview.
 4. **Rewards, items and loot** (SPEC §4.8): popup rewards with icons, including the Divine Trial layer
@@ -122,11 +123,6 @@ helps players more, and rewards need a lot of data collected in-game.
 | --- | --- | --- |
 | Nuoding | which normal chests have the 2, 5 and 10 blue gem looks | the loot (`docs/GAME-NOTES.md` "Loot observed in-game") |
 | Nuoding | final names of the respawned-chest entries, and a native speaker for their ZH | they are provisional |
-| Nuoding | notes of the two new books (`nuoding-0338`, `0339`) | they have none |
-| Suotuo | the location-specific tags and the height notes (in-game) | the tables do not have them |
-| Xing Dou Great Forest | the location-specific tags and height notes | the tables do not have them |
-| Tian Dou | the location-specific tags and height notes | the tables do not have them |
-| Sunset Forest | the location-specific tags and height notes | the tables do not have them |
 | Mixed Area | the 3 High-Level Chests: their positions checked, and notes or howtos for their puzzles | 2 need level 60 |
 | Mixed Area | the location-specific tags (`wind_chime_feather` on the chests up high, among others) and height notes | the tables do not have them |
 | next regions | their map images | tiles (`docs/DATA.md` "Adding a region") |
@@ -144,8 +140,8 @@ helps players more, and rewards need a lot of data collected in-game.
   them. The owner chose to leave it until every region is in, so the marker scale is decided once for all of
   them. The way then: base the marker scale, and the zooms that frame markers, on px per game unit instead of
   the native zoom.
-- **`maxZoom` is one step above the native zoom** on every map (Nuoding 5, Suotuo 4), so the most upscaled
-  view is 2×. Suotuo at 5 was a 4× blur on a phone (owner, 2026-11-16).
+- **`maxZoom` is one step above the native zoom** on every map (5 on the 4096² maps, 4 on the 2048²
+  ones), so the most upscaled view is 2×. Suotuo at 5 was a 4× blur on a phone (owner, 2026-11-16).
 - **A map with no data** shows an empty sidebar and a `0/0` exploration value (a new draft map, before its
   data).
 - **Some UI keys exist only in English** on purpose: `type.book` falls back to `en.json`.
