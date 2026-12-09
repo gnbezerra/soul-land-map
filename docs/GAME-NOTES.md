@@ -53,7 +53,7 @@ The counters of the game's exploration UI, per region and category (SPEC §4.2):
 
 - **Nuoding's entries:** 20 normal-chest sets (sum 264); 16 decryption chests (4 cooperative, 6 Pillar of Empty
   Path, 6 Coffers), each an entry of size 1; 6 crystal sets (sum 28); 5 encounters; 2 "Other" entries (Light
-  Up! Teleport 6, Enjoy the Scenery 4). Outside the counters: 150 respawned chests (SPEC §4.5).
+  Up! Teleport 6, Enjoy the Scenery 4). Outside the counters: 150 respawned chests ("Respawned chests").
 - **Suotuo** (from the game tables): exploration value cap 3245. Its normal-chest entries add up to 217. The
   other 30 chests (14 in the south-west, 16 in the south-east) belong to NoteIds 1109 and 1110, which have no
   entry and no name in the game tables. Checked on a 247/247 character: every entry complete, 217/217. The
@@ -124,6 +124,20 @@ for exploration.
   basic of any chest (owner, in-game).
 - Sea God Island, which the site does not plan, has three more, all of tasks (`tasknpc_<task>_box`).
 
+## Respawned chests
+
+Nuoding only; how the site shows them is in SPEC §4.5.
+
+- After every normal chest of the region is open, 150 chests appear a single time, all invisible (seen only
+  with the Purple Demon Eye), with better loot. The game lists them in no entry and has no counter for them,
+  and they give no exploration value.
+- 119 stand where a normal chest stood and 31 at new places; the owner checked all 31 in-game (2026-11-21).
+- In the tables: `box_npc.BoxType` 23 (`ActivityTreasureBox`), listed in `activity_explore_value`, and Type 2
+  in `magic_pupil_npc` (needs the Purple Demon Eye). What makes them appear, and their loot, are not there.
+- The game groups them as `normal_A`, `normal_B`, `good_A`, `good_B` and `good_C` (50, 50, 21, 21 and 8
+  chests). Normal and good are two chest models. In the tables the letters differ only in position, but the
+  loot differs by letter ("Loot observed in-game").
+
 ## Exploration value
 
 From the game's rules popup: EN "Area Exploration", PT "Exploração da Área", ZH 区域探索. The points are EN
@@ -158,7 +172,7 @@ How the site will model loot: SPEC §4.8 (not implemented yet). What the owner s
 - **Normal chests:** one table for all, plus a fixed number of blue gems by the chest's look: 2 for the common
   one, 5 for the intermediate, 10 for the most elaborate.
 - **Decryption chests:** each its own table, even when two give the same.
-- **Respawned chests** (SPEC §4.5): one table per game group. A sample of 5 chests per group, on 2026-11-21;
+- **Respawned chests** ("Respawned chests"): one table per game group. A sample of 5 chests per group, on 2026-11-21;
   the ranges are what came out, not the game's limits:
 
 | Group | The same in all 5 | Varies |
@@ -222,6 +236,9 @@ Why the site leaves it out (owner, 2026-11-26):
 - The game's English says "hidden" for two kinds of chest that the Chinese and the site keep apart: 遮蔽
   (inside a box, a bush or under a rock; the site's `hidden`) and 隐形 (invisible until the Purple Demon Eye
   shows it; the site's `purple_demon_eye`). SPEC §4.4 has the tags.
+- The Mixed Area's two skills, `SkillNameskill0919_lv0` and `SkillNameskill0920_lv0`, are "Wind Chime
+  Feather" and "Lizard Skeleton Fire" in the skill table; the game's other texts say "Wind Bell Feather(s)"
+  and "the fire of Lizard Corpse". The site's tags use the skill names (SPEC §4.3).
 - An exploration entry with no name in the tables shows its object's own name in the list: every encounter,
   and Xing Dou Great Forest's teleport entry, "Teleport Point of Xing Dou Forest Outskirts" (owner,
   2026-11-22). Entries that have a name, size 1 included (the decryption chests), show it.

@@ -99,7 +99,7 @@ Each map has an entry in `data/maps.json`:
 | Field | Meaning |
 | --- | --- |
 | `image` | `width` and `height` of the map image: 4096 or 2048 (`docs/GAME-NOTES.md` "Regions") |
-| `tiles` | `tileSize` 256; `maxNativeZoom`, 4 for a 4096 image and 3 for a 2048 one; `maxZoom`, beyond the native zoom, where the tiles are upscaled and blurry |
+| `tiles` | `tileSize` 256; `maxNativeZoom`, 4 for a 4096 image and 3 for a 2048 one; `maxZoom`, one step above the native zoom on every map, where the tiles are upscaled 2× (two steps, 4×, was a blur on a phone: Suotuo, owner, 2026-11-16) |
 | `calibration` | `scaleX`, `offsetX`, `scaleY`, `offsetY` (below) |
 | `exploration` | `milestones`: the reward milestones of the exploration value (§7.3) |
 | `view` | optional; the rectangle the map opens on, in image pixels (`x`, `y`, `width`, `height`), for a region whose points fill only part of its image (Xing Dou Great Forest, the rest under fog); without it the map opens on the whole image |
@@ -189,7 +189,7 @@ cannot open yet:
 | `hidden` | the game's 遮蔽: inside a box, a bush or under a rock, reached by striking it. The Purple Demon Eye only highlights it, so it is not tagged `purple_demon_eye`. |
 | `ghostly_trace` | needs the Tang Sect skill Ghostly Trace |
 | `poison_seal`, `fire_seal`, `frost_seal` | from Suotuo on: a chest in green gas, on fire, or in an icy mist with snowflakes (frost, first seen in the Mixed Area), opened only with the Tang Sect skill Xuanyu Hand (level 1 for poison, 2 for fire and frost). The tag is the seal the player sees; its hint names the skill level. |
-| `wind_chime_feather`, `lizard_skeleton_fire` | from the Mixed Area on: needs the skill Wind Chime Feather (to jump high on its mushrooms and reach high places) or Lizard Skeleton Fire (to light its fog lamps), both from the encounter "Wind Feather, Vulture Fire", started at level 60. The names are the skills' (`SkillNameskill0919_lv0`, `SkillNameskill0920_lv0`); the game's other texts say "Wind Bell Feather" and "the fire of Lizard Corpse". |
+| `wind_chime_feather`, `lizard_skeleton_fire` | from the Mixed Area on: needs the skill Wind Chime Feather (to jump high on its mushrooms and reach high places) or Lizard Skeleton Fire (to light its fog lamps). The tags use the skills' own names (`docs/GAME-NOTES.md` "The game's texts"). |
 
 A marker may add its own tags on top of its entry's (one Tang Sect Chest Two chest also needs the Grappling
 Hook); its effective tags are the union. The popup shows the effective tags of the marker; the sidebar will
@@ -212,16 +212,9 @@ Normal chests carry no reward of their own: it comes from the category's default
 ### 4.5 Marker types
 
 - `chest_normal`: loot from the shared normal-chest table, plus blue gems by the chest's look (§4.8).
-- `chest_respawn` (Nuoding only): the chests that respawn once.
-  - In the game: after every normal chest of the region is open, 150 chests appear a single time, all
-    invisible (`purple_demon_eye`), with better loot. The game lists them in no entry and has no counter for
-    them, so they count in no total of the game and in no exploration rule. 119 stand where a normal chest
-    stood and 31 at new places; the owner checked all 31 in-game (2026-11-21).
-  - In the game tables: `box_npc.BoxType` 23 (`ActivityTreasureBox`), in `activity_explore_value`, and Type 2
-    in `magic_pupil_npc` (needs the Purple Demon Eye). The trigger and the loot are not in the tables. The game
-    groups them as `normal_A`, `normal_B`, `good_A`, `good_B` and `good_C` (50, 50, 21, 21 and 8): normal and
-    good are two chest models, and in the tables the letters differ only in position, but the loot differs
-    by letter (`docs/GAME-NOTES.md` "Loot observed in-game").
+- `chest_respawn` (Nuoding only): the 150 chests that appear a single time once every normal chest of the
+  region is open, invisible (`purple_demon_eye`), in five groups (`docs/GAME-NOTES.md` "Respawned chests").
+  The game counts them nowhere, so they are in no total and no exploration rule.
   - On the site: each group is an entry of the site's own (`respawn-normal-a` and so on, with names and
     descriptions written by the site), because the loot goes by group (§4.8). The type starts hidden
     (`defaultHidden`) and is unlocked by `chest_normal` (`unlockedBy`): the sidebar explains when they
@@ -238,7 +231,7 @@ Normal chests carry no reward of their own: it comes from the category's default
 - `chest_boss`: a decryption chest behind a boss, which opens only once the boss is beaten (unlike a
   `guarded` chest, whose guards are a few weak monsters). Suotuo has two, Wolf Thief Tyrant and Wolf Thief
   Priest Chest, each an entry of size 1. It is drawn as the chest sprite with the boss sprite as its badge
-  (`badgeIcon`). In the game tables: a decryption chest with `box_npc.BoxType` 8.
+  (`badgeIcon`).
 - `crystal`: Divine Mind Crystal.
 - `divine_trial`: §4.6.
 - `encounter`: §4.7.
@@ -250,10 +243,9 @@ Normal chests carry no reward of their own: it comes from the category's default
   destination on the portal that leads back, where the player comes out (`js/portals.js`), or on the whole
   map when there is not exactly one; a destination not on the site, or a draft, gets a note instead: "not on
   the site yet", or a map's own reason (`popup.mapNotOnSite.<map>`: Dragon Island, §4.9).
-- `chest_puzzle`: a decryption chest reached through a puzzle of its place, with the game's name "High-Level
-  Chest" (the Mixed Area's three: the Blue Silver Bridge, the Mushroom Forest's jumping mushrooms, the Mist
-  Forest's lamps). The puzzle is told in text. Drawn as the chest in gold (§9). In the game tables: a
-  decryption chest whose entry name has "High-Level Chest".
+- `chest_puzzle`: a decryption chest that opens after a puzzle of its place, the game's "High-Level Chest"
+  (the Mixed Area's three, `docs/GAME-NOTES.md` "Exploration counts"). The puzzle is told in text. Drawn as
+  the chest in gold (§9).
 - `seed`: a Blue Silver Grass seed (Mixed Area), with the field `seed`, the number the game shows on pickup
   (it can differ from `entry_index`; both are stored). The number is not in the game tables: until it is
   collected in-game the field is empty and the build warns. Seeds count in the game's "Other" counter and
@@ -361,13 +353,9 @@ with the names in `i18n/items.<lang>.json` (about 10 to 20 distinct items in Div
 contracts and Mind Methods). Rewards are considered immutable in the game; if one changes, edit its
 `loot.json` entry.
 
-The tables follow what the owner saw in-game (the details and the open questions are in
-`docs/GAME-NOTES.md` "Loot observed in-game"):
-
-- normal chests: one table for all, plus a fixed number of blue gems by the chest's look: a base table and
-  one gem table per look;
-- decryption chests: each its own table, even when two give the same;
-- respawned chests (§4.5): one table per game group.
+The tables follow what the owner saw in-game (`docs/GAME-NOTES.md` "Loot observed in-game", with the open
+questions): a base table for every normal chest plus one gem table per chest look, one table per decryption
+chest, and one per respawned-chest group (§4.5).
 
 The site may show a pick's options without their odds until the odds are known.
 

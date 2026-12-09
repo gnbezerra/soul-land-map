@@ -99,12 +99,8 @@ helps players more, and rewards need a lot of data collected in-game.
   them. The owner chose to leave it until every region is in, so the marker scale is decided once for all of
   them. The way then: base the marker scale, and the zooms that frame markers, on px per game unit instead of
   the native zoom.
-- **`maxZoom` is one step above the native zoom** on every map (5 on the 4096² maps, 4 on the 2048²
-  ones), so the most upscaled view is 2×. Suotuo at 5 was a 4× blur on a phone (owner, 2026-11-16).
 - **A map with no data** shows an empty sidebar and a `0/0` exploration value (a new draft map, before its
   data).
-- **Some UI keys exist only in English** on purpose: `type.book` falls back to `en.json`.
-- **Settings are not in the backup**, only the progress (SPEC §6).
 - **Switching the language reloads the page**, so the map goes back to the whole-map view (an open marker
   opens again through its deep link). The owner judged it minor (2026-11-15); keeping the view would mean
   saving and restoring it across the reload.
