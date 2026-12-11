@@ -65,11 +65,11 @@ helps players more, and rewards need a lot of data collected in-game.
 
 1. **The last regions** (`docs/DATA.md` "Adding a region"). City of Slaughter, the last region, comes in as a
    draft before the Mixed Area is complete, because the rest of the Mixed Area's data waits on the owner
-   reaching level 60 ("Waiting on the owner"); until then each region was completed before the next one began.
-   Then the marker density at full size, decided once for every region ("Known gaps").
-2. **`links` in the popup**, needed by Suotuo's Ownerless Objects (SPEC §4.7): the encounter's popup lists its
-   three chests (found or not, with "Show on map"), and each chest's popup names the encounter. Needs a
-   preview.
+   reaching level 60 ("Waiting on the owner"). Then the marker density at full size, decided once for every
+   region ("Known gaps").
+2. **`links` in the popup**, needed by Suotuo's Ownerless Objects (SPEC §4.7) and other markers: the popup
+   for Ownerless Objects encounter lists its three chests (found or not, with "Show on map"), and each
+   chest's popup names the encounter. Needs a preview.
 3. **Tags in the sidebar**, then a tag filter (e.g. only the chests that need the Grappling Hook; the tags are
    in the data already). Needs a preview.
 4. **Rewards, items and loot** (SPEC §4.8): popup rewards with icons, including the Divine Trial layer
@@ -85,7 +85,6 @@ helps players more, and rewards need a lot of data collected in-game.
 | Mixed Area | the 3 High-Level Chests: their positions checked, and notes or howtos for their puzzles | 2 need level 60 |
 | Mixed Area | the location-specific tags (`wind_chime_feather` on the chests up high, among others) and height notes | the tables do not have them |
 | all | the `double_jump` tag on the markers that need it | the tables do not have it |
-| next regions | their map images | tiles (`docs/DATA.md` "Adding a region") |
 | all | a native review of the ZH UI strings | they are the site's own translations |
 
 ## Known gaps
@@ -105,8 +104,6 @@ helps players more, and rewards need a lot of data collected in-game.
 - **Switching the language reloads the page**, so the map goes back to the whole-map view (an open marker
   opens again through its deep link). The owner judged it minor (2026-11-15); keeping the view would mean
   saving and restoring it across the reload.
-- **The Divine Trial stage total is not checked** against the game's counter, which is stored nowhere yet; the
-  build only prints it (SPEC §8).
 - **Major markers may look soft on 2x screens:** the source sprites are 43–57 px and major markers are drawn at
   38 px. The owner accepted fixing that later (sharpen or redraw larger) if it shows.
 - **The book's glow is faint**, because its category color is grey.
@@ -152,33 +149,3 @@ The sheet is Leaflet's popup element moved into `#map-wrap` (`js/sheet.js`).
 - It has no grabber bar on purpose: it cannot be dragged.
 - If a Leaflet update breaks it, look there first. Checked by the owner on a Samsung A55 (2026-11-15):
   framing, ring, scrolling with the button in view, pillar, closing, rotation.
-
-### The Pages deploy
-
-The deploy failed on GitHub's side on 2026-11-21, 11-22, 11-23 and 11-24, with the checks green and no change
-in the repo to blame.
-
-- **Symptom.** `actions/deploy-pages` stopped with "Found 0 artifact(s)": the artifact had been uploaded
-  about 0.3 s earlier in the same job, and GitHub's API did not list it yet
-  ([deploy-pages#451](https://github.com/actions/deploy-pages/issues/451), open, reported by other repos
-  too).
-- **Change (2026-11-24).** The upload (job `package`) and the deploy (job `deploy`) are now separate jobs, as
-  in GitHub's other Pages starter workflows, so the lookup happens seconds after the upload. If "Found 0
-  artifact(s)" comes back anyway, note it here: the next step would be a retry of the deploy job.
-- **Recovering a failed deploy.** "Re-run failed jobs" now reruns only `deploy`, which should reuse the
-  uploaded artifact (not tried yet). Before the split it also re-uploaded, and failed with "Multiple
-  artifacts named github-pages … count is 2". A fresh run on `main` also works (Actions → CI → Run workflow,
-  or `gh workflow run ci.yml --ref main`). Then check that the live `version.json` shows the pushed commit.
-- The failed runs stay in the history; nothing needs cleaning up.
-
-### The browser test
-
-- It was flaky (about one run in ten) until 2026-11-16: Chrome stalls now and then for several seconds, and
-  the waits were raised for it. After that, 25 full runs out of 25 passed. The causes, the fixes and how to
-  debug a failing check are in the header of `tests/browser.mjs`; the zoomed-in placement check retries for up
-  to 3 s, for the reason in the comment above it.
-- If a check fails again, rerun it (`--only <text>`) and read the times and the page state it prints before
-  changing anything.
-- The "distinct titles" count that the every-marker check prints varies between runs: a
-  just-closed popup stays in the page while it fades out, and is sometimes read instead. Only the count is
-  affected; the check itself looks at every title.
