@@ -211,6 +211,19 @@ ERROR_CASES = [
     ("malformed tag", lambda f: marker(f, "testmap-0003").update(tags="Hidden"),
      "tag 'Hidden' must use lowercase letters"),
     ("repeated tag", lambda f: marker(f, "testmap-0003").update(tags="hidden;hidden"), "repeated tag"),
+    ("tag repeated as an alternative", lambda f: marker(f, "testmap-0003").update(tags="hidden;double_jump|hidden"),
+     "repeated tag"),
+    ("malformed alternative", lambda f: marker(f, "testmap-0003").update(tags="grappling_hook|Double_Jump"),
+     "tag 'Double_Jump' must use lowercase letters"),
+    ("empty alternative", lambda f: marker(f, "testmap-0003").update(tags="grappling_hook||double_jump"),
+     "tag '' must use lowercase letters"),
+    ("alternatives on an entry", lambda f: entry(f, "chests-b").update(tags="grappling_hook|double_jump"),
+     "'grappling_hook|double_jump': alternatives ('|') only go on a marker's own tags"),
+    ("jump alone", lambda f: marker(f, "testmap-0003").update(tags="jump"), "'jump' only goes as an alternative"),
+    ("purple_demon_eye as an alternative on a hidden entry",
+     lambda f: (entry(f, "chests-a").update(tags="hidden"),
+                marker(f, "testmap-0003").update(tags="purple_demon_eye|double_jump")),
+     "tags 'hidden' and 'purple_demon_eye' never go together"),
     ("hidden and purple_demon_eye on a marker", lambda f: marker(f, "testmap-0003").update(tags="hidden;purple_demon_eye"),
      "tags 'hidden' and 'purple_demon_eye' never go together"),
     ("hidden on an entry, purple_demon_eye on its marker", lambda f: (entry(f, "chests-a").update(tags="hidden"),
@@ -471,6 +484,16 @@ class Warnings(unittest.TestCase):
         project.build()
         by_id = {m["id"]: m for m in project.json(f"data/markers/{MAP}.json")}
         self.assertEqual(by_id["testmap-0003"]["tags"], ["hidden"])
+
+    def test_marker_tags_with_alternatives_are_kept_as_written(self):
+        # SPEC 4.3: the site puts "grappling_hook|double_jump" in place of the entry's grappling_hook.
+        project = Project(self)
+        marker(project.data, "testmap-0003").update(tags="hidden ; grappling_hook | double_jump;guarded|jump")
+        result = project.build()
+        self.assertEqual(result.code, 0, result.output)
+        self.assertEqual(result.warnings, [])
+        by_id = {m["id"]: m for m in project.json(f"data/markers/{MAP}.json")}
+        self.assertEqual(by_id["testmap-0003"]["tags"], ["hidden", "grappling_hook|double_jump", "guarded|jump"])
 
     def test_id_gone_since_the_last_build(self):
         project = Project(self)

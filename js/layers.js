@@ -2,7 +2,7 @@ import { gameToPixel, pixelToLatLng } from "./geo.js";
 import {
   stageCount, stagesDone, isTrialComplete, isTrialStarted, nextTrialProgress, markAllProgress,
 } from "./trials.js";
-import { markerTitle, effectiveTags, popupFields, consumesContract } from "./popup.js";
+import { markerTitle, effectiveTags, tagAlternatives, popupFields, consumesContract } from "./popup.js";
 import { createSheet } from "./sheet.js";
 
 // Markers shrink when zoomed out so they do not pile up. Full size from the native zoom up;
@@ -206,11 +206,25 @@ export function createLayers({
     const tags = effectiveTags(m, entries);
     if (tags.length) {
       const list = el("div", "mk-tags");
-      for (const tag of tags) {
-        const chip = el("span", "mk-tag", i18n.t(`tag.${tag}`, tag));
+      // A requirement with alternatives is one pill, a part per skill with its own hint, "or" between.
+      const part = (tag, className) => {
+        const node = el("span", className, i18n.t(`tag.${tag}`, tag));
         const hint = i18n.t(`tag.${tag}.hint`, "");
-        if (hint) chip.title = hint;
-        list.append(chip);
+        if (hint) node.title = hint;
+        return node;
+      };
+      for (const tag of tags) {
+        const alts = tagAlternatives(tag);
+        if (alts.length === 1) {
+          list.append(part(tag, "mk-tag"));
+          continue;
+        }
+        const pill = el("span", "mk-tag alt");
+        alts.forEach((alt, i) => {
+          if (i) pill.append(el("span", "or", i18n.t("tag.or")));
+          pill.append(part(alt, "alt-part"));
+        });
+        list.append(pill);
       }
       root.append(list);
     }

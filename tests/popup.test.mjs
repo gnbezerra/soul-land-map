@@ -2,7 +2,7 @@
 // Uses made-up markers and texts, so editing the real data never breaks them.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { markerTitle, effectiveTags, popupFields, consumesContract, POPUP_FIELDS } from "../js/popup.js";
+import { markerTitle, effectiveTags, tagAlternatives, popupFields, consumesContract, POPUP_FIELDS } from "../js/popup.js";
 
 // The part of js/i18n.js's object that popup.js reads.
 function fakeI18n({ ui = {}, entries = {}, markers = {} } = {}) {
@@ -45,6 +45,22 @@ test("effectiveTags: the entry's tags, then the marker's own, without repeats", 
   assert.deepEqual(effectiveTags({ entry: "gone" }, entries), [], "entry not in the data");
   assert.deepEqual(effectiveTags({ entry: "x", tags: ["guarded"] }, { x: { tags: ["unlisted"] } }), ["guarded"],
     "unlisted is not a requirement");
+});
+
+test("effectiveTags: a marker tag with alternatives takes the place of the entry tag it names", () => {
+  const entries = { hook: { tags: ["guarded", "grappling_hook", "hidden"] } };
+  assert.deepEqual(effectiveTags({ entry: "hook", tags: ["grappling_hook|double_jump"] }, entries),
+    ["guarded", "grappling_hook|double_jump", "hidden"], "in the entry tag's place");
+  assert.deepEqual(effectiveTags({ entry: "hook", tags: ["poison_seal", "double_jump|jump"] }, entries),
+    ["guarded", "grappling_hook", "hidden", "poison_seal", "double_jump|jump"], "names no entry tag: added");
+  assert.deepEqual(effectiveTags({ entry: "hook", tags: ["guarded|grappling_hook"] }, entries),
+    ["guarded|grappling_hook", "hidden"], "two entry tags relaxed into one requirement");
+  assert.deepEqual(effectiveTags({ tags: ["grappling_hook|jump"] }, {}), ["grappling_hook|jump"], "no entry");
+});
+
+test("tagAlternatives: the skills of one requirement", () => {
+  assert.deepEqual(tagAlternatives("grappling_hook"), ["grappling_hook"]);
+  assert.deepEqual(tagAlternatives("grappling_hook|double_jump|jump"), ["grappling_hook", "double_jump", "jump"]);
 });
 
 test("popupFields: only the fields a marker has, in order, with readable values", () => {

@@ -37,7 +37,7 @@ import { fileURLToPath } from "node:url";
 import { buildModel } from "../js/model.js";
 import { gameToPixel } from "../js/geo.js";
 import { loadI18n } from "../js/i18n.js";
-import { markerTitle, effectiveTags } from "../js/popup.js";
+import { markerTitle, effectiveTags, tagAlternatives } from "../js/popup.js";
 
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const MAP = "nuoding";
@@ -724,8 +724,10 @@ try {
   await check("popup extras: tags, solution, contract warning, pillar line, copy link", async () => {
     await freshLoad("?lang=en");
     equal(await openByHash(tagged), markerTitle(tagged, i18nEn), "tagged title");
+    // A requirement with alternatives is one pill: "Grappling Hook or Double Jump".
     equal(await ev(`[...${POPUP}.querySelectorAll(".mk-tag")].map((e) => e.textContent)`),
-      effectiveTags(tagged, entriesData).map((tag) => i18nEn.t(`tag.${tag}`)), "tags");
+      effectiveTags(tagged, entriesData).map((tag) => tagAlternatives(tag).map((t) => i18nEn.t(`tag.${t}`))
+        .join(i18nEn.t("tag.or"))), "tags");
     await shot("popup-tags");
 
     await openByHash(withHowto);

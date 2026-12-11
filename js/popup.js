@@ -20,10 +20,20 @@ export function markerTitle(m, i18n) {
   return i18n.t(`type.${m.type}`);
 }
 
-// A marker's requirements: its entry's tags, then its own (SPEC 4.3), without repeats. "unlisted" is not a
-// requirement: the entry's description already says what it means.
+// The skills of one requirement: a tag may join alternatives, any one of which is enough (SPEC 4.3):
+// "grappling_hook|double_jump" -> ["grappling_hook", "double_jump"].
+export function tagAlternatives(tag) {
+  return tag.split("|");
+}
+
+// A marker's requirements: its entry's tags, then its own (SPEC 4.3), without repeats. A marker tag with
+// alternatives that names an entry tag takes its place ("grappling_hook|double_jump" on a Grappling Hook
+// entry). "unlisted" is not a requirement: the entry's description already says what it means.
 export function effectiveTags(m, entries) {
-  return [...new Set([...(entries[m.entry]?.tags ?? []), ...(m.tags ?? [])])].filter((t) => t !== UNLISTED_TAG);
+  const own = m.tags ?? [];
+  const groups = own.filter((t) => tagAlternatives(t).length > 1);
+  const inherited = (entries[m.entry]?.tags ?? []).map((t) => groups.find((g) => tagAlternatives(g).includes(t)) ?? t);
+  return [...new Set([...inherited, ...own])].filter((t) => t !== UNLISTED_TAG);
 }
 
 // [{ field, value }] for the extra fields this marker has, in POPUP_FIELDS order, with `value` ready to show.

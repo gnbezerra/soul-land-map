@@ -67,7 +67,7 @@ In every CSV file:
 | `requires_seed` | `mechanism` | seed number needed to activate it |
 | `to` | `portal` | destination map id |
 | `links` | optional | related marker ids, separated by `;` |
-| `tags` | optional | this marker's own requirements, separated by `;`, on top of its entry's tags (e.g. `grappling_hook` on one chest of a `purple_demon_eye` entry) |
+| `tags` | optional | this marker's own requirements, separated by `;`, on top of its entry's tags (e.g. `grappling_hook` on one chest of a `purple_demon_eye` entry). `\|` joins alternatives, any one of which is enough: `grappling_hook\|double_jump` on a chest of a Grappling Hook entry replaces the entry's tag for that chest, and `grappling_hook\|jump` is a chest also reached with a normal jump (SPEC §4.3) |
 
 An encounter with several points repeats its id on several rows; the first row is the primary point. Each
 point gets its own icon on the map, and the encounter still counts once. No other type may repeat an id.
@@ -151,7 +151,8 @@ Errors (nothing is written):
   `level` missing on a combat trial, or `level` or `cp` filled in on a puzzle one;
 - marker texts with an unknown marker or field, a `name` on a type other than `divine_trial`, `book`,
   `teleport` or `viewpoint`, a repeated field, or no `en`;
-- malformed or repeated tags, or `hidden` with `purple_demon_eye` on the same chest (SPEC §4.4).
+- malformed or repeated tags, alternatives (`|`) in `entries.csv`, `jump` alone instead of as an alternative,
+  or `hidden` with `purple_demon_eye` on the same chest, alternatives included (SPEC §4.4).
 
 Warnings (the build still writes; `--strict` makes them errors):
 

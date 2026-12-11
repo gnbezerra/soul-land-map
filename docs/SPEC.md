@@ -197,6 +197,16 @@ Hook); its effective tags are the union. The popup shows the effective tags of t
 show the entry tags (planned). A new tag only needs its UI keys: `tag.<id>`, and an optional `tag.<id>.hint`
 tooltip.
 
+A marker tag may join alternatives with `|`, any one of which is enough: `grappling_hook|double_jump` is a
+chest built for the Grappling Hook that a double jump on the roofs nearby also reaches. Such a tag that names
+one of the entry's tags takes its place for that marker, since the entry's tags come from the game and say
+what most of its chests need. `jump` is an alternative that needs no skill (`grappling_hook|jump`: boxes or
+roofs nearby are enough), never a tag of its own. Only alternatives a player can do without many tries go in
+a tag; a trick goes in the marker's howto. The popup shows a tag with alternatives as one pill, each skill with
+its own hint and an "or" between them (`tag.or`); the tag filter (post-MVP) will show a marker when the player
+has one of the alternatives of each tag, `jump` always counting as had. Alternatives go only on a marker's
+own tags: the entries' tags come from the game tables, which tell one skill each.
+
 ### 4.4 Marker common fields
 
 - `id`: immutable, assigned once and never reused (`nuoding-0142`); never derived from a row, a coordinate

@@ -1143,6 +1143,26 @@ body:not(.sidebar-hidden) .solo-chip-lane {
   font-size: 11px;
 }
 
+/* A requirement with alternatives ("Grappling Hook or Double Jump"): one pill, wrapping between its parts. */
+.mk-tag.alt {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: 100%;
+  padding: 1px 4px;
+}
+
+.mk-tag.alt > span {
+  padding: 0 4px;
+  white-space: nowrap;
+}
+
+.mk-tag.alt > .or {
+  padding: 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
 .howto-btn {
   align-self: flex-start;
   padding: 0;

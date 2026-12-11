@@ -623,7 +623,9 @@ def compare(region, map_id, src_dir, maps):
             if m["entry_index"] and item.get("index") and int(m["entry_index"]) != item["index"]:
                 problems.append(f"{m['id']}: entry_index {m['entry_index']} in the CSV, {item['index']} in the game")
         if m["type"] in ("chest_normal", "chest_respawn"):
-            have = set(filter(None, m["tags"].split(";"))) | set(filter(None, entries.get(m["entry"], {}).get("tags", "").split(";")))
+            # Every skill the CSV names, alternatives included ('grappling_hook|double_jump', SPEC 4.3).
+            entry_tags = entries.get(m["entry"], {}).get("tags", "")
+            have = set(filter(None, re.split(r"\s*[;|]\s*", f'{m["tags"]};{entry_tags}')))
             # Only this way round: a CSV tag the game does not tell may be about where that one chest is.
             for tag in sorted((item["tags"] - have) & DERIVED_TAGS):
                 problems.append(f"{m['id']}: the game says '{tag}', the CSV does not")

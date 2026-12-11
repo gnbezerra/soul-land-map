@@ -512,6 +512,10 @@ class CommandLine(unittest.TestCase):
         code, out = self.run_tool("compare")
         self.assertNotIn(mixed, out)
         self.assertIn(f"{tang['id']}: 'hidden' in the CSV, the game does not say so", out)
+        # An alternative names the skill too (SPEC 4.3): 'grappling_hook|double_jump' is a Grappling Hook chest.
+        by_id["testmap-0001"]["tags"] = "grappling_hook|double_jump"
+        game_data.write_csv(self.src / "markers.csv", game_data.MARKER_HEADER, markers)
+        self.assertNotIn(mixed, self.run_tool("compare")[1])
         self.assertNotIn("the game says 'hidden'", out)
 
     def test_export_never_overwrites_a_map_with_markers(self):

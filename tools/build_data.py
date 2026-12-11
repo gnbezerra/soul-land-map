@@ -36,7 +36,10 @@ markers.csv columns
     to           (portal)                  id of the destination map
     links                                  related marker ids separated by ';'
     tags                                   this marker's own requirements, separated by ';'
-                                           (on top of its entry's tags)
+                                           (on top of its entry's tags); '|' joins alternatives, any one
+                                           of which is enough ('grappling_hook|double_jump'); an
+                                           alternative that names an entry tag replaces it; 'jump' is an
+                                           alternative that needs nothing ('grappling_hook|jump')
 
 An encounter with several points repeats its id on several rows; the first row
 is the primary point and all rows end up in "points". No other type may repeat an id.
@@ -194,12 +197,30 @@ def check_exclusive_tags(tags, where, rep):
             rep.error(where, f"tags '{a}' and '{b}' never go together (SPEC 4.4)")
 
 
-def parse_tags(value, where, rep):
-    tags = [t.strip() for t in value.split(";") if t.strip()]
+# An alternative that needs no skill: "grappling_hook|jump" is a chest also reached with a normal jump (SPEC 4.3).
+JUMP_TAG = "jump"
+
+
+def alternatives(tag):
+    """The skills of one requirement: 'grappling_hook|double_jump' -> ['grappling_hook', 'double_jump']."""
+    return tag.split("|")
+
+
+def parse_tags(value, where, rep, own=False):
+    """Tags separated by ';'. A marker's own tags (own=True) may join alternatives with '|' (SPEC 4.3)."""
+    tags = ["|".join(a.strip() for a in t.split("|")) for t in value.split(";") if t.strip()]
     for t in tags:
-        if not TAG.match(t):
-            rep.error(where, f"tag '{t}' must use lowercase letters, digits and underscores")
-    if len(set(tags)) < len(tags):
+        alts = alternatives(t)
+        for a in alts:
+            if not TAG.match(a):
+                rep.error(where, f"tag '{a}' must use lowercase letters, digits and underscores")
+        if len(alts) > 1 and not own:
+            rep.error(where, f"'{t}': alternatives ('|') only go on a marker's own tags")
+        if alts == [JUMP_TAG]:
+            rep.error(where, f"'{JUMP_TAG}' only goes as an alternative ('grappling_hook|{JUMP_TAG}'); "
+                             "a marker that needs nothing has no tag")
+    names = [a for t in tags for a in alternatives(t)]
+    if len(set(names)) < len(names):
         rep.error(where, f"repeated tag in '{value}'")
     return tags
 
@@ -364,13 +385,13 @@ def load_markers(rows, map_id, entries, by_name, inside, rep, draft=False):
         if r["links"]:
             m["links"] = [s.strip() for s in r["links"].split(";") if s.strip()]
         if r["tags"]:
-            tags = parse_tags(r["tags"], where, rep)
+            tags = parse_tags(r["tags"], where, rep, own=True)
             inherited = set(entries[m["entry"]].get("tags", [])) if "entry" in m else set()
             for t in tags:
                 if t in inherited:
                     rep.warn(where, f"tag '{t}' is already on entry '{m['entry']}'")
             own = [t for t in tags if t not in inherited]
-            check_exclusive_tags(set(own) | inherited, where, rep)
+            check_exclusive_tags({a for t in own for a in alternatives(t)} | inherited, where, rep)
             if own:
                 m["tags"] = own
         markers[mid] = m
