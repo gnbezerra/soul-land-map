@@ -184,6 +184,7 @@ cannot open yet:
 | Tag | Meaning |
 | --- | --- |
 | `grappling_hook` | needs the Grappling Hook |
+| `double_jump` | needs the double jump, from the Tang Sect skill Ghostly Trace level 2, which a new player does not have yet; tagged in-game, marker by marker (the tables do not tell it) |
 | `purple_demon_eye` | only visible with the Purple Demon Eye: the game's invisible (隐形) and transformed (变形) Tang Sect chests, although the game's English calls the invisible ones "hidden" too |
 | `guarded` | guarded by a few weak monsters |
 | `hidden` | the game's 遮蔽: inside a box, a bush or under a rock, reached by striking it. The Purple Demon Eye only highlights it, so it is not tagged `purple_demon_eye`. |

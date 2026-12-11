@@ -112,6 +112,8 @@
   "popup.mapNotOnSite.dragon-island": "A Ilha do Dragão não possui conteúdo de exploração, por isso não é mapeada neste site.",
   "tag.grappling_hook": "Gancho",
   "tag.grappling_hook.hint": "Precisa do Gancho (Técnicas Exclusivas da Seita Tang)",
+  "tag.double_jump": "Pulo Duplo",
+  "tag.double_jump.hint": "Precisa do Rastro Fantasmagórico Lv. 2 (Técnicas Exclusivas da Seita Tang)",
   "tag.purple_demon_eye": "Olho Demoníaco Púrpura",
   "tag.purple_demon_eye.hint": "Precisa do Olho Demoníaco Púrpura (Técnicas Exclusivas da Seita Tang)",
   "tag.ghostly_trace": "Rastro Fantasmagórico",

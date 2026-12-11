@@ -112,6 +112,8 @@
   "popup.mapNotOnSite.dragon-island": "Dragon Island has no exploration content, so this site does not map it.",
   "tag.grappling_hook": "Grappling Hook",
   "tag.grappling_hook.hint": "Needs the Grappling Hook (Tang Sect's Unique Skills)",
+  "tag.double_jump": "Double Jump",
+  "tag.double_jump.hint": "Needs Ghostly Trace Lv. 2 (Tang Sect's Unique Skills)",
   "tag.purple_demon_eye": "Purple Demon Eye",
   "tag.purple_demon_eye.hint": "Needs the Purple Demon Eye (Tang Sect's Unique Skills)",
   "tag.ghostly_trace": "Ghostly Trace",

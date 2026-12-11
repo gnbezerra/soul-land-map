@@ -112,6 +112,8 @@
   "popup.mapNotOnSite.dragon-island": "龙牙岛没有探索内容，本站不收录此地图。",
   "tag.grappling_hook": "钩爪",
   "tag.grappling_hook.hint": "需要钩爪（唐门绝技）",
+  "tag.double_jump": "二段跳",
+  "tag.double_jump.hint": "需要鬼影迷踪Lv.2（唐门绝技）",
   "tag.purple_demon_eye": "紫极魔瞳",
   "tag.purple_demon_eye.hint": "需要紫极魔瞳（唐门绝技）",
   "tag.ghostly_trace": "鬼影迷踪",

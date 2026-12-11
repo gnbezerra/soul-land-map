@@ -84,6 +84,7 @@ helps players more, and rewards need a lot of data collected in-game.
 | Nuoding | final names of the respawned-chest entries, and a native speaker for their ZH | they are provisional |
 | Mixed Area | the 3 High-Level Chests: their positions checked, and notes or howtos for their puzzles | 2 need level 60 |
 | Mixed Area | the location-specific tags (`wind_chime_feather` on the chests up high, among others) and height notes | the tables do not have them |
+| all | the `double_jump` tag on the markers that need it | the tables do not have it |
 | next regions | their map images | tiles (`docs/DATA.md` "Adding a region") |
 | all | a native review of the ZH UI strings | they are the site's own translations |
 
