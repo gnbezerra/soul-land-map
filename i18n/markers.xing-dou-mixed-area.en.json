@@ -11,6 +11,9 @@
   "xing-dou-mixed-area-0023": {
     "note": "At the top of the cliff."
   },
+  "xing-dou-mixed-area-0029": {
+    "note": "Activate Wind Chime Feather before stepping on the jumping mushroom, or climb the rock wall to the south using double jumps."
+  },
   "xing-dou-mixed-area-0033": {
     "note": "At the bottom of the cliff."
   },
@@ -38,14 +41,32 @@
   "xing-dou-mixed-area-0102": {
     "note": "On the high rock platform (activate the Pillar of Empty Path below to reach it)."
   },
+  "xing-dou-mixed-area-0105": {
+    "note": "On top of the giant leaf."
+  },
+  "xing-dou-mixed-area-0107": {
+    "note": "Activate Wind Chime Feather before stepping on the jumping mushroom, or climb the rock wall to the south using double jumps."
+  },
+  "xing-dou-mixed-area-0110": {
+    "note": "On top of the giant leaf."
+  },
   "xing-dou-mixed-area-0115": {
     "note": "At the top of the cliff."
+  },
+  "xing-dou-mixed-area-0117": {
+    "note": "At the bottom of the cliff."
   },
   "xing-dou-mixed-area-0128": {
     "note": "At the bottom of the cliff."
   },
   "xing-dou-mixed-area-0130": {
     "note": "On the high rock platform (activate the Pillar of Empty Path below to reach it)."
+  },
+  "xing-dou-mixed-area-0141": {
+    "note": "Activate Wind Chime Feather before stepping on the jumping mushroom, or climb the rock wall next to it using double jumps."
+  },
+  "xing-dou-mixed-area-0162": {
+    "note": "Activate Wind Chime Feather before stepping on the jumping mushroom, or climb the rock wall to the south using double jumps."
   },
   "xing-dou-mixed-area-0179": {
     "name": "Trial of Wisdom: Path of No Regrets"
@@ -58,6 +79,9 @@
   },
   "xing-dou-mixed-area-0182": {
     "name": "Trial of Wisdom: Reversing the Chessboard"
+  },
+  "xing-dou-mixed-area-0195": {
+    "note": "Activate Wind Chime Feather before stepping on the jumping mushroom, or climb the rock wall to the south using double jumps."
   },
   "xing-dou-mixed-area-0197": {
     "note": "Activate Wind Chime Feather before stepping on the jumping mushroom on the platform to the west, or sprint across from there with Ghostly Trace and double-jump."
