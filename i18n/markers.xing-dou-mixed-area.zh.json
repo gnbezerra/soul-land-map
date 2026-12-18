@@ -89,6 +89,9 @@
   "xing-dou-mixed-area-0199": {
     "note": "在高处的岩石平台上（激活下方的空行之柱即可上去）。"
   },
+  "xing-dou-mixed-area-0203": {
+    "howto": "在推进60级主线任务时自动触发。"
+  },
   "xing-dou-mixed-area-0204": {
     "name": "蘑菇森林上层传送点"
   },
