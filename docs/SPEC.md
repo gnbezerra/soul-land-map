@@ -253,7 +253,7 @@ Normal chests carry no reward of their own: it comes from the category's default
   maps not on the site yet are in the UI strings too). Its popup's one action, "Go to this map", opens the
   destination on the portal that leads back, where the player comes out (`js/portals.js`), or on the whole
   map when there is not exactly one; a destination not on the site, or a draft, gets a note instead: "not on
-  the site yet", or a map's own reason (`popup.mapNotOnSite.<map>`: Dragon Island, §4.9).
+  the site yet", or a map's own reason (`popup.mapNotOnSite.<map>`: Dragon Island, Hell Road and Hell Arena, §4.9).
 - `chest_puzzle`: a decryption chest that opens after a puzzle of its place, the game's "High-Level Chest"
   (the Mixed Area's three, `docs/GAME-NOTES.md` "Exploration counts"). The puzzle is told in text. Drawn as
   the chest in gold (§9).
@@ -370,11 +370,15 @@ chest, and one per respawned-chest group (§4.5).
 
 The site may show a pick's options without their odds until the odds are known.
 
-### 4.9 Dragon Island
+### 4.9 Dragon Island and the quest areas
 
 Not on the site (owner, 2026-11-26): it has no exploration, and the game's own Dragon Island screen covers
 its bosses better than a map could (`docs/GAME-NOTES.md` "Dragon Island"). Tian Dou's portal to it stays, and
 its popup says why there is no map (`popup.mapNotOnSite.dragon-island`, §4.2 `portal`).
+
+Hell Road and Hell Arena, which City of Slaughter's portals lead to, are not on the site either: they are
+quest areas with no exploration and no map in the game (`docs/GAME-NOTES.md` "Regions"). Their portals stay,
+with the same kind of note (`popup.mapNotOnSite.hell-road`, `popup.mapNotOnSite.hell-arena`).
 
 ## 5. i18n
 

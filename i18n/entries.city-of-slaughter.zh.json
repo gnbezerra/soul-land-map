@@ -1,0 +1,154 @@
+{
+  "black-market": {
+    "name": "黑市宝箱",
+    "description": "找到黑市附近散落的初级宝箱。"
+  },
+  "red-cloth-street": {
+    "name": "红衣街宝箱",
+    "description": "找到红衣街及训练场附近散落的初级宝箱。"
+  },
+  "hells-hand": {
+    "name": "地狱之手宝箱",
+    "description": "找到地狱之手附近散落的初级宝箱。"
+  },
+  "slaughterhouse-west": {
+    "name": "杀戮场西侧宝箱",
+    "description": "找到杀戮场西侧散落的初级宝箱。"
+  },
+  "desperate-land": {
+    "name": "绝望彼岸宝箱",
+    "description": "找到绝望彼岸附近散落的初级宝箱。"
+  },
+  "forgotten-graveyard": {
+    "name": "遗忘墓园宝箱",
+    "description": "找到遗忘墓园附近散落的初级宝箱。"
+  },
+  "hell-valley-1": {
+    "name": "地狱谷宝箱一",
+    "description": "找到地狱谷附近散落的初级宝箱。"
+  },
+  "hell-valley-2": {
+    "name": "地狱谷宝箱二",
+    "description": "找到地狱谷附近散落的初级宝箱。"
+  },
+  "slaughter-square": {
+    "name": "杀戮广场宝箱",
+    "description": "找到杀戮广场附近散落的初级宝箱。"
+  },
+  "monster-guard": {
+    "name": "怪物守护宝箱",
+    "description": "找到在杀戮之都内所有怪物守护的宝箱。"
+  },
+  "tang-sect-1": {
+    "name": "唐门宝箱一",
+    "description": "使用紫极魔瞳，找到地图内所有散落的隐形唐门宝箱。"
+  },
+  "tang-sect-2": {
+    "name": "唐门宝箱二",
+    "description": "使用紫极魔瞳，找到地图内所有散落的变形唐门宝箱。"
+  },
+  "tang-sect-3": {
+    "name": "唐门宝箱三",
+    "description": "使用钩爪，找到地图内散落的钩爪唐门宝箱。"
+  },
+  "tang-sect-4": {
+    "name": "唐门宝箱四",
+    "description": "使用玄玉手，找到地图内散落的元素唐门宝箱。"
+  },
+  "killing-intent-guard": {
+    "name": "杀意守护宝箱",
+    "description": "找到在杀戮之都内所有杀意守护的宝箱。"
+  },
+  "coop-1": {
+    "name": "合作宝箱一",
+    "description": "找到地狱杀戮场上方的高级宝箱，与其他魂师合作开启宝箱。"
+  },
+  "coop-2": {
+    "name": "合作宝箱二",
+    "description": "找到地狱谷传送点附近的高级宝箱，与其他魂师合作开启宝箱。"
+  },
+  "coop-3": {
+    "name": "合作宝箱三",
+    "description": "找到地狱杀戮场传送门附近的高级宝箱，与其他魂师合作开启宝箱。"
+  },
+  "dragonwood-coffer-1": {
+    "name": "龙木契匣一",
+    "description": "有神明取东方龙木之精，结为神契，用以守护珍贵之物。神契牢不可破，唯有寻得契石，方能解开。"
+  },
+  "dragonwood-coffer-2": {
+    "name": "龙木契匣二",
+    "description": "有神明取东方龙木之精，结为神契，用以守护珍贵之物。神契牢不可破，唯有寻得契石，方能解开。"
+  },
+  "dragonwood-coffer-3": {
+    "name": "龙木契匣三",
+    "description": "有神明取东方龙木之精，结为神契，用以守护珍贵之物。神契牢不可破，唯有寻得契石，方能解开。"
+  },
+  "desolate-flame-coffer-1": {
+    "name": "荒炎契匣一",
+    "description": "有神明取西方荒炎之火，结为神契，用以守护珍贵之物。神契牢不可破，唯有寻得契石，方能解开。"
+  },
+  "mysterious-frost-coffer-1": {
+    "name": "玄霜契匣一",
+    "description": "有神明取极北玄霜之气，结为神契，用以守护珍贵之物。神契牢不可破，唯有寻得契石，方能解开。"
+  },
+  "mysterious-frost-coffer-2": {
+    "name": "玄霜契匣二",
+    "description": "有神明取极北玄霜之气，结为神契，用以守护珍贵之物。神契牢不可破，唯有寻得契石，方能解开。"
+  },
+  "mysterious-frost-coffer-3": {
+    "name": "玄霜契匣三",
+    "description": "有神明取极北玄霜之气，结为神契，用以守护珍贵之物。神契牢不可破，唯有寻得契石，方能解开。"
+  },
+  "crystal-of-slaughter-city": {
+    "name": "杀戮之都结晶",
+    "description": "找到散落在杀戮之都的所有修罗神念结晶。"
+  },
+  "the-person-in-the-house": {
+    "name": "屋中人",
+    "description": "杀戮之都破旧的小屋内，垂死之人发出无力的呻吟"
+  },
+  "the-hearts-ailment-is-hard-to-cure": {
+    "name": "心疾难医",
+    "description": "龙角客栈附近，一个男人捂着心口，一直叫着“好痛”"
+  },
+  "the-golden-house-in-the-diary-1": {
+    "name": "日记里的黄金屋·一",
+    "description": "听说杀戮之都有一个黑市商人，正在兜售藏宝日记"
+  },
+  "the-golden-house-in-the-diary-2": {
+    "name": "日记里的黄金屋·二",
+    "description": "骗了人之后，伯丕居然还敢冒出头来"
+  },
+  "true-love": {
+    "name": "真情至上",
+    "description": "满脸凶相的亡命徒，却向往着染樱花的芳香"
+  },
+  "the-temptation-of-the-yellow-spring-dew": {
+    "name": "黄泉露的诱惑",
+    "description": "独眼帮的地盘里，有一个一直念叨着黄泉露的怪人"
+  },
+  "welcome-to-the-hell-arena-1": {
+    "name": "欢迎来到地狱杀戮场·一",
+    "description": "欢迎来到地狱杀戮场·一"
+  },
+  "welcome-to-the-hell-arena-2": {
+    "name": "欢迎来到地狱杀戮场·二",
+    "description": "欢迎来到地狱杀戮场·二"
+  },
+  "rapid-ascent": {
+    "name": "急速攀升",
+    "description": "边际升降梯虽然方便，但有时会发生一些莫名其妙的故障"
+  },
+  "rapid-descent": {
+    "name": "急速下坠",
+    "description": "边际升降梯虽然方便，但有时会发生一些莫名其妙的故障"
+  },
+  "light-up-teleport": {
+    "name": "点亮！传送",
+    "description": "激活杀戮之都内所有传送点。"
+  },
+  "enjoy-the-scenery": {
+    "name": "赏遍风景",
+    "description": "点亮地图上所有的观景点。"
+  }
+}

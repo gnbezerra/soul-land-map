@@ -1,0 +1,154 @@
+{
+  "black-market": {
+    "name": "Black Market Chest",
+    "description": "Find the scattered basic chests near the Black Market."
+  },
+  "red-cloth-street": {
+    "name": "Red Cloth Street Chest",
+    "description": "Find the scattered basic chests near Red Cloth Street and the Training Ground."
+  },
+  "hells-hand": {
+    "name": "Hell's Hand Chest",
+    "description": "Find the scattered basic chests near Hell's Hand."
+  },
+  "slaughterhouse-west": {
+    "name": "Slaughterhouse West Chest",
+    "description": "Find the scattered basic chests near the west side of the Slaughterhouse."
+  },
+  "desperate-land": {
+    "name": "Desperate Land Chest",
+    "description": "Find the scattered basic chests near Desperate Land."
+  },
+  "forgotten-graveyard": {
+    "name": "Forgotten Graveyard Chest",
+    "description": "Find the scattered basic chests near the Forgotten Graveyard."
+  },
+  "hell-valley-1": {
+    "name": "Hell Valley Chest 1",
+    "description": "Find the scattered basic chests near Hell Valley."
+  },
+  "hell-valley-2": {
+    "name": "Hell Valley Chest 2",
+    "description": "Find the scattered basic chests near Hell Valley."
+  },
+  "slaughter-square": {
+    "name": "Slaughter Square Chest",
+    "description": "Find the scattered basic chests near Slaughter Square."
+  },
+  "monster-guard": {
+    "name": "Monster Guard Chest",
+    "description": "Find all the monster-guarded chests in Slaughter City."
+  },
+  "tang-sect-1": {
+    "name": "Tang Sect Chest One",
+    "description": "Use the Purple Demon Eye to locate all the scattered hidden Tang Sect chests on the map."
+  },
+  "tang-sect-2": {
+    "name": "Tang Sect Chest Two",
+    "description": "Use the Purple Demon Eye to locate all the scattered transformed Tang Sect chests on the map."
+  },
+  "tang-sect-3": {
+    "name": "Tang Sect Chest Three",
+    "description": "Use the Grappling Hook to find the grappling hook Tang Sect chests scattered on the map."
+  },
+  "tang-sect-4": {
+    "name": "Tang Sect Chest Four",
+    "description": "Use the Xuanyu Hand to find the elemental Tang Sect chests scattered on the map."
+  },
+  "killing-intent-guard": {
+    "name": "Killing Intent Guard Chest",
+    "description": "Find all the killing-intent-guarded chests in Slaughter City."
+  },
+  "coop-1": {
+    "name": "Cooperative Chest One",
+    "description": "Find the advanced chest above the Hell Slaughterfield and cooperate with other Soul Masters to open it."
+  },
+  "coop-2": {
+    "name": "Cooperative Chest Two",
+    "description": "Find the advanced chest near the Hell Valley teleport point and cooperate with other Soul Masters to open it."
+  },
+  "coop-3": {
+    "name": "Cooperative Chest Three",
+    "description": "Find the advanced chest near the Slaughter City teleport gate and cooperate with other Soul Masters to open it."
+  },
+  "dragonwood-coffer-1": {
+    "name": "Dragonwood Coffer I",
+    "description": "Gods took the essence of the eastern Dragonwood and formed a divine covenant to protect precious items. Find the covenant stone to unlock it."
+  },
+  "dragonwood-coffer-2": {
+    "name": "Dragonwood Coffer II",
+    "description": "Gods took the essence of the eastern Dragonwood and formed a divine covenant to protect precious items. Find the covenant stone to unlock it."
+  },
+  "dragonwood-coffer-3": {
+    "name": "Dragonwood Coffer III",
+    "description": "Gods took the essence of the eastern Dragonwood and formed a divine covenant to protect precious items. Find the covenant stone to unlock it."
+  },
+  "desolate-flame-coffer-1": {
+    "name": "Desolate Flame Coffer I",
+    "description": "Gods took the fire of the western Desolate Flame and formed a divine covenant to protect precious items. Find the covenant stone to unlock it."
+  },
+  "mysterious-frost-coffer-1": {
+    "name": "Mysterious Frost Coffer I",
+    "description": "Gods took the extreme northern Mysterious Frost and formed a divine covenant to protect precious items. Find the covenant stone to unlock it."
+  },
+  "mysterious-frost-coffer-2": {
+    "name": "Mysterious Frost Coffer II",
+    "description": "Gods took the extreme northern Mysterious Frost and formed a divine covenant to protect precious items. Find the covenant stone to unlock it."
+  },
+  "mysterious-frost-coffer-3": {
+    "name": "Mysterious Frost Coffer III",
+    "description": "Gods took the extreme northern Mysterious Frost and formed a divine covenant to protect precious items. Find the covenant stone to unlock it."
+  },
+  "crystal-of-slaughter-city": {
+    "name": "Crystal of Slaughter City",
+    "description": "Find all the scattered Asura God's Intent Crystals in Slaughter City."
+  },
+  "the-person-in-the-house": {
+    "name": "The Person in the House",
+    "description": "Inside the dilapidated shack in the City of Slaughter, a dying person emits weak groans."
+  },
+  "the-hearts-ailment-is-hard-to-cure": {
+    "name": "The Heart's Ailment is Hard to Cure",
+    "description": "Near the Dragon Horn Inn, a man is clutching his chest, crying out in pain."
+  },
+  "the-golden-house-in-the-diary-1": {
+    "name": "The Golden House in the Diary - One",
+    "description": "It is said that there is a black market merchant in the City of Slaughter who is selling a treasure diary."
+  },
+  "the-golden-house-in-the-diary-2": {
+    "name": "Gold room in the diary · Two",
+    "description": "After deceiving people, Bopi still dares to show his face."
+  },
+  "true-love": {
+    "name": "True Love",
+    "description": "A ruthless outlaw with a fierce expression longs for the fragrance of cherry blossoms."
+  },
+  "the-temptation-of-the-yellow-spring-dew": {
+    "name": "The Temptation of the Yellow Spring Dew",
+    "description": "In the territory of the One-eyed Gang, there is a strange person who keeps talking about Styx Dew."
+  },
+  "welcome-to-the-hell-arena-1": {
+    "name": "Welcome to the Hell Arena I",
+    "description": "Welcome to the Hell Arena I"
+  },
+  "welcome-to-the-hell-arena-2": {
+    "name": "Welcome to the Hell Arena II",
+    "description": "Welcome to the Hell Arena II"
+  },
+  "rapid-ascent": {
+    "name": "Rapid Ascent",
+    "description": "The peripheral elevator is convenient, but sometimes it encounters some inexplicable malfunctions."
+  },
+  "rapid-descent": {
+    "name": "Rapid Descent",
+    "description": "The peripheral elevator is convenient, but sometimes it encounters some inexplicable malfunctions."
+  },
+  "light-up-teleport": {
+    "name": "Light Up! Teleport",
+    "description": "Activate all teleport points in Slaughter City."
+  },
+  "enjoy-the-scenery": {
+    "name": "Enjoy the Scenery",
+    "description": "Illuminate all the observation points on the map."
+  }
+}

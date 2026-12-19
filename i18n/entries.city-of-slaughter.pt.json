@@ -1,0 +1,154 @@
+{
+  "black-market": {
+    "name": "Baú de Tesouro do Mercado Negro",
+    "description": "Encontre os Baús de Tesouro Iniciantes espalhados perto do Mercado Negro."
+  },
+  "red-cloth-street": {
+    "name": "Baú de Tesouro da Rua do Pano Vermelho",
+    "description": "Encontre os Baús de Tesouro Iniciantes espalhados perto da Rua do Pano Vermelho e do Campo de Treinamento."
+  },
+  "hells-hand": {
+    "name": "Baú de Tesouro da Mão do Inferno",
+    "description": "Encontre os Baús de Tesouro Iniciantes espalhados perto da Mão do Inferno."
+  },
+  "slaughterhouse-west": {
+    "name": "Baú de Tesouro do Lado Oeste da Arena do Massacre",
+    "description": "Encontre os Baús de Tesouro Iniciantes espalhados perto do lado oeste da Arena do Massacre."
+  },
+  "desperate-land": {
+    "name": "Baú de Tesouro da Costa do Desespero",
+    "description": "Encontre os Baús de Tesouro Iniciantes espalhados perto da Costa do Desespero."
+  },
+  "forgotten-graveyard": {
+    "name": "Baú de Tesouro do Cemitério Esquecido",
+    "description": "Encontre os Baús de Tesouro Iniciantes espalhados perto do Cemitério Esquecido."
+  },
+  "hell-valley-1": {
+    "name": "Baú de Tesouro do Vale do Inferno 1",
+    "description": "Encontre os Baús Básicos espalhados perto do Vale do Inferno."
+  },
+  "hell-valley-2": {
+    "name": "Baú de Tesouro do Vale do Inferno 2",
+    "description": "Encontre os Baús Básicos espalhados perto do Vale do Inferno."
+  },
+  "slaughter-square": {
+    "name": "Baú de Tesouro da Praça do Massacre",
+    "description": "Encontre os Baús de Tesouro Iniciantes espalhados perto da Praça do Massacre."
+  },
+  "monster-guard": {
+    "name": "Baú da Guarda dos Monstros",
+    "description": "Encontre todos os Baús de Tesouro protegidos por Monstros na Capital do Massacre."
+  },
+  "tang-sect-1": {
+    "name": "Baú de Tesouro Um da Seita Tang",
+    "description": "Use o Olho Demoníaco Púrpura para encontrar todos os Baús de Tesouro da Seita Tang espalhados pelo mapa."
+  },
+  "tang-sect-2": {
+    "name": "Baú Dois da Seita Tang",
+    "description": "Use o Olho Demoníaco Púrpura para Encontrar todos os Baús de Tesouro da Seita Tang Transformados espalhados pelo mapa."
+  },
+  "tang-sect-3": {
+    "name": "Baú Três da Seita Tang",
+    "description": "Use o Gancho para encontrar os Baús de Tesouro da Seita Tang espalhados pelo mapa."
+  },
+  "tang-sect-4": {
+    "name": "Baú de Tesouro da Seita Tang IV",
+    "description": "Use a Mão de Jade Negra para encontrar os Baús da Seita Tang Elementais espalhados pelo mapa."
+  },
+  "killing-intent-guard": {
+    "name": "Baú de Tesouro da Guarda da Intenção Assassina",
+    "description": "Encontre todos os Baús de Tesouro protegidos pela Intenção Assassina na Capital do Massacre."
+  },
+  "coop-1": {
+    "name": "Baú de Tesouro Cooperativo Um",
+    "description": "Encontre o Baú de Tesouro Avançado acima da Arena Infernal e coopere com outros Mestres Espirituais para abri-lo."
+  },
+  "coop-2": {
+    "name": "Baú de Tesouro Cooperativo Dois",
+    "description": "Encontre o Baú de Tesouro Avançado perto do Ponto de Teletransporte do Vale do Inferno e coopere com outros Mestres Espirituais para abri-lo."
+  },
+  "coop-3": {
+    "name": "Baú de Tesouro Cooperativo III",
+    "description": "Encontre o Baú de Tesouro Avançado perto do portão de Teletransporte da Arena Infernal e coopere com outros Mestres Espirituais para abri-lo."
+  },
+  "dragonwood-coffer-1": {
+    "name": "Baú de Contrato de Madeira de Dragão I",
+    "description": "Deuses retiraram a essência da Madeira-Dragão Oriental e formaram um pacto divino para proteger itens preciosos. Encontre a pedra do pacto para desbloqueá-lo."
+  },
+  "dragonwood-coffer-2": {
+    "name": "Baú de Contrato de Madeira de Dragão II",
+    "description": "Deuses retiraram a essência da Madeira-Dragão Oriental e formaram um pacto divino para proteger itens preciosos. Encontre a pedra do pacto para desbloqueá-lo."
+  },
+  "dragonwood-coffer-3": {
+    "name": "Baú de Contrato de Madeira de Dragão III",
+    "description": "Deuses retiraram a essência da Madeira-Dragão Oriental e formaram um pacto divino para proteger itens preciosos. Encontre a pedra do pacto para desbloqueá-lo."
+  },
+  "desolate-flame-coffer-1": {
+    "name": "Baú de Contrato da Chama Desolada I",
+    "description": "Deuses tomaram o fogo da Chama Desolada ocidental e formaram um pacto divino para proteger itens preciosos. Encontre a pedra do pacto para desbloqueá-lo."
+  },
+  "mysterious-frost-coffer-1": {
+    "name": "Baú de Contrato da Geada Misteriosa I",
+    "description": "Deuses extraíram a energia da Geada Misteriosa do extremo norte e formaram um pacto divino para proteger itens preciosos. Encontre a pedra do pacto para desbloqueá-lo."
+  },
+  "mysterious-frost-coffer-2": {
+    "name": "Baú de Contrato da Geada Misteriosa II",
+    "description": "Deuses extraíram a energia da Geada Misteriosa do extremo norte e formaram um pacto divino para proteger itens preciosos. Encontre a pedra do pacto para desbloqueá-lo."
+  },
+  "mysterious-frost-coffer-3": {
+    "name": "Baú de Contrato da Geada Misteriosa III",
+    "description": "Deuses extraíram a energia da Geada Misteriosa do extremo norte e formaram um pacto divino para proteger itens preciosos. Encontre a pedra do pacto para desbloqueá-lo."
+  },
+  "crystal-of-slaughter-city": {
+    "name": "Cristal da Capital do Massacre",
+    "description": "Encontre todos os Cristais da Mente Divina do Deus Asura espalhados pela Capital do Massacre."
+  },
+  "the-person-in-the-house": {
+    "name": "A Pessoa na Casa",
+    "description": "Dentro de uma cabana dilapidada na Capital do Massacre, uma pessoa moribunda emite gemidos fracos."
+  },
+  "the-hearts-ailment-is-hard-to-cure": {
+    "name": "Doença Cardíaca Difícil de Curar",
+    "description": "Perto da Pousada do Chifre do Dragão, um homem segura o peito e grita: “Ai, que dor!”"
+  },
+  "the-golden-house-in-the-diary-1": {
+    "name": "A Casa Dourada no Diário · Um",
+    "description": "Dizem que há um comerciante do mercado negro na Capital do Massacre vendendo um diário do Tesouro."
+  },
+  "the-golden-house-in-the-diary-2": {
+    "name": "A Casa Dourada no Diário · Dois",
+    "description": "Após Enganar Pessoas, Bopi Ainda Ousa Mostrar o Rosto."
+  },
+  "true-love": {
+    "name": "O Amor Verdadeiro Acima de Tudo",
+    "description": "Um criminoso com semblante feroz anseia pelo aroma das flores de cerejeira."
+  },
+  "the-temptation-of-the-yellow-spring-dew": {
+    "name": "A Tentação do Orvalho do Estige",
+    "description": "No território da Gangue do Caolho, há uma pessoa estranha que não para de falar sobre o Orvalho do Estige."
+  },
+  "welcome-to-the-hell-arena-1": {
+    "name": "Boas-vindas à Arena Infernal I",
+    "description": "Boas-vindas à Arena Infernal I"
+  },
+  "welcome-to-the-hell-arena-2": {
+    "name": "Boas-vindas à Arena Infernal II",
+    "description": "Boas-vindas à Arena Infernal II"
+  },
+  "rapid-ascent": {
+    "name": "Ascensão Rápida",
+    "description": "O elevador periférico é conveniente, mas às vezes apresenta algumas falhas inexplicáveis."
+  },
+  "rapid-descent": {
+    "name": "Descida Rápida",
+    "description": "O elevador periférico é conveniente, mas às vezes apresenta algumas falhas inexplicáveis."
+  },
+  "light-up-teleport": {
+    "name": "Acenda! Teletransporte",
+    "description": "Ative todos os Pontos de Teletransporte na Capital do Massacre."
+  },
+  "enjoy-the-scenery": {
+    "name": "Aprecie Todas as Paisagens",
+    "description": "Ilumine todos os Pontos Panorâmicos do mapa."
+  }
+}

@@ -125,5 +125,26 @@
     "exploration": {
       "milestones": [75, 150, 300, 600, 900, 1200]
     }
+  },
+  "city-of-slaughter": {
+    "draft": true,
+    "image": {
+      "width": 4096,
+      "height": 4096
+    },
+    "tiles": {
+      "tileSize": 256,
+      "maxNativeZoom": 4,
+      "maxZoom": 5
+    },
+    "calibration": {
+      "scaleX": 4.0,
+      "offsetX": 643.478261,
+      "scaleY": -4.0,
+      "offsetY": 4496.0
+    },
+    "exploration": {
+      "milestones": [150, 300, 600, 900, 1200, 1500]
+    }
   }
 }

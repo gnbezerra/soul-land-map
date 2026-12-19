@@ -9,7 +9,8 @@ file names it and points there), how to edit data (`docs/DATA.md`), facts about 
 ## Current state
 
 The published regions and the features below work and were verified by the owner in a real browser (Chrome,
-DevTools mobile emulation included). The Mixed Area is still a draft (SPEC §4.1 `draft`).
+DevTools mobile emulation included). The Mixed Area and City of Slaughter are still drafts (SPEC §4.1
+`draft`).
 
 **Site.** Live at <https://gnbezerra.github.io/soul-land-map/> (GitHub Pages), deployed by CI after the
 checks pass (README "CI and deploy").
@@ -25,7 +26,7 @@ game's counts: `docs/GAME-NOTES.md` "Exploration counts".
 | Tian Dou City Area | published on 2026-11-23 |
 | Sunset Forest | published on 2026-11-24 |
 | Mixed Area of Xing Dou Forest | draft since 2026-12-08; the rest of its data waits on level 60 ("Waiting on the owner") |
-| City of Slaughter | next, as a draft, before the Mixed Area is complete |
+| City of Slaughter | draft since 2026-12-19; its location-specific tags and height notes wait on the owner ("Waiting on the owner") |
 
 **Features.**
 
@@ -63,10 +64,9 @@ zoom headless Chrome. Check them by hand.
 In this order, agreed with the owner on 2026-11-15: the next region comes before rewards, because a new map
 helps players more, and rewards need a lot of data collected in-game.
 
-1. **The last regions** (`docs/DATA.md` "Adding a region"). City of Slaughter, the last region, comes in as a
-   draft before the Mixed Area is complete, because the rest of the Mixed Area's data waits on the owner
-   reaching level 60 ("Waiting on the owner"). Then the marker density at full size, decided once for every
-   region ("Known gaps").
+1. **Publish the last two regions**, the Mixed Area and City of Slaughter, once the owner's data for them is
+   in ("Waiting on the owner"; `docs/DATA.md` "Adding a region", step 11). Then the marker density at full
+   size, decided once for every region ("Known gaps").
 2. **`links` in the popup**, needed by Suotuo's Ownerless Objects (SPEC §4.7) and other markers: the popup
    for Ownerless Objects encounter lists its three chests (found or not, with "Show on map"), and each
    chest's popup names the encounter. Needs a preview.
@@ -84,14 +84,16 @@ helps players more, and rewards need a lot of data collected in-game.
 | Nuoding | final names of the respawned-chest entries, and a native speaker for their ZH | they are provisional |
 | Mixed Area | the 3 High-Level Chests: their positions checked, and notes or howtos for their puzzles | 2 need level 60 |
 | Mixed Area | the location-specific tags (`wind_chime_feather` on the chests up high, among others) and height notes | the tables do not have them |
+| City of Slaughter | the location-specific tags and height notes | the tables do not have them |
 | all | the `double_jump` tag on the markers that need it | the tables do not have it |
 | all | a native review of the ZH UI strings | they are the site's own translations |
 
 ## Known gaps
 
-- **Expected `build_data.py --check` warnings today:** none for Nuoding, Suotuo, Xing Dou Great Forest and
-  Sunset Forest. For Tian Dou, its portal to `dragon-island`, a map not in `maps.json` (it never will be, SPEC
-  §4.9). For the Mixed Area, its portal to `city-of-slaughter`, not added yet.
+- **Expected `build_data.py --check` warnings today:** none for Nuoding, Suotuo, Xing Dou Great Forest,
+  Sunset Forest and the Mixed Area. For Tian Dou, its portal to `dragon-island`, a map not in `maps.json` (it
+  never will be, SPEC §4.9). For City of Slaughter, its portals to `hell-road` and `hell-arena`, quest areas
+  with no map (never in `maps.json` either, SPEC §4.9).
 - **Suotuo looks crowded at the whole-map view.** Marker size follows the tile zoom (full size from
   `maxNativeZoom` up), not the game's scale. Suotuo has 1.65 image px per game unit at its native zoom against
   Nuoding's 3.57, so at full size its markers sit about 2.2 times closer together on screen. On a phone

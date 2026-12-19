@@ -1,0 +1,169 @@
+{
+  "black-market": {
+    "type": "chest_normal",
+    "size": 14
+  },
+  "red-cloth-street": {
+    "type": "chest_normal",
+    "size": 10
+  },
+  "hells-hand": {
+    "type": "chest_normal",
+    "size": 14
+  },
+  "slaughterhouse-west": {
+    "type": "chest_normal",
+    "size": 12
+  },
+  "desperate-land": {
+    "type": "chest_normal",
+    "size": 8
+  },
+  "forgotten-graveyard": {
+    "type": "chest_normal",
+    "size": 10
+  },
+  "hell-valley-1": {
+    "type": "chest_normal",
+    "size": 12
+  },
+  "hell-valley-2": {
+    "type": "chest_normal",
+    "size": 13
+  },
+  "slaughter-square": {
+    "type": "chest_normal",
+    "size": 7
+  },
+  "monster-guard": {
+    "type": "chest_normal",
+    "size": 11,
+    "tags": [
+      "guarded"
+    ]
+  },
+  "tang-sect-1": {
+    "type": "chest_normal",
+    "size": 20,
+    "tags": [
+      "purple_demon_eye"
+    ]
+  },
+  "tang-sect-2": {
+    "type": "chest_normal",
+    "size": 15,
+    "tags": [
+      "purple_demon_eye"
+    ]
+  },
+  "tang-sect-3": {
+    "type": "chest_normal",
+    "size": 6,
+    "tags": [
+      "grappling_hook"
+    ]
+  },
+  "tang-sect-4": {
+    "type": "chest_normal",
+    "size": 9
+  },
+  "killing-intent-guard": {
+    "type": "chest_normal",
+    "size": 9,
+    "tags": [
+      "guarded"
+    ]
+  },
+  "coop-1": {
+    "type": "chest_coop",
+    "size": 1
+  },
+  "coop-2": {
+    "type": "chest_coop",
+    "size": 1
+  },
+  "coop-3": {
+    "type": "chest_coop",
+    "size": 1
+  },
+  "dragonwood-coffer-1": {
+    "type": "chest_contract",
+    "size": 1
+  },
+  "dragonwood-coffer-2": {
+    "type": "chest_contract",
+    "size": 1
+  },
+  "dragonwood-coffer-3": {
+    "type": "chest_contract",
+    "size": 1
+  },
+  "desolate-flame-coffer-1": {
+    "type": "chest_contract",
+    "size": 1
+  },
+  "mysterious-frost-coffer-1": {
+    "type": "chest_contract",
+    "size": 1
+  },
+  "mysterious-frost-coffer-2": {
+    "type": "chest_contract",
+    "size": 1
+  },
+  "mysterious-frost-coffer-3": {
+    "type": "chest_contract",
+    "size": 1
+  },
+  "crystal-of-slaughter-city": {
+    "type": "crystal",
+    "size": 15
+  },
+  "the-person-in-the-house": {
+    "type": "encounter",
+    "size": 1
+  },
+  "the-hearts-ailment-is-hard-to-cure": {
+    "type": "encounter",
+    "size": 1
+  },
+  "the-golden-house-in-the-diary-1": {
+    "type": "encounter",
+    "size": 1
+  },
+  "the-golden-house-in-the-diary-2": {
+    "type": "encounter",
+    "size": 1
+  },
+  "true-love": {
+    "type": "encounter",
+    "size": 1
+  },
+  "the-temptation-of-the-yellow-spring-dew": {
+    "type": "encounter",
+    "size": 1
+  },
+  "welcome-to-the-hell-arena-1": {
+    "type": "encounter",
+    "size": 1
+  },
+  "welcome-to-the-hell-arena-2": {
+    "type": "encounter",
+    "size": 1
+  },
+  "rapid-ascent": {
+    "type": "encounter",
+    "size": 1
+  },
+  "rapid-descent": {
+    "type": "encounter",
+    "size": 1
+  },
+  "light-up-teleport": {
+    "type": "teleport",
+    "size": 8
+  },
+  "enjoy-the-scenery": {
+    "type": "viewpoint",
+    "size": 4
+  }
+}

@@ -250,8 +250,8 @@ noted separately.
 ## Region sources
 
 Where each region's data came from. The tables give what `compare` checks ("Game data"); the owner added the
-rest in-game. Every region but the Mixed Area also has its location-specific tags and height notes, added
-in-game by the owner.
+rest in-game. Every region but the Mixed Area and City of Slaughter also has its location-specific tags and
+height notes, added in-game by the owner.
 
 | Region | From the game tables | Added in-game by the owner | `compare` on 2026-12-09 |
 | --- | --- | --- | --- |
@@ -261,6 +261,7 @@ in-game by the owner.
 | Tian Dou City Area | exported on 2026-11-22 | co-op players, challenge pillars, seals, the 10 encounters with no position in the tables, the portals | three differences, all errors of the game (`docs/GAME-NOTES.md` "Exploration counts") |
 | Sunset Forest | exported on 2026-11-23 | co-op players, challenge pillars, seals, the portal | no differences |
 | Mixed Area of Xing Dou Forest | exported on 2026-12-06 | on 2026-12-08: co-op players, challenge pillars, seals, seed numbers, the 8 mechanisms, the portals, and the encounter "The Blue Silver Emperor's Gift" at its chest | no differences |
+| City of Slaughter | exported on 2026-12-14 | on 2026-12-17: co-op players, seals, the 4 encounters with no position in the tables, the portals | no differences (on 2026-12-19) |
 
 `compare` also lists what it cannot find in the tables: encounters started by an item, a task or a mount,
 portals and mechanisms. Those are expected.
@@ -294,6 +295,7 @@ and from `map_position` since.
 | Tian Dou City Area | 2048² | RMS 1.0 px (0.8 game units) over 10 points, worst 1.5 px (2026-11-22) |
 | Sunset Forest | 2048² | RMS 1.2 px (0.6 game units) over 10 points, worst 2.2 px (2026-11-24) |
 | Mixed Area of Xing Dou Forest | 4096² | RMS 2.2 px (0.6 game units) over 10 points, worst 3.1 px (2026-12-08) |
+| City of Slaughter | 4096² | RMS 1.8 px (0.4 game units) over 10 points, worst 2.7 px (2026-12-17) |
 
 The game's readout is rounded to whole units, and Suotuo's own map draws the character a few pixels off, so
 these errors are within what the points can tell. Markers store game coordinates, so changing the calibration
