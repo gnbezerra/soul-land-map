@@ -917,8 +917,15 @@ try {
     .filter((m) => m.type === "portal" && !allMapsCfg[m.to]).map((m) => ({ id, m })));
   for (const nowhere of nowheres) {
     await check(`portal to a map not on the site (${nowhere.m.id}): a note, no button`, async () => {
-      await ev(`window.__stale = true`);
-      await send("Page.navigate", { url: `${BASE}?lang=en#${nowhere.id}/${nowhere.m.id}` });
+      // Two such portals on one map differ only in the hash, which does not reload (see the header). Then
+      // the hash is set in the page, synchronously, before the reload: Page.navigate to a hash returns
+      // before it commits, and a reload right after it reloads the old address.
+      const url = `${BASE}?lang=en`;
+      const hash = `#${nowhere.id}/${nowhere.m.id}`;
+      if (await ev(`window.__stale = true; location.href.split("#")[0]`) === url) {
+        await ev(`location.hash = ${JSON.stringify(hash)}; window.__stale = true`);
+        await send("Page.reload");
+      } else await send("Page.navigate", { url: url + hash });
       await until(`!window.__stale && document.querySelector(".leaflet-popup .mk-popup strong")?.textContent`, "the popup", LOAD_WAIT);
       equal(await ev(`[[...${POPUP}.querySelectorAll(".note")].at(-1)?.textContent, !!${POPUP}.querySelector(".go-btn, .found-btn")]`),
         [i18nEn.t(`popup.mapNotOnSite.${nowhere.m.to}`, i18nEn.t("popup.mapNotOnSite")), false], "note and buttons");
