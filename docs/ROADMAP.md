@@ -25,7 +25,7 @@ game's counts: `docs/GAME-NOTES.md` "Exploration counts".
 | Xing Dou Great Forest | published on 2026-11-22 |
 | Tian Dou City Area | published on 2026-11-23 |
 | Sunset Forest | published on 2026-11-24 |
-| Mixed Area of Xing Dou Forest | draft since 2026-12-08; the rest of its data waits on level 60 ("Waiting on the owner") |
+| Mixed Area of Xing Dou Forest | draft since 2026-12-08; the High-Level Chests, its location-specific tags and height notes wait on the owner ("Waiting on the owner") |
 | City of Slaughter | draft since 2026-12-19; its location-specific tags and height notes wait on the owner ("Waiting on the owner") |
 
 **Features.**
@@ -82,7 +82,7 @@ helps players more, and rewards need a lot of data collected in-game.
 | --- | --- | --- |
 | Nuoding | which normal chests have the 2, 5 and 10 blue gem looks | the loot (`docs/GAME-NOTES.md` "Loot observed in-game") |
 | Nuoding | final names of the respawned-chest entries, and a native speaker for their ZH | they are provisional |
-| Mixed Area | the 3 High-Level Chests: their positions checked, and notes or howtos for their puzzles | 2 need level 60 |
+| Mixed Area | the 3 High-Level Chests: their positions checked, and notes or howtos for their puzzles | the tables do not have the puzzles; 2 needed level 60, which the owner has passed (2026-12-19) |
 | Mixed Area | the location-specific tags (`wind_chime_feather` on the chests up high, among others) and height notes | the tables do not have them |
 | City of Slaughter | the location-specific tags and height notes | the tables do not have them |
 | all | the `double_jump` tag on the markers that need it | the tables do not have it |
