@@ -481,6 +481,20 @@ class CommandLine(unittest.TestCase):
             self.assertEqual(code, 0, out)
             self.assertIn(warning, out)
 
+    def test_killing_intent_chests_are_not_guarded(self):
+        # City of Slaughter: BoxType 8 chests in an entry about 杀意 are sealed by Killing Intent, not guarded.
+        game = Path(self.tmp.name) / "game5"
+        make_game(game, zh={**ZH, "D102": "找到在杀戮之都内所有杀意守护的宝箱。"})
+        self.game = game
+        region = game_data.Region(GameFiles(game), SCENE)
+        chests = {i["source"]: i for i in region.items if i["type"] == "chest_normal"}
+        self.assertEqual(chests["box_g"]["tags"], {"killing_intent"})
+        code, out = self.run_tool("export")
+        self.assertEqual(code, 0, out)
+        entries = {e["id"]: e["tags"] for e in read_rows(self.src / "entries.csv")}
+        self.assertEqual(entries["guardian"], "killing_intent")
+        self.assertNotIn("testmap-0001: the game says", self.run_tool("compare")[1])
+
     def test_tags_from_the_chinese_descriptions(self):
         # 遮蔽 is hidden; 隐形 (invisible, "hidden" in the game's English) is purple_demon_eye only; an entry that
         # names both the Grappling Hook and the Xuanyu Hand leaves each chest's tag to the owner.

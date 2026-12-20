@@ -104,6 +104,13 @@ The counters of the game's exploration UI, per region and category (SPEC §4.2):
   170), 1 crystal set, 4 puzzle trials of 3 layers and 2 combat trials of 10. Its 3 cooperative chests are for
   4 players. 4 of its 10 encounters are started by a kill count, an item or a task, so the tables give them no
   position; the owner gave their places and triggers (2026-12-17). It also has 8 lore books.
+  - Killing Intent is the region's own mechanic (the owner, 2026-12-20). In some places it rises every
+    second and raises the damage of the player's hits; at 100 the player can use no skill and loses health
+    until death. Herbs found in those places take away 30, and so do stone statues, which work only with at
+    least 30.
+  - Each statue breaks the seal of a chest nearby: the 9 chests of "Killing Intent Guard Chest". They are
+    `BoxType` 8, the type of chests guarded by monsters, but no monster guards them, so their tag is
+    `killing_intent`, not `guarded`.
 
 ## Chests outside the counters
 
@@ -246,6 +253,11 @@ Why the site leaves it out (owner, 2026-11-26):
   in the Diary - One" and "Gold room in the diary · Two" (the Portuguese and Chinese names match: "A Casa
   Dourada no Diário · Um/Dois", 日记里的黄金屋·一/二). The site keeps both official names (owner, 2026-12-17),
   and the second's id, `the-golden-house-in-the-diary-2`, pairs with the first's.
+- City of Slaughter's Killing Intent has two Chinese names (the owner, 2026-12-20). The gauge on screen says
+  杀气, and so does the site's `tag.killing_intent`; the entry (杀意守护宝箱) and the statue's texts say 杀意.
+  English and Portuguese have one name each: Killing Intent, Intenção Assassina. The statue's texts:
+  - 石像似乎只会对大量的杀意产生回应,或许我该想办法提升杀意
+  - 石像吸收杀意后短暂恢复了昔日的光彩,宝箱上封印的力量也随之解除了
 - A puzzle trial is named after its kind of puzzle, so one map can have two trials with the same name
   (owner, 2026-11-23). Every "Trial of Wisdom: Path of No Regrets" is crossing every square without
   stepping on one twice; every "Trial of Wisdom: Reversing the Chessboard" is a Lights Out puzzle. Sunset

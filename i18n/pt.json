@@ -129,6 +129,8 @@
   "tag.hidden.hint": "Dentro de uma caixa, de um arbusto ou debaixo de uma pedra: golpeie o objeto para chegar ao baú (o Olho Demoníaco Púrpura o destaca)",
   "tag.guarded": "Protegido",
   "tag.guarded.hint": "Protegido por monstros",
+  "tag.killing_intent": "Intenção Assassina",
+  "tag.killing_intent.hint": "Precisa de pelo menos 30 de Intenção Assassina: toque na estátua de pedra próxima para remover o selo do baú",
   "tag.poison_seal": "Selo de Veneno",
   "tag.poison_seal.hint": "Precisa da Mão de Jade Negra Lv. 1 (Técnicas Exclusivas da Seita Tang)",
   "tag.fire_seal": "Selo de Fogo",

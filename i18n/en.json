@@ -129,6 +129,8 @@
   "tag.hidden.hint": "Inside a box, a bush or under a rock: strike it to reach the chest (the Purple Demon Eye highlights it)",
   "tag.guarded": "Guarded",
   "tag.guarded.hint": "Guarded by monsters",
+  "tag.killing_intent": "Killing Intent",
+  "tag.killing_intent.hint": "Needs at least 30 Killing Intent: touch the stone statue nearby to break the chest's seal",
   "tag.poison_seal": "Poison Seal",
   "tag.poison_seal.hint": "Needs Xuanyu Hand Lv. 1 (Tang Sect's Unique Skills)",
   "tag.fire_seal": "Fire Seal",

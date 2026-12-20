@@ -17,7 +17,7 @@ Where things come from (tables in the game's config folder, read by game_tables.
     scene_explore          every object the exploration counters count: type, NPC, entry (NoteId)
     scene_explore_note     the entries (in-game list): name, description, order
     scene_static_npc       NPC positions per scene; game coordinates = round(X + 512), round(Z + 512)
-    box_npc, nofight_npc   chest kind (guarded, Purple Demon Eye); names of teleports and viewpoints
+    box_npc, nofight_npc   chest kind (guarded or Killing Intent, Purple Demon Eye); names of teleports and viewpoints
     activity_explore_value the chests that appear once all the normal chests are open (Nuoding only), in
                            groups such as nd_Newactivitybox_good_B_07; no counter in the game lists them
     magic_pupil_npc        objects that need the Purple Demon Eye (Type 2)
@@ -65,9 +65,14 @@ SEAL_HINT = "玄玉手"
 HOOK_HINT = "钩爪"
 SEALS = {"poison_seal", "fire_seal", "frost_seal"}
 SEAL_LIST = "poison_seal, fire_seal or frost_seal"
-# Tags the game data can tell (guarded: box_npc.BoxType 8; hidden: also a ShowNpc chest). Others, like a
-# grappling hook needed by one chest of an entry, are about where the chest is.
-DERIVED_TAGS = {"guarded", "hidden", *DESC_TAGS.values()}
+# City of Slaughter's Killing Intent chests are BoxType 8 too, but no monster guards them: their seal breaks
+# at a stone statue that takes 30 Killing Intent. Their entry's Chinese description names 杀意 (the game's
+# gauge says 杀气).
+KILLING_INTENT_HINT = "杀意"
+# Tags the game data can tell (guarded: box_npc.BoxType 8; killing_intent: BoxType 8 in a 杀意 entry; hidden:
+# also a ShowNpc chest). Others, like a grappling hook needed by one chest of an entry, are about where the
+# chest is.
+DERIVED_TAGS = {"guarded", "killing_intent", "hidden", *DESC_TAGS.values()}
 # Tags the game data tells in full, so a CSV that has one the game does not is wrong too.
 FULL_TAGS = {"hidden"}
 TEXT_TYPES = {"divine_trial", "teleport", "viewpoint", "book"}
@@ -213,7 +218,7 @@ class Region:
             item["extra"].update(extra)
             if kind == "chest_normal":
                 if boxes.get(npc_id, {}).get("BoxType") == 8:
-                    item["tags"].add("guarded")
+                    item["tags"].add("killing_intent" if KILLING_INTENT_HINT in entry["desc"]["zh"] else "guarded")
                 if npc["Script"] == "ShowNpc":
                     item["tags"].add("hidden")
                 desc = entry["desc"]["zh"]
@@ -717,8 +722,8 @@ def compare(region, map_id, src_dir, maps):
                         + "; from the game " + ", ".join(f"{k}={v:.4f}" for k, v in official.items()))
     section(f"Region (exploration value cap in the game: {region.value_cap})", problems)
     section("Not exported or not checkable from the game data", [f"{why}: {what}" for why, what in region.skipped])
-    say("\nNot in the game tables, so not compared: tags other than guarded, purple_demon_eye and hidden; players;"
-        " pillar_x/pillar_y; marker notes and howtos; links; portals and their destination.")
+    say("\nNot in the game tables, so not compared: tags other than guarded, killing_intent, purple_demon_eye and"
+        " hidden; players; pillar_x/pillar_y; marker notes and howtos; links; portals and their destination.")
     return "\n".join(out)
 
 

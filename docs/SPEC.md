@@ -187,6 +187,7 @@ cannot open yet:
 | `double_jump` | needs the double jump, from the Tang Sect skill Ghostly Trace level 2, which a new player does not have yet; tagged in-game, marker by marker (the tables do not tell it) |
 | `purple_demon_eye` | only visible with the Purple Demon Eye: the game's invisible (隐形) and transformed (变形) Tang Sect chests, although the game's English calls the invisible ones "hidden" too |
 | `guarded` | guarded by a few weak monsters |
+| `killing_intent` | City of Slaughter: a chest sealed until the player touches a stone statue nearby with at least 30 Killing Intent, the region's own mechanic (`docs/GAME-NOTES.md` "Regions") |
 | `hidden` | the game's 遮蔽: inside a box, a bush or under a rock, reached by striking it. The Purple Demon Eye only highlights it, so it is not tagged `purple_demon_eye`. |
 | `ghostly_trace` | needs the Tang Sect skill Ghostly Trace |
 | `poison_seal`, `fire_seal`, `frost_seal` | from Suotuo on: a chest in green gas, on fire, or in an icy mist with snowflakes (frost, first seen in the Mixed Area), opened only with the Tang Sect skill Xuanyu Hand (level 1 for poison, 2 for fire and frost). The tag is the seal the player sees; its hint names the skill level. |

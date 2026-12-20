@@ -129,6 +129,8 @@
   "tag.hidden.hint": "藏在箱子、灌木中或石头下：击打即可拿到宝箱（紫极魔瞳会将其高亮）",
   "tag.guarded": "怪物守护",
   "tag.guarded.hint": "有怪物守护",
+  "tag.killing_intent": "杀气",
+  "tag.killing_intent.hint": "需要至少30点杀气：触摸附近的石像即可解除宝箱的封印",
   "tag.poison_seal": "毒属性封印",
   "tag.poison_seal.hint": "需要玄玉手Lv.1（唐门绝技）",
   "tag.fire_seal": "火属性封印",
