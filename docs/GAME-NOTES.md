@@ -29,11 +29,11 @@ The game has eight regions; the site maps the first seven:
   portal changes nothing in the game: unlike a teleport point, it is not activated and gives no exploration
   value (owner, 2026-11-26).
 - The Mixed Area's magic mechanisms build a bridge with the right Blue Silver Grass seed. The bridge goes away
-  after a while (long enough to leave the region and come back to find it gone), and the seed is not used
-  up, so the same mechanism can be used again on every visit (owner, 2026-11-26). "Mechanism" is the site's
-  word: the NPCs have no name in the tables, and the game's texts speak of the bridge ("Blue Silver Bridge"
-  in its guide, "The Blue Silver Grass Bridge has been opened." on activation) and of a "sealed Blue Silver
-  Grass soul power" that resonates only with the right seed.
+  after 5 minutes (owner, 2026-12-21), and the seed is not used up, so the same mechanism can be used again on
+  every visit (owner, 2026-11-26). "Mechanism" is the site's  word: the NPCs have no name in the tables, and
+  the game's texts speak of the bridge ("Blue Silver Bridge" in its guide, "The Blue Silver Grass Bridge has
+  been opened." on activation) and of a "sealed Blue Silver Grass soul power" that resonates only with the
+  right seed.
 - Their map images in the game's assets: three are 4096², Nuoding's among them; five are 2048², Suotuo's
   among them.
 - The game tables have every region's data and calibration.
@@ -93,8 +93,8 @@ The counters of the game's exploration UI, per region and category (SPEC §4.2):
   - Its 3 High-Level Chests each open after a puzzle of their place: a Blue Silver Bridge built with the
     seeds, the Mushroom Forest's mushrooms with Wind Chime Feather, and a lamp of the Mist Forest lit with
     Lizard Skeleton Fire, which makes the chest appear.
-  - It has the first frost seal seen: a Xuanyu Hand chest in an icy mist with snowflakes forming around it.
-    The entry descriptions do not name it; Xuanyu Hand opens it at the level that opens fire seals.
+  - It has the first frost seals seen: Xuanyu Hand chests in an icy mist with snowflakes forming around it.
+    The entry descriptions do not name them; Xuanyu Hand opens them at the level that opens fire seals.
   - Each seed's number is its `[Location N]` in the Answer, and each of the 8 magic mechanisms takes one
     seed (the owner, partly from a video, 2026-12-08; the tables link neither).
   - The encounter "The Blue Silver Emperor's Gift" starts when the player picks up any seed, and is complete
@@ -227,7 +227,7 @@ Why the site leaves it out (owner, 2026-11-26):
   in the other regions, and there are no chests, crystals or anything else to collect.
 - Its map shows a whirlpool portal to Tian Dou City Area, a teleport point next to it at Silent Beach (Safe
   Zone), active from the start, and the bosses.
-- The bosses respawn 2 hours after they die. The game's Dragon Island screen lists them with their status,
+- The bosses respawn 90 minutes after they die. The game's Dragon Island screen lists them with their status,
   who holds the reward and a "Go" button, and the first item of a boss's rewards lists the soul rings it can
   give, so players do not open the map to find them.
 - Ancient Tooth Peak, in the centre, is an arena used once so far, in an event with a world boss that
@@ -260,8 +260,7 @@ Why the site leaves it out (owner, 2026-11-26):
   - 石像吸收杀意后短暂恢复了昔日的光彩,宝箱上封印的力量也随之解除了
 - A puzzle trial is named after its kind of puzzle, so one map can have two trials with the same name
   (owner, 2026-11-23). Every "Trial of Wisdom: Path of No Regrets" is crossing every square without
-  stepping on one twice; every "Trial of Wisdom: Reversing the Chessboard" is a Lights Out puzzle. Sunset
-  Forest has two of each "Path of No Regrets" and "Totem of Mind Essence".
+  stepping on one twice; every "Trial of Wisdom: Reversing the Chessboard" is a Lights Out puzzle.
 - The game's English says "hidden" for two kinds of chest that the Chinese and the site keep apart: 遮蔽
   (inside a box, a bush or under a rock; the site's `hidden`) and 隐形 (invisible until the Purple Demon Eye
   shows it; the site's `purple_demon_eye`). SPEC §4.4 has the tags.

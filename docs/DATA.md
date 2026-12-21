@@ -232,7 +232,7 @@ Not in the tables, so still collected in-game:
 - portals;
 - the number of each seed (`export` asks for it), and the mechanisms: the tables have no link between a
   seed and the mechanism that takes it;
-- encounters triggered by an item, a task or a mount (Ownerless Objects is one).
+- encounters triggered by an item, a task or a mount.
 
 ## Collecting in-game
 

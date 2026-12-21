@@ -25,7 +25,7 @@ game's counts: `docs/GAME-NOTES.md` "Exploration counts".
 | Xing Dou Great Forest | published on 2026-11-22 |
 | Tian Dou City Area | published on 2026-11-23 |
 | Sunset Forest | published on 2026-11-24 |
-| Mixed Area of Xing Dou Forest | draft since 2026-12-08; the High-Level Chests, its location-specific tags and height notes wait on the owner ("Waiting on the owner") |
+| Mixed Area of Xing Dou Forest | draft since 2026-12-08; its location-specific tags and height notes wait on the owner ("Waiting on the owner") |
 | City of Slaughter | draft since 2026-12-19; its location-specific tags and height notes wait on the owner ("Waiting on the owner") |
 
 **Features.**
@@ -82,7 +82,6 @@ helps players more, and rewards need a lot of data collected in-game.
 | --- | --- | --- |
 | Nuoding | which normal chests have the 2, 5 and 10 blue gem looks | the loot (`docs/GAME-NOTES.md` "Loot observed in-game") |
 | Nuoding | final names of the respawned-chest entries, and a native speaker for their ZH | they are provisional |
-| Mixed Area | the 3 High-Level Chests: their positions checked, and notes or howtos for their puzzles | the tables do not have the puzzles; 2 needed level 60, which the owner has passed (2026-12-19) |
 | Mixed Area | the location-specific tags (`wind_chime_feather` on the chests up high, among others) and height notes | the tables do not have them |
 | City of Slaughter | the location-specific tags and height notes | the tables do not have them |
 | all | the `double_jump` tag on the markers that need it | the tables do not have it |
@@ -94,13 +93,13 @@ helps players more, and rewards need a lot of data collected in-game.
   Sunset Forest and the Mixed Area. For Tian Dou, its portal to `dragon-island`, a map not in `maps.json` (it
   never will be, SPEC §4.9). For City of Slaughter, its portals to `hell-road` and `hell-arena`, quest areas
   with no map (never in `maps.json` either, SPEC §4.9).
-- **Suotuo looks crowded at the whole-map view.** Marker size follows the tile zoom (full size from
-  `maxNativeZoom` up), not the game's scale. Suotuo has 1.65 image px per game unit at its native zoom against
-  Nuoding's 3.57, so at full size its markers sit about 2.2 times closer together on screen. On a phone
-  (Samsung A55, 2026-11-16) chests overlap in the city centre and the north-west, and one zoom step separates
-  them. The owner chose to leave it until every region is in, so the marker scale is decided once for all of
-  them. The way then: base the marker scale, and the zooms that frame markers, on px per game unit instead of
-  the native zoom.
+- **Suotuo, and possibly other regions, look crowded at the whole-map view.** Marker size follows the tile
+  zoom (full size from `maxNativeZoom` up), not the game's scale. Suotuo has 1.65 image px per game unit at
+  its native zoom against Nuoding's 3.57, so at full size its markers sit about 2.2 times closer together on
+  screen. On a phone (Samsung A55, 2026-11-16) chests overlap in the city centre and the north-west, and one
+  zoom step separates them. The owner chose to leave it until every region is in, so the marker scale is
+  decided once for all of them. The way then: base the marker scale, and the zooms that frame markers, on px
+  per game unit instead of the native zoom.
 - **A map with no data** shows an empty sidebar and a `0/0` exploration value (a new draft map, before its
   data).
 - **Switching the language reloads the page**, so the map goes back to the whole-map view (an open marker
