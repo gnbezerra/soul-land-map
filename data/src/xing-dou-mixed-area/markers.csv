@@ -30,7 +30,7 @@ xing-dou-mixed-area-0028,chest_normal,mushroom-forest-lower-level-3,2,568,636,,,
 xing-dou-mixed-area-0029,chest_normal,mushroom-forest-lower-level-3,3,380,832,,,,,,,,,,wind_chime_feather|double_jump
 xing-dou-mixed-area-0030,chest_normal,mushroom-forest-lower-level-3,4,529,608,,,,,,,,,,
 xing-dou-mixed-area-0031,chest_normal,mushroom-forest-lower-level-3,5,555,598,,,,,,,,,,
-xing-dou-mixed-area-0032,chest_normal,mushroom-forest-lower-level-3,6,194,605,,,,,,,,,,
+xing-dou-mixed-area-0032,chest_normal,mushroom-forest-lower-level-3,6,194,605,,,,,,,,,,wind_chime_feather
 xing-dou-mixed-area-0033,chest_normal,mushroom-forest-lower-level-3,7,516,562,,,,,,,,,,
 xing-dou-mixed-area-0034,chest_normal,mushroom-forest-lower-level-3,8,560,555,,,,,,,,,,
 xing-dou-mixed-area-0035,chest_normal,mushroom-forest-lower-level-3,9,537,530,,,,,,,,,,
@@ -51,7 +51,7 @@ xing-dou-mixed-area-0049,chest_normal,mushroom-forest-upper-level,9,219,653,,,,,
 xing-dou-mixed-area-0050,chest_normal,mushroom-forest-upper-level,10,265,714,,,,,,,,,,
 xing-dou-mixed-area-0051,chest_normal,mushroom-forest-upper-level,11,286,663,,,,,,,,,,
 xing-dou-mixed-area-0052,chest_normal,mushroom-forest-upper-level,12,343,646,,,,,,,,,,
-xing-dou-mixed-area-0053,chest_normal,mushroom-forest-upper-level,13,353,708,,,,,,,,,,
+xing-dou-mixed-area-0053,chest_normal,mushroom-forest-upper-level,13,353,708,,,,,,,,,,wind_chime_feather
 xing-dou-mixed-area-0054,chest_normal,mushroom-forest-upper-level,14,278,690,,,,,,,,,,
 xing-dou-mixed-area-0055,chest_normal,training-woodland,1,412,428,,,,,,,,,,
 xing-dou-mixed-area-0056,chest_normal,training-woodland,2,431,473,,,,,,,,,,
@@ -117,8 +117,8 @@ xing-dou-mixed-area-0115,chest_normal,tang-sect-2,2,350,484,,,,,,,,,,
 xing-dou-mixed-area-0116,chest_normal,tang-sect-2,3,241,367,,,,,,,,,,
 xing-dou-mixed-area-0117,chest_normal,tang-sect-2,4,333,355,,,,,,,,,,
 xing-dou-mixed-area-0118,chest_normal,tang-sect-2,5,290,483,,,,,,,,,,
-xing-dou-mixed-area-0119,chest_normal,tang-sect-2,6,178,650,,,,,,,,,,
-xing-dou-mixed-area-0120,chest_normal,tang-sect-2,7,221,740,,,,,,,,,,
+xing-dou-mixed-area-0119,chest_normal,tang-sect-2,6,178,650,,,,,,,,,,wind_chime_feather
+xing-dou-mixed-area-0120,chest_normal,tang-sect-2,7,221,740,,,,,,,,,,wind_chime_feather
 xing-dou-mixed-area-0121,chest_normal,tang-sect-2,8,521,382,,,,,,,,,,
 xing-dou-mixed-area-0122,chest_normal,tang-sect-2,9,673,241,,,,,,,,,,
 xing-dou-mixed-area-0123,chest_normal,tang-sect-2,10,712,158,,,,,,,,,,
@@ -162,7 +162,7 @@ xing-dou-mixed-area-0160,chest_normal,guardian,11,756,233,,,,,,,,,,
 xing-dou-mixed-area-0161,chest_normal,guardian,12,712,248,,,,,,,,,,
 xing-dou-mixed-area-0162,chest_normal,guardian,13,349,828,,,,,,,,,,wind_chime_feather|double_jump
 xing-dou-mixed-area-0163,chest_normal,guardian,14,619,711,,,,,,,,,,
-xing-dou-mixed-area-0164,chest_normal,guardian,15,166,692,,,,,,,,,,
+xing-dou-mixed-area-0164,chest_normal,guardian,15,166,692,,,,,,,,,,wind_chime_feather
 xing-dou-mixed-area-0165,chest_normal,mist,1,461,269,,,,,,,,,,
 xing-dou-mixed-area-0166,chest_normal,mist,2,464,329,,,,,,,,,,
 xing-dou-mixed-area-0167,chest_normal,mist,3,497,315,,,,,,,,,,
@@ -184,7 +184,7 @@ xing-dou-mixed-area-0182,divine_trial,,,579,356,puzzle,,,,,,,,,
 xing-dou-mixed-area-0183,crystal,mixed-zone-crystal-1,1,305,772,,,,,,,,,,wind_chime_feather|double_jump
 xing-dou-mixed-area-0184,crystal,mixed-zone-crystal-1,2,210,786,,,,,,,,,,wind_chime_feather
 xing-dou-mixed-area-0185,crystal,mixed-zone-crystal-1,3,261,682,,,,,,,,,,wind_chime_feather
-xing-dou-mixed-area-0186,crystal,mixed-zone-crystal-1,4,355,705,,,,,,,,,,
+xing-dou-mixed-area-0186,crystal,mixed-zone-crystal-1,4,355,705,,,,,,,,,,wind_chime_feather
 xing-dou-mixed-area-0187,crystal,mixed-zone-crystal-1,5,314,703,,,,,,,,,,
 xing-dou-mixed-area-0188,crystal,mixed-zone-crystal-1,6,377,601,,,,,,,,,,
 xing-dou-mixed-area-0189,crystal,mixed-zone-crystal-1,7,369,699,,,,,,,,,,
@@ -192,7 +192,7 @@ xing-dou-mixed-area-0190,crystal,mixed-zone-crystal-1,8,412,793,,,,,,,,,,
 xing-dou-mixed-area-0191,crystal,mixed-zone-crystal-1,9,429,733,,,,,,,,,,
 xing-dou-mixed-area-0192,crystal,mixed-zone-crystal-1,10,564,793,,,,,,,,,,
 xing-dou-mixed-area-0193,crystal,mixed-zone-crystal-2,1,660,709,,,,,,,,,,
-xing-dou-mixed-area-0194,crystal,mixed-zone-crystal-2,2,205,696,,,,,,,,,,
+xing-dou-mixed-area-0194,crystal,mixed-zone-crystal-2,2,205,696,,,,,,,,,,wind_chime_feather
 xing-dou-mixed-area-0195,crystal,mixed-zone-crystal-2,3,363,849,,,,,,,,,,wind_chime_feather|double_jump
 xing-dou-mixed-area-0196,crystal,mixed-zone-crystal-2,4,598,346,,,,,,,,,,
 xing-dou-mixed-area-0197,crystal,mixed-zone-crystal-2,5,566,642,,,,,,,,,,wind_chime_feather|double_jump
@@ -208,9 +208,9 @@ xing-dou-mixed-area-0206,teleport,light-up-teleport,3,413,461,,,,,,,,,,
 xing-dou-mixed-area-0207,teleport,light-up-teleport,4,677,259,,,,,,,,,,
 xing-dou-mixed-area-0208,teleport,light-up-teleport,5,344,714,,,,,,,,,,
 xing-dou-mixed-area-0209,teleport,light-up-teleport,6,576,531,,,,,,,,,,
-xing-dou-mixed-area-0210,chest_puzzle,blue-silver-bridge-high-level,,242,642,,,,,,,,,,
+xing-dou-mixed-area-0210,chest_puzzle,blue-silver-bridge-high-level,,242,642,,,,,,,,,,wind_chime_feather
 xing-dou-mixed-area-0211,chest_puzzle,mushroom-forest-high-level,,202,695,,,,,,,,,,
-xing-dou-mixed-area-0212,chest_puzzle,mist-forest-high-level,,493,231,,,,,,,,,,
+xing-dou-mixed-area-0212,chest_puzzle,mist-forest-high-level,,493,231,,,,,,,,,xing-dou-mixed-area-0165;xing-dou-mixed-area-0166;xing-dou-mixed-area-0167;xing-dou-mixed-area-0168;xing-dou-mixed-area-0169;xing-dou-mixed-area-0170;xing-dou-mixed-area-0171;xing-dou-mixed-area-0172,
 xing-dou-mixed-area-0213,seed,blue-silver-grass-seeds,1,198,422,,,,,,1,,,,
 xing-dou-mixed-area-0214,seed,blue-silver-grass-seeds,2,213,396,,,,,,2,,,,
 xing-dou-mixed-area-0215,seed,blue-silver-grass-seeds,3,298,558,,,,,,3,,,,

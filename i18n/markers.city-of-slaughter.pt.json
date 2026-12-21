@@ -1,4 +1,31 @@
 {
+  "city-of-slaughter-0162": {
+    "note": "Acumule pelo menos 30 pontos de Intenção Assassina e, em seguida, toque na estátua de pedra para remover o selo do baú."
+  },
+  "city-of-slaughter-0163": {
+    "note": "Acumule pelo menos 30 pontos de Intenção Assassina e, em seguida, toque na estátua de pedra para remover o selo do baú."
+  },
+  "city-of-slaughter-0164": {
+    "note": "Acumule pelo menos 30 pontos de Intenção Assassina e, em seguida, toque na estátua de pedra para remover o selo do baú."
+  },
+  "city-of-slaughter-0165": {
+    "note": "Acumule pelo menos 30 pontos de Intenção Assassina e, em seguida, toque na estátua de pedra para remover o selo do baú."
+  },
+  "city-of-slaughter-0166": {
+    "note": "Acumule pelo menos 30 pontos de Intenção Assassina e, em seguida, toque na estátua de pedra para remover o selo do baú."
+  },
+  "city-of-slaughter-0167": {
+    "note": "Acumule pelo menos 30 pontos de Intenção Assassina e, em seguida, toque na estátua de pedra para remover o selo do baú."
+  },
+  "city-of-slaughter-0168": {
+    "note": "Acumule pelo menos 30 pontos de Intenção Assassina e, em seguida, toque na estátua de pedra para remover o selo do baú."
+  },
+  "city-of-slaughter-0169": {
+    "note": "Acumule pelo menos 30 pontos de Intenção Assassina e, em seguida, toque na estátua de pedra para remover o selo do baú."
+  },
+  "city-of-slaughter-0170": {
+    "note": "Acumule pelo menos 30 pontos de Intenção Assassina e, em seguida, toque na estátua de pedra para remover o selo do baú."
+  },
   "city-of-slaughter-0181": {
     "name": "Provação da Sabedoria: Totem da Mente Divina"
   },
@@ -16,6 +43,15 @@
   },
   "city-of-slaughter-0186": {
     "name": "Provação da Força: “Fantasma”"
+  },
+  "city-of-slaughter-0202": {
+    "howto": "Fale com Ying Jie para ter a chance de ativar este encontro. Tente conversar com ele repetidamente até que ele seja ativado."
+  },
+  "city-of-slaughter-0206": {
+    "howto": "Plataforma inferior do elevador (no Vale do Inferno): há uma chance de ativar este encontro ao passar por este ponto. Tente caminhar de um lado para o outro aqui até que ele seja ativado."
+  },
+  "city-of-slaughter-0207": {
+    "howto": "Upper elevator platform (outside the West Gate of the City of Slaughter): after completing the Rapid Ascent encounter, there is a chance to trigger this encounter when passing by this point. Try walking back and forth here until it triggers."
   },
   "city-of-slaughter-0208": {
     "name": "Ponto de Teletransporte do Vale do Inferno"
@@ -54,28 +90,36 @@
     "name": "Ponto Panorâmico do Portão Principal da Cidade da Carnificina"
   },
   "city-of-slaughter-0220": {
-    "name": "Diário de Viagem: O Sol Errante"
+    "name": "Diário de Viagem: O Sol Errante",
+    "note": "Volume 6 da série \"Jornada pelas Montanhas e Rios\""
   },
   "city-of-slaughter-0221": {
-    "name": "Coleção de Histórias Estranhas"
+    "name": "Coleção de Histórias Estranhas",
+    "note": "Volume 6 da série \"Lendas do Reino Divino\""
   },
   "city-of-slaughter-0222": {
-    "name": "Especulações sobre o Orvalho do Estige"
+    "name": "Especulações sobre o Orvalho do Estige",
+    "note": "Volume 9 da série \"Ensaios Diversos e Conversas Secretas\""
   },
   "city-of-slaughter-0223": {
-    "name": "Diário de Boer"
+    "name": "Diário de Boer",
+    "note": "Volume 10 da série \"Ensaios Diversos e Conversas Secretas\""
   },
   "city-of-slaughter-0224": {
-    "name": "Manual de Sobrevivência Incompleto"
+    "name": "Manual de Sobrevivência Incompleto",
+    "note": "Volume 11 da série \"Ensaios Diversos e Conversas Secretas\""
   },
   "city-of-slaughter-0225": {
-    "name": "Mulher Fatal"
+    "name": "Mulher Fatal",
+    "note": "Volume 12 da série \"Ensaios Diversos e Conversas Secretas\""
   },
   "city-of-slaughter-0226": {
-    "name": "Um Súdito Leal sob o Rei"
+    "name": "Um Súdito Leal sob o Rei",
+    "note": "Volume 13 da série \"Ensaios Diversos e Conversas Secretas\""
   },
   "city-of-slaughter-0227": {
-    "name": "Registro de Feridos do Festival da Longevidade · Parte Um"
+    "name": "Registro de Feridos do Festival da Longevidade · Parte Um",
+    "note": "Volume 14 da série \"Ensaios Diversos e Conversas Secretas\""
   },
   "city-of-slaughter-0228": {
     "howto": "Derrote 20 Lagarto de Lava <Aproximadamente 20000 anos>."
@@ -87,6 +131,6 @@
     "howto": "Fale com o Borp após chegar ao nível 64 e concluir A Casa Dourada no Diário · Um."
   },
   "city-of-slaughter-0231": {
-    "howto": "Fale com o Worm após concluir Boas-vindas à Arena Infernal I."
+    "howto": "Após concluir Boas-vindas à Arena Infernal I, fale com o Worm para ter a chance de ativar este encontro. Tente conversar com ele repetidamente até que ele seja ativado."
   }
 }

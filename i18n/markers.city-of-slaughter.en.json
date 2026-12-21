@@ -1,4 +1,31 @@
 {
+  "city-of-slaughter-0162": {
+    "note": "Accumulate at least 30 points of Killing Intent, then touch the stone statue to remove the seal from the chest."
+  },
+  "city-of-slaughter-0163": {
+    "note": "Accumulate at least 30 points of Killing Intent, then touch the stone statue to remove the seal from the chest."
+  },
+  "city-of-slaughter-0164": {
+    "note": "Accumulate at least 30 points of Killing Intent, then touch the stone statue to remove the seal from the chest."
+  },
+  "city-of-slaughter-0165": {
+    "note": "Accumulate at least 30 points of Killing Intent, then touch the stone statue to remove the seal from the chest."
+  },
+  "city-of-slaughter-0166": {
+    "note": "Accumulate at least 30 points of Killing Intent, then touch the stone statue to remove the seal from the chest."
+  },
+  "city-of-slaughter-0167": {
+    "note": "Accumulate at least 30 points of Killing Intent, then touch the stone statue to remove the seal from the chest."
+  },
+  "city-of-slaughter-0168": {
+    "note": "Accumulate at least 30 points of Killing Intent, then touch the stone statue to remove the seal from the chest."
+  },
+  "city-of-slaughter-0169": {
+    "note": "Accumulate at least 30 points of Killing Intent, then touch the stone statue to remove the seal from the chest."
+  },
+  "city-of-slaughter-0170": {
+    "note": "Accumulate at least 30 points of Killing Intent, then touch the stone statue to remove the seal from the chest."
+  },
   "city-of-slaughter-0181": {
     "name": "Trial of Wisdom: Totem of Mind Essence"
   },
@@ -16,6 +43,15 @@
   },
   "city-of-slaughter-0186": {
     "name": "Trial of Strength - \"Phantom\""
+  },
+  "city-of-slaughter-0202": {
+    "howto": "Speak with Ying Jie for a chance to trigger this encounter. Try talking to him repeatedly until it triggers."
+  },
+  "city-of-slaughter-0206": {
+    "howto": "Lower elevator platform (in the Valley of Hell): there is a chance to trigger this encounter when passing by this point. Try walking back and forth here until it triggers."
+  },
+  "city-of-slaughter-0207": {
+    "howto": "Plataforma superior do elevador (fora do Portão Oeste da Capital do Massacre): após concluir o encontro Ascensão Rápida, há uma chance de ativar este encontro ao passar por este ponto. Tente caminhar de um lado para o outro aqui até que ele seja ativado."
   },
   "city-of-slaughter-0208": {
     "name": "Hell Valley Teleport Point"
@@ -54,28 +90,36 @@
     "name": "Main Gate of Carnage Scenic Point"
   },
   "city-of-slaughter-0220": {
-    "name": "Travelogue: The Wandering Sun"
+    "name": "Travelogue: The Wandering Sun",
+    "note": "Volume 6 of the \"Journey of Mountains and Rivers\" series"
   },
   "city-of-slaughter-0221": {
-    "name": "The Collection of Strange Stories"
+    "name": "The Collection of Strange Stories",
+    "note": "Volume 6 of the \"Legends of the Divine Realm\" series"
   },
   "city-of-slaughter-0222": {
-    "name": "Speculations on Nether Dew"
+    "name": "Speculations on Nether Dew",
+    "note": "Volume 9 of the \"Miscellaneous Essays and Secret Talks\" series"
   },
   "city-of-slaughter-0223": {
-    "name": "Boer's Journal"
+    "name": "Boer's Journal",
+    "note": "Volume 10 of the \"Miscellaneous Essays and Secret Talks\" series"
   },
   "city-of-slaughter-0224": {
-    "name": "Incomplete Survival Manual"
+    "name": "Incomplete Survival Manual",
+    "note": "Volume 11 of the \"Miscellaneous Essays and Secret Talks\" series"
   },
   "city-of-slaughter-0225": {
-    "name": "Fatal Woman"
+    "name": "Fatal Woman",
+    "note": "Volume 12 of the \"Miscellaneous Essays and Secret Talks\" series"
   },
   "city-of-slaughter-0226": {
-    "name": "A loyal subject under the king"
+    "name": "A loyal subject under the king",
+    "note": "Volume 13 of the \"Miscellaneous Essays and Secret Talks\" series"
   },
   "city-of-slaughter-0227": {
-    "name": "Injury Status Report for Festival of Longevity · Part One"
+    "name": "Injury Status Report for Festival of Longevity · Part One",
+    "note": "Volume 14 of the \"Miscellaneous Essays and Secret Talks\" series"
   },
   "city-of-slaughter-0228": {
     "howto": "Defeat 20 Lava Lizard <20000 Years>."
@@ -87,6 +131,6 @@
     "howto": "Speak with Borp after reaching level 64 and completing The Golden House in the Diary - One."
   },
   "city-of-slaughter-0231": {
-    "howto": "Speak with Worm after completing Welcome to the Hell Arena I."
+    "howto": "After completing Welcome to the Hell Arena I, speak with Worm for a chance to trigger this encounter. Try talking to him repeatedly until it triggers."
   }
 }
