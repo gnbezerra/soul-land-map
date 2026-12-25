@@ -219,6 +219,54 @@ turns out to be there after all):
   the real ranges and the weights;
 - the class equipment's level cut-offs (low priority).
 
+## Christmas event (2026)
+
+A time-limited event, "Christmas Treasure Hunt" (圣诞寻宝, activity 92059, opened by `func` 2108). The site
+does not show it. Snow Dolls in Suotuo and 12 NPCs give items; none counts for exploration. Read from the
+tables and checked in-game by the owner on 2026-12-25.
+
+- **Snow Dolls** (NPC `tasknpc_blessingbag_05`, EN "Snow Doll", ZH 庆典礼盒, script `NewYearBlessNpc`): the
+  event's text says many appear around Suotuo City Area. They are not in `scene_static_npc`. Their possible
+  places are `scene_static_position` ids `60000020001` to `60000020050` (scene 6, numbered 1 to 50): 26 in the
+  city, 24 elsewhere in the region. No client table refers to those ids, so the server picks the places. On
+  2026-12-25 the owner checked all 50: only 10 had a Snow Doll, all in the city, and they matched the tables
+  exactly. The rest are also good hiding places, such as behind houses or under trees.
+
+  | # | Position | # | Position |
+  | --- | --- | --- | --- |
+  | 1 | (388, 437) | 14 | (341, 453) |
+  | 2 | (403, 417) | 15 | (270, 439) |
+  | 4 | (444, 363) | 17 | (269, 369) |
+  | 6 | (370, 362) | 20 | (354, 314) |
+  | 13 | (482, 424) | 22 | (410, 313) |
+
+  Open: whether the 10 places are fixed for the event, or change by day, server line or after being
+  collected. The tables do not say how many appear.
+- **NPCs that give items:** `newyear_blessingnpc_list`, rows of activity 92059, each with drop `126000096`.
+  The list has exactly the 12 NPCs the owner found giving items in-game. The rows of earlier events of the
+  same kind have up to 51 NPCs, including all 25 Celebrities. Drop `126000096` gives 1 Sanpao Coin plus one
+  of White Stone Residue, Earth Breath (4400 each), Life Essence (1000) or Orange Soul Essence (200), weights
+  out of 10000; quantities are not in the drop table.
+
+  | NPC | Region | Position | Id |
+  | --- | --- | --- | --- |
+  | Tang San | Suotuo | (482, 340) | `famous_106906` |
+  | Xiao Wu | Suotuo | (498, 404) | `famous_106907` |
+  | Dai Mubai | Suotuo | (280, 394) | `famous_106901` |
+  | Ma Hongjun | Suotuo | (292, 343) | `famous_106905` |
+  | Ning Rongrong | Suotuo | (294, 445) | `famous_106902` |
+  | Oscar | Suotuo | (412, 325) | `famous_106904` |
+  | Zhu Zhuqing | Suotuo | (299, 360) | `famous_106903` |
+  | Yu Xiaogang | Suotuo | (430, 329) | `npc_10600301` |
+  | Frander | Suotuo | (269, 352) | `npc_10601001` |
+  | Liu Erlong | Tian Dou | (264, 750) | `famous_106002` |
+  | Zhao Wuji | Tian Dou | (596, 518) | `famous_106006` |
+  | Dugu Bo | Tian Dou | (968, 915) | `famous_106003` |
+
+  Yu Xiaogang and Frander give items as the plain Suotuo NPCs above. Their Celebrity NPCs are other NPCs, in
+  Tian Dou: `famous_106908` at (594, 517) and `famous_106001` at (592, 517). The Celebrities screen leads to
+  those, and they are not in the list. The owner saw that Yu Xiaogang's gives nothing.
+
 ## Dragon Island
 
 Why the site leaves it out (owner, 2026-11-26):
