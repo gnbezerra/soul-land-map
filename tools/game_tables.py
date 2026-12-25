@@ -6,9 +6,13 @@ The game keeps its data tables in a format of its own, reverse-engineered here (
     column count x 3 header values: description (Chinese), type name, column name
     rows, each: big-endian u16 length (counting itself), then one tagged value per column
 
+A table with no rows has 0 as its column count and data size, but its file still holds the header values.
+
 Value tags:
     00            zero / false / empty
-    01..04        unsigned big-endian integer of that many bytes
+    01..04        signed big-endian integer of that many bytes (two's complement: ec is -20, fc 18 is -1000)
+    09..0c        the same, of 5 to 8 bytes (int64 columns). 09 and 0a are in the game files (2026-12-25);
+                  0b and 0c follow the pattern, unseen so far, and a wrong guess would fail the row length check
     05            float32
     06            empty string
     07            vector2 (2 x float32)
@@ -58,7 +62,9 @@ class _Reader:
         if tag == 0x00:
             return 0
         if 0x01 <= tag <= 0x04:
-            return int.from_bytes(self.take(tag), "big")
+            return int.from_bytes(self.take(tag), "big", signed=True)
+        if 0x09 <= tag <= 0x0C:
+            return int.from_bytes(self.take(tag - 4), "big", signed=True)
         if tag == 0x05:
             return struct.unpack(">f", self.take(4))[0]
         if tag == 0x06:
@@ -82,7 +88,16 @@ def parse_table(data):
         raise FormatError("header too short")
     cols, _rows, _a, _b, _c, size = struct.unpack(">6I", data[4:28])
     r = _Reader(data, 28)
-    header = [r.value() for _ in range(cols * 3)]
+    if cols == 0 and size == 0:
+        # A table with no rows: everything after the header fields is the header values.
+        header = []
+        while r.pos < len(data):
+            header.append(r.value())
+        if len(header) % 3 or not all(isinstance(v, str) for v in header):
+            raise FormatError(f"an empty table's header holds {len(header)} values, not names in threes")
+        cols = len(header) // 3
+    else:
+        header = [r.value() for _ in range(cols * 3)]
     desc, types, names = header[:cols], header[cols:2 * cols], header[2 * cols:]
     if len(data) - r.pos != size:
         raise FormatError(f"data size {size} does not match the {len(data) - r.pos} bytes after the header")

@@ -32,8 +32,8 @@ def encode_value(v):
         v = int(v)
         if v == 0:
             return b"\x00"
-        n = max(1, (v.bit_length() + 7) // 8)
-        return bytes([n]) + v.to_bytes(n, "big")
+        n = (v if v > 0 else ~v).bit_length() // 8 + 1  # signed: room for the sign bit
+        return bytes([n if n <= 4 else n + 4]) + v.to_bytes(n, "big", signed=True)
     if isinstance(v, float):
         return b"\x05" + struct.pack(">f", v)
     if isinstance(v, list):
@@ -203,14 +203,47 @@ def read_rows(path):
 
 class TableFormat(unittest.TestCase):
     def test_round_trip_of_every_value_kind(self):
-        columns = cols("a b:string c:float d:vector2 e:vector3 f:string g")
+        columns = cols("a b:string c:float d:vector2 e:vector3 f:string g h:int64")
         long_text = "长" * 60  # 180 bytes: the u16-length string tag
-        rows = [{"a": 0, "b": "", "c": 1.5, "d": [1.0, -2.0], "e": [0.5, 1.0, 2.0], "f": long_text, "g": 70000},
-                {"a": 255, "b": "x", "c": 0.0, "d": [0.0, 0.0], "e": [0.0, 0.0, 0.0], "f": "y", "g": 1}]
+        rows = [{"a": 0, "b": "", "c": 1.5, "d": [1.0, -2.0], "e": [0.5, 1.0, 2.0], "f": long_text, "g": 70000,
+                 "h": 60000020001},
+                {"a": 255, "b": "x", "c": 0.0, "d": [0.0, 0.0], "e": [0.0, 0.0, 0.0], "f": "y", "g": -1,
+                 "h": -(2 ** 63)},
+                {"a": -1000, "b": "z", "c": 0.0, "d": [0.0, 0.0], "e": [0.0, 0.0, 0.0], "f": "", "g": 2 ** 31 - 1,
+                 "h": 2 ** 63 - 1}]
         table = parse_table(encode_table(columns, rows))
-        self.assertEqual(table["columns"], ["a", "b", "c", "d", "e", "f", "g"])
+        self.assertEqual(table["columns"], ["a", "b", "c", "d", "e", "f", "g", "h"])
         self.assertEqual(table["types"][3], "vector2")
         self.assertEqual(table["rows"], rows)
+
+    def test_integers_are_signed_and_up_to_8_bytes(self):
+        # Bytes as the game writes them; the expected values are the ones that make sense in their tables
+        # (soulbone_group.SoulBoneYear -1000, monster_aggrotype.LevelDiff -20, the PosId of
+        # scene_static_position, whose 6-byte ids start where the 5-byte ones would turn negative).
+        cases = {b"\x01\xec": -20, b"\x01\x7f": 127, b"\x02\xfc\x18": -1000, b"\x02\x00\xff": 255,
+                 b"\x04\x7f\xff\xff\xff": 2 ** 31 - 1, b"\x04\xff\xff\xff\xff": -1,
+                 b"\x09\x02\x54\x0b\xe4\x01": 10000000001, b"\x0a\x00\x80\x15\x34\xe0\x3d": 550111600701,
+                 b"\x0b\xff\xff\xff\xff\xff\xff\xfe": -2, b"\x0c\x80" + bytes(7): -(2 ** 63)}
+        for raw, expected in cases.items():
+            with self.subTest(raw=raw.hex(" ")):
+                header = b"".join(encode_value(x) for x in ("desc", "int64", "a"))
+                row = (len(raw) + 2).to_bytes(2, "big") + raw
+                data = b"LRGB" + struct.pack(">6I", 1, 4, 0, 0, 0, len(row)) + header + row
+                self.assertEqual(parse_table(data)["rows"], [{"a": expected}])
+
+    def test_an_empty_table_keeps_its_header(self):
+        # The game writes a table with no rows with 0 columns and 0 data size, then its header anyway.
+        header = b"".join(encode_value(x) for x in ("desc a", "desc b", "int", "string", "a", "b"))
+        data = b"LRGB" + struct.pack(">6I", 0, 3, 0, 0, 0, 0) + header
+        table = parse_table(data)
+        self.assertEqual(table["columns"], ["a", "b"])
+        self.assertEqual(table["types"], ["int", "string"])
+        self.assertEqual(table["rows"], [])
+        self.assertEqual(parse_table(b"LRGB" + struct.pack(">6I", 0, 3, 0, 0, 0, 0))["rows"], [])
+        with self.assertRaisesRegex(FormatError, "empty table"):
+            parse_table(data + encode_value("c"))
+        with self.assertRaisesRegex(FormatError, "empty table"):
+            parse_table(data + b"".join(encode_value(x) for x in ("d", "int", 7)))
 
     def test_rejects_damaged_files(self):
         good = encode_table(cols("a"), [{"a": 1}])
@@ -223,8 +256,8 @@ class TableFormat(unittest.TestCase):
         with self.assertRaisesRegex(FormatError, "declares"):
             parse_table(bytes(bad_length))
         unknown = bytearray(good)
-        unknown[-2] = 0x09  # the value's tag
-        with self.assertRaisesRegex(FormatError, "unknown value tag 0x09"):
+        unknown[-2] = 0x0D  # the value's tag
+        with self.assertRaisesRegex(FormatError, "unknown value tag 0x0d"):
             parse_table(bytes(unknown))
 
     def test_the_newer_copy_of_a_table_wins(self):
