@@ -1,4 +1,13 @@
 {
+  "city-of-slaughter-0084": {
+    "note": "Na base do prédio."
+  },
+  "city-of-slaughter-0092": {
+    "note": "Ao lado da árvore na base do prédio."
+  },
+  "city-of-slaughter-0106": {
+    "note": "Na base do prédio."
+  },
   "city-of-slaughter-0162": {
     "note": "Acumule pelo menos 30 pontos de Intenção Assassina e, em seguida, toque na estátua de pedra para remover o selo do baú."
   },
@@ -46,6 +55,12 @@
   },
   "city-of-slaughter-0202": {
     "howto": "Fale com Ying Jie para ter a chance de ativar este encontro. Tente conversar com ele repetidamente até que ele seja ativado."
+  },
+  "city-of-slaughter-0203": {
+    "howto": "Fale com Borp para ter a chance de ativar este encontro. Tente conversar com ele repetidamente até que ele seja ativado."
+  },
+  "city-of-slaughter-0205": {
+    "howto": "Leia o aviso no quadro de avisos."
   },
   "city-of-slaughter-0206": {
     "howto": "Plataforma inferior do elevador (no Vale do Inferno): há uma chance de ativar este encontro ao passar por este ponto. Tente caminhar de um lado para o outro aqui até que ele seja ativado."

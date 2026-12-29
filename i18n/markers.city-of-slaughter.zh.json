@@ -1,4 +1,13 @@
 {
+  "city-of-slaughter-0084": {
+    "note": "在建筑底部。"
+  },
+  "city-of-slaughter-0092": {
+    "note": "在建筑底部的树旁。"
+  },
+  "city-of-slaughter-0106": {
+    "note": "在建筑底部。"
+  },
   "city-of-slaughter-0162": {
     "note": "积累至少30点杀气，然后触摸石像即可解除宝箱的封印。"
   },
@@ -46,6 +55,12 @@
   },
   "city-of-slaughter-0202": {
     "howto": "与鹰介交谈有概率触发该奇遇。尝试多次与他对话，直到触发为止。"
+  },
+  "city-of-slaughter-0203": {
+    "howto": "与伯丕交谈有概率触发该奇遇。尝试多次与他对话，直到触发为止。"
+  },
+  "city-of-slaughter-0205": {
+    "howto": "调查公告栏。"
   },
   "city-of-slaughter-0206": {
     "howto": "下层升降机平台（地狱谷）：经过此处时有概率触发该奇遇。尝试在此处来回走动，直到触发为止。"

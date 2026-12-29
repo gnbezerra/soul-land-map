@@ -1,4 +1,13 @@
 {
+  "city-of-slaughter-0084": {
+    "note": "At the base of the building."
+  },
+  "city-of-slaughter-0092": {
+    "note": "Next to the tree at the base of the building."
+  },
+  "city-of-slaughter-0106": {
+    "note": "At the base of the building."
+  },
   "city-of-slaughter-0162": {
     "note": "Accumulate at least 30 points of Killing Intent, then touch the stone statue to remove the seal from the chest."
   },
@@ -46,6 +55,12 @@
   },
   "city-of-slaughter-0202": {
     "howto": "Speak with Ying Jie for a chance to trigger this encounter. Try talking to him repeatedly until it triggers."
+  },
+  "city-of-slaughter-0203": {
+    "howto": "Speak with Borp for a chance to trigger this encounter. Try talking to him repeatedly until it triggers."
+  },
+  "city-of-slaughter-0205": {
+    "howto": "Check the notice on the bulletin board."
   },
   "city-of-slaughter-0206": {
     "howto": "Lower elevator platform (in the Valley of Hell): there is a chance to trigger this encounter when passing by this point. Try walking back and forth here until it triggers."
