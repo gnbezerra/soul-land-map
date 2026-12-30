@@ -9,8 +9,8 @@ file names it and points there), how to edit data (`docs/DATA.md`), facts about 
 ## Current state
 
 The published regions and the features below work and were verified by the owner in a real browser (Chrome,
-DevTools mobile emulation included). The Mixed Area and City of Slaughter are still drafts (SPEC §4.1
-`draft`).
+DevTools mobile emulation included). Every region is published. The Mixed Area and City of Slaughter went out
+before their tags and height notes were complete, which follow as updates ("Waiting on the owner").
 
 **Site.** Live at <https://gnbezerra.github.io/soul-land-map/> (GitHub Pages), deployed by CI after the
 checks pass (README "CI and deploy").
@@ -25,8 +25,8 @@ game's counts: `docs/GAME-NOTES.md` "Exploration counts".
 | Xing Dou Great Forest | published on 2026-11-22 |
 | Tian Dou City Area | published on 2026-11-23 |
 | Sunset Forest | published on 2026-11-24 |
-| Mixed Area of Xing Dou Forest | draft since 2026-12-08; its location-specific tags and height notes wait on the owner ("Waiting on the owner") |
-| City of Slaughter | draft since 2026-12-19; its location-specific tags and height notes wait on the owner ("Waiting on the owner") |
+| Mixed Area of Xing Dou Forest | published on 2026-12-30; its location-specific tags and height notes wait on the owner ("Waiting on the owner") |
+| City of Slaughter | published on 2026-12-30; its location-specific tags and height notes wait on the owner ("Waiting on the owner") |
 
 **Features.**
 
@@ -64,9 +64,8 @@ zoom headless Chrome. Check them by hand.
 In this order, agreed with the owner on 2026-11-15: the next region comes before rewards, because a new map
 helps players more, and rewards need a lot of data collected in-game.
 
-1. **Publish the last two regions**, the Mixed Area and City of Slaughter, once the owner's data for them is
-   in ("Waiting on the owner"; `docs/DATA.md` "Adding a region", step 11). Then the marker density at full
-   size, decided once for every region ("Known gaps").
+1. **The marker density at full size**, decided once for every region now that all of them are in ("Known
+   gaps").
 2. **`links` in the popup**, needed by Suotuo's Ownerless Objects (SPEC §4.7) and other markers: the popup
    for Ownerless Objects encounter lists its three chests (found or not, with "Show on map"), and each
    chest's popup names the encounter. Needs a preview.
@@ -97,9 +96,9 @@ helps players more, and rewards need a lot of data collected in-game.
   zoom (full size from `maxNativeZoom` up), not the game's scale. Suotuo has 1.65 image px per game unit at
   its native zoom against Nuoding's 3.57, so at full size its markers sit about 2.2 times closer together on
   screen. On a phone (Samsung A55, 2026-11-16) chests overlap in the city centre and the north-west, and one
-  zoom step separates them. The owner chose to leave it until every region is in, so the marker scale is
-  decided once for all of them. The way then: base the marker scale, and the zooms that frame markers, on px
-  per game unit instead of the native zoom.
+  zoom step separates them. The owner chose to leave it until every region was in (they are since
+  2026-12-30), so the marker scale is decided once for all of them. The way: base the
+  marker scale, and the zooms that frame markers, on px per game unit instead of the native zoom.
 - **A map with no data** shows an empty sidebar and a `0/0` exploration value (a new draft map, before its
   data).
 - **Switching the language reloads the page**, so the map goes back to the whole-map view (an open marker
