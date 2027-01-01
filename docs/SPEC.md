@@ -87,7 +87,7 @@ Terms used across the code and the docs:
 | type | What a marker is (`chest_normal`, `divine_trial`...): its icon, its counter and its fields. |
 | group | A sidebar group of types: one per category of the game's exploration UI, plus a few of the site's own. |
 | entry | A row of the game's exploration list ("Nuoding Academy Chest One 11/11"): a set of markers of one type. |
-| tag | A requirement to reach or open a marker (`grappling_hook`). |
+| tag | A requirement to reach, open or complete a marker (`grappling_hook`). |
 | layer | One stage of a Divine Trial (the game's exploration rules call it a layer). |
 | found | A marker the player marked; a Divine Trial is found when every layer is done. Untracked types (portals, mechanisms) are never found. |
 | game tables | The game client's config files, read by `tools/game_tables.py` (`docs/DATA.md` "Game data"). |
@@ -178,8 +178,8 @@ languages, written by the site, that says why. The sidebar lists them after the 
 dashed line and in italics. `unlisted` is not a requirement, so the popup does not show it as a tag.
 `tools/game_data.py export` writes them for a new region.
 
-A tag names what reaching or opening a marker needs, so a future tag filter (post-MVP) can hide what a player
-cannot open yet:
+A tag names what reaching, opening or completing a marker needs, so a future tag filter (post-MVP) can hide what
+a player cannot do yet:
 
 | Tag | Meaning |
 | --- | --- |
