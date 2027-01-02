@@ -21,6 +21,7 @@ Where things come from (tables in the game's config folder, read by game_tables.
     activity_explore_value the chests that appear once all the normal chests are open (Nuoding only), in
                            groups such as nd_Newactivitybox_good_B_07; no counter in the game lists them
     magic_pupil_npc        objects that need the Purple Demon Eye (Type 2)
+    xuanyuhand_npc         chests that need the Xuanyu Hand: skill level, and the effect of their seal
     discover_controller*   Divine Trials: puzzle or combat, trigger NPC, name, stars and CP per layer
     player_condition       the player level each combat layer requires (its Condition)
     fortuitousmeet         encounters: name and what triggers them (NPCs, an item, a task...)
@@ -59,22 +60,21 @@ TRIGGER_NAMES = {"4": "item", "8": "task", "20": "mount", "22": "other"}
 # although the game's English calls them "hidden" too: they need the Purple Demon Eye (紫极魔瞳), so they are
 # purple_demon_eye only.
 DESC_TAGS = {"钩爪": "grappling_hook", "紫极魔瞳": "purple_demon_eye", "遮蔽": "hidden"}
-# Xuanyu Hand chests carry a poison (Lv. 1), fire or frost (Lv. 2) seal; the tables do not say which. The frost
-# seal is first seen in the Mixed Area, and the entry descriptions do not name it.
+# Xuanyu Hand chests carry a poison (Lv. 1), fire or frost (Lv. 2) seal, told by xuanyuhand_npc.EffectId, the
+# seal's visual effect. It matched all 45 seals the owner had tagged in-game (2027-01-01).
+SEAL_EFFECTS = {90223: "poison_seal", 90226: "fire_seal", 90228: "frost_seal"}
 SEAL_HINT = "玄玉手"
 HOOK_HINT = "钩爪"
-SEALS = {"poison_seal", "fire_seal", "frost_seal"}
-SEAL_LIST = "poison_seal, fire_seal or frost_seal"
 # City of Slaughter's Killing Intent chests are BoxType 8 too, but no monster guards them: their seal breaks
 # at a stone statue that takes 30 Killing Intent. Their entry's Chinese description names 杀意 (the game's
 # gauge says 杀气).
 KILLING_INTENT_HINT = "杀意"
 # Tags the game data can tell (guarded: box_npc.BoxType 8; killing_intent: BoxType 8 in a 杀意 entry; hidden:
-# also a ShowNpc chest). Others, like a grappling hook needed by one chest of an entry, are about where the
+# also a ShowNpc chest; the seals: xuanyuhand_npc). Others, like a grappling hook needed by one chest of an entry, are about where the
 # chest is.
-DERIVED_TAGS = {"guarded", "killing_intent", "hidden", *DESC_TAGS.values()}
+DERIVED_TAGS = {"guarded", "killing_intent", "hidden", *DESC_TAGS.values(), *SEAL_EFFECTS.values()}
 # Tags the game data tells in full, so a CSV that has one the game does not is wrong too.
-FULL_TAGS = {"hidden"}
+FULL_TAGS = {"hidden", *SEAL_EFFECTS.values()}
 TEXT_TYPES = {"divine_trial", "teleport", "viewpoint", "book"}
 # Respawned chests (chest_respawn): activity_explore_value ids end in _<rarity>_<letter>_<number>. The game
 # gives the groups no name, so each group is an entry of the site's own (RESPAWN_TEXTS in export).
@@ -178,6 +178,7 @@ class Region:
         notes = {r["Id"]: r for r in self.game.rows("scene_explore_note")}
         rows = [r for r in self.game.rows("scene_explore") if r["SceneId"] == self.scene]
         boxes = {r["Id"]: r for r in self.game.rows("box_npc")}
+        seals = {r["Id"]: r["EffectId"] for r in self.game.rows("xuanyuhand_npc")}
         meets = {r["FortuitousmeetId"]: r for r in self.game.rows("fortuitousmeet")}
         trials = defaultdict(int)
         index = Counter()
@@ -221,14 +222,21 @@ class Region:
                     item["tags"].add("killing_intent" if KILLING_INTENT_HINT in entry["desc"]["zh"] else "guarded")
                 if npc["Script"] == "ShowNpc":
                     item["tags"].add("hidden")
+                if npc_id in seals:
+                    if seals[npc_id] in SEAL_EFFECTS:
+                        item["tags"].add(SEAL_EFFECTS[seals[npc_id]])
+                    else:
+                        self.skipped.append(("Xuanyu Hand seal of a kind the site has no tag for",
+                                             f"{npc_id} (EffectId {seals[npc_id]})"))
                 desc = entry["desc"]["zh"]
-                if HOOK_HINT in desc and SEAL_HINT in desc:
-                    # An entry of Grappling Hook and Xuanyu Hand chests (Xing Dou Great Forest's Tang Sect
-                    # Chest Three): which chest needs which is not in the tables.
-                    item["hook_or_seal"] = True
-                    desc = desc.replace(HOOK_HINT, "")
-                elif SEAL_HINT in desc:
-                    item["seal"] = True
+                if SEAL_HINT in desc:
+                    if HOOK_HINT in desc:
+                        # An entry of Grappling Hook and Xuanyu Hand chests (Xing Dou Great Forest's Tang Sect
+                        # Chest Three): no table says that a chest needs the hook, only that it has no seal.
+                        desc = desc.replace(HOOK_HINT, "")
+                        item["hook_unconfirmed"] = npc_id not in seals
+                    else:
+                        item["seal_missing"] = npc_id not in seals
                 item["tags"].update(tag for word, tag in DESC_TAGS.items() if word in desc)
             if kind in ("teleport", "viewpoint"):
                 item["name"] = site_name(self.t(f"Name_{npc_id}"))
@@ -497,11 +505,12 @@ def export(region, map_id, out_dir):
         kind = item["type"]
         if kind == "chest_coop":
             todo.append(f"{mid}: players (chest_coop; the build warns while the map is a draft, then requires it)")
-        if item.get("seal"):
-            todo.append(f"{mid}: tag {SEAL_LIST} (Xuanyu Hand chest)")
-        if item.get("hook_or_seal"):
-            todo.append(f"{mid}: tag grappling_hook, {SEAL_LIST} (its entry mixes Grappling Hook and "
-                        "Xuanyu Hand chests)")
+        if item.get("seal_missing"):
+            todo.append(f"{mid}: nothing, if the chest has no seal in-game (its entry is of Xuanyu Hand chests, but "
+                        "the game gives it no seal)")
+        if item.get("hook_unconfirmed"):
+            todo.append(f"{mid}: tag grappling_hook, once checked in-game (its entry mixes Grappling Hook and "
+                        "Xuanyu Hand chests, and this one has no seal)")
         if kind == "seed":
             todo.append(f"{mid}: seed, the number the game shows on pickup (not in the tables)")
         if item["extra"].get("subtype") == "combat":
@@ -636,11 +645,9 @@ def compare(region, map_id, src_dir, maps):
                 problems.append(f"{m['id']}: the game says '{tag}', the CSV does not")
             for tag in sorted((have - item["tags"]) & FULL_TAGS):
                 problems.append(f"{m['id']}: '{tag}' in the CSV, the game does not say so")
-            if item.get("seal") and not have & SEALS:
-                problems.append(f"{m['id']}: a Xuanyu Hand chest without {SEAL_LIST}")
-            if item.get("hook_or_seal") and len(have & (SEALS | {"grappling_hook"})) != 1:
-                problems.append(f"{m['id']}: its entry mixes Grappling Hook and Xuanyu Hand chests; the CSV must "
-                                f"give it one of grappling_hook, {SEAL_LIST}")
+            if item.get("hook_unconfirmed") and "grappling_hook" not in have:
+                problems.append(f"{m['id']}: its entry mixes Grappling Hook and Xuanyu Hand chests, and this one has "
+                                "no seal; the CSV must give it grappling_hook")
     section("Marker differences", problems)
 
     problems = []
@@ -722,8 +729,8 @@ def compare(region, map_id, src_dir, maps):
                         + "; from the game " + ", ".join(f"{k}={v:.4f}" for k, v in official.items()))
     section(f"Region (exploration value cap in the game: {region.value_cap})", problems)
     section("Not exported or not checkable from the game data", [f"{why}: {what}" for why, what in region.skipped])
-    say("\nNot in the game tables, so not compared: tags other than guarded, killing_intent, purple_demon_eye and"
-        " hidden; players; pillar_x/pillar_y; marker notes and howtos; links; portals and their destination.")
+    say("\nNot in the game tables, so not compared: tags other than guarded, killing_intent, purple_demon_eye,"
+        " hidden and the seals; players; pillar_x/pillar_y; marker notes and howtos; links; portals and their destination.")
     return "\n".join(out)
 
 

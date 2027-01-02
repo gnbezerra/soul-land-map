@@ -202,6 +202,7 @@ What comes from the tables:
 | `entry_index` | the order of the `[Location N]` links |
 | the decryption chest kinds and the contract elements | the entry's English name ("Cooperative Chest" anywhere in it, "Pillar of Empty Path", "High-Level Chest" anywhere in it, the Coffers' elements), else `box_npc` (`BoxType` 8, a chest guarded by a boss, is a `chest_boss`). `BoxType` alone does not tell co-op from challenge chests: Nuoding's mix 5, 9 and 12 |
 | the tags `guarded`, `killing_intent`, `hidden`, `grappling_hook` and `purple_demon_eye` | `box_npc` (`BoxType` 8 is `guarded`, or `killing_intent` when the entry's Chinese description names 杀意), the NPC's `Script` (`ShowNpc` is `hidden`) and the entry's Chinese description: 遮蔽 is `hidden`, 钩爪 `grappling_hook`, 紫极魔瞳 `purple_demon_eye`. The invisible (隐形) Tang Sect chests are `purple_demon_eye` only, although the game's English calls them "hidden" too |
+| the tags `poison_seal`, `fire_seal` and `frost_seal` | `xuanyuhand_npc`: a chest with a seal has a row there, and `EffectId` tells which (90223 poison, 90226 fire, 90228 frost). It matched all 45 seals tagged in-game (2027-01-01). A seal with another `EffectId` is listed as left out |
 | Divine Trial names, subtypes, stars and recommended CP | `discover_controller*` |
 | the `level` of combat stages | each layer's `Condition` in `discover_controller_level`, a `player_condition` row (`Type` 1, `Param` `1,<level>`); it matched all 80 levels collected in-game in Nuoding and Suotuo (2026-11-22) |
 | teleport, viewpoint and book names | `box_npc`, `nofight_npc` |
@@ -220,9 +221,9 @@ Objects the game counts but lists in no entry get an entry of the site's own, `u
 Not in the tables, so still collected in-game:
 
 - the `players` of co-op chests;
-- the poison, fire or frost seal on Xuanyu Hand chests, and the location-specific tags;
-- which chests of an entry that names both the Grappling Hook and the Xuanyu Hand need which (Xing Dou Great
-  Forest's Tang Sect Chest Three): `export` asks for each chest's tag and `compare` checks that it has one.
+- the location-specific tags;
+- whether a chest with no seal needs the Grappling Hook, in an entry that names both the hook and the Xuanyu
+  Hand (Xing Dou Great Forest's Tang Sect Chest Three): `export` asks for it and `compare` checks the tag.
   Ask the owner to check in-game. The grappling-hook points (`scene_static_hoolclaw`) do not tell it: the
   hook takes the player up to an area, such as a roof that may be a hundred units wide, so the chest can be
   far from the point (in Nuoding and Suotuo some are over 30 units away), and other chests sit right next to
@@ -258,7 +259,7 @@ height notes, added in-game by the owner.
 | Nuoding City Area | checked against them on 2026-11-16, after every point was collected in-game; the recommended CP, the stars of layers 4 and 7, two books, the official texts and the 150 respawned chests (SPEC §4.5) came from there | every point; the 31 respawned chests at new places, and a sample of the others (2026-11-21) | no differences |
 | Suotuo City Area | exported on 2026-11-16 | co-op players, combat levels, seals, the encounters with no NPC, the pillar, the portals; positions sampled | no differences |
 | Xing Dou Great Forest | exported on 2026-11-22, combat levels included | the tags of Tang Sect Chests Two and Three, the portals | no differences |
-| Tian Dou City Area | exported on 2026-11-22 | co-op players, challenge pillars, seals, the 10 encounters with no position in the tables, the portals | three differences, all errors of the game (`docs/GAME-NOTES.md` "Exploration counts") |
+| Tian Dou City Area | exported on 2026-11-22 | co-op players, challenge pillars, seals, the 10 encounters with no position in the tables, the portals | two differences (on 2027-01-01), both errors of the game (`docs/GAME-NOTES.md` "Exploration counts") |
 | Sunset Forest | exported on 2026-11-23 | co-op players, challenge pillars, seals, the portal | no differences |
 | Mixed Area of Xing Dou Forest | exported on 2026-12-06 | on 2026-12-08: co-op players, challenge pillars, seals, seed numbers, the 8 mechanisms, the portals, and the encounter "The Blue Silver Emperor's Gift" at its chest | no differences |
 | City of Slaughter | exported on 2026-12-14 | on 2026-12-17: co-op players, seals, the 4 encounters with no position in the tables, the portals | no differences (on 2026-12-19) |

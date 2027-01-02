@@ -132,6 +132,9 @@ TABLES = {
         {"Id": 4, "ActivityExploreId": "nd_Newactivitybox_rare_A_01", "SceneId": SCENE, "ExploreValue": 1},
         {"Id": 5, "ActivityExploreId": "nd_Newactivitybox_good_B_02", "SceneId": 5, "ExploreValue": 1},
     ]),
+    "xuanyuhand_npc": (cols("Id:string Level EffectId EffectDisapperId"), [
+        {"Id": "box_elsewhere", "Level": 1, "EffectId": 90223, "EffectDisapperId": 90225},
+    ]),
     "magic_pupil_npc": (cols("Id:string Level Type Guide"), [
         {"Id": "nd_Newactivitybox_normal_A_01", "Level": 1, "Type": 2, "Guide": 1},
         {"Id": "nd_Newactivitybox_normal_A_02", "Level": 1, "Type": 2, "Guide": 1},
@@ -530,24 +533,23 @@ class CommandLine(unittest.TestCase):
 
     def test_tags_from_the_chinese_descriptions(self):
         # 遮蔽 is hidden; 隐形 (invisible, "hidden" in the game's English) is purple_demon_eye only; an entry that
-        # names both the Grappling Hook and the Xuanyu Hand leaves each chest's tag to the owner.
+        # names both the Grappling Hook and the Xuanyu Hand leaves a chest with no seal to the owner.
         zh = {**ZH, "D101": "找到所有散落的遮蔽宝箱。", "D103": "使用紫极魔瞳，找到地图内所有散落的隐形唐门宝箱。",
               "D102": "使用钩爪和玄玉手，找到地图内剩余的其他唐门宝箱。"}
         game = Path(self.tmp.name) / "game4"
         make_game(game, zh=zh)
         self.game = game
         region = game_data.Region(GameFiles(game), SCENE)
-        tags = {i["source"]: (i["tags"], bool(i.get("seal")), bool(i.get("hook_or_seal"))) for i in region.items}
-        self.assertEqual(tags["box_a"], ({"hidden"}, False, False))
-        self.assertEqual(tags["box_tang"], ({"purple_demon_eye"}, False, False))
-        self.assertEqual(tags["box_g"], ({"guarded"}, False, True))
+        tags = {i["source"]: (i["tags"], bool(i.get("hook_unconfirmed"))) for i in region.items}
+        self.assertEqual(tags["box_a"], ({"hidden"}, False))
+        self.assertEqual(tags["box_tang"], ({"purple_demon_eye"}, False))
+        self.assertEqual(tags["box_g"], ({"guarded"}, True))
         code, out = self.run_tool("export")
         self.assertEqual(code, 0, out)
         entries = {e["id"]: e["tags"] for e in read_rows(self.src / "entries.csv")}
         self.assertEqual((entries["lake-1"], entries["tang-sect-1"], entries["guardian"]),
                          ("hidden", "purple_demon_eye", "guarded"))
-        self.assertIn("to fill in: testmap-0001: tag grappling_hook, poison_seal, fire_seal or frost_seal (its entry "
-                      "mixes", out)
+        self.assertIn("to fill in: testmap-0001: tag grappling_hook, once checked in-game (its entry mixes", out)
         mixed = "testmap-0001: its entry mixes Grappling Hook and Xuanyu Hand chests"
         self.assertIn(mixed, self.run_tool("compare")[1])
         markers = read_rows(self.src / "markers.csv")
@@ -564,6 +566,47 @@ class CommandLine(unittest.TestCase):
         game_data.write_csv(self.src / "markers.csv", game_data.MARKER_HEADER, markers)
         self.assertNotIn(mixed, self.run_tool("compare")[1])
         self.assertNotIn("the game says 'hidden'", out)
+
+    def test_seals_from_the_xuanyu_hand_table(self):
+        def chests(effects, d101="使用玄玉手，找到地图内所有散落的元素唐门宝箱。"):
+            seal_cols, _ = TABLES["xuanyuhand_npc"]
+            game = Path(self.tmp.name) / f"seals{len(list(Path(self.tmp.name).iterdir()))}"
+            make_game(game, {**TABLES, "xuanyuhand_npc": (seal_cols, [
+                {"Id": k, "Level": 1, "EffectId": v, "EffectDisapperId": 1} for k, v in effects.items()])},
+                zh={**ZH, "D101": d101})
+            self.game = game
+            region = game_data.Region(GameFiles(game), SCENE)
+            return {i["source"]: i for i in region.items if i["type"] == "chest_normal"}
+
+        found = chests({"box_a": 90223, "box_b": 90226, "box_tang": 90228})
+        self.assertEqual([found[k]["tags"] & game_data.FULL_TAGS for k in ("box_a", "box_b", "box_tang")],
+                         [{"poison_seal"}, {"fire_seal"}, {"frost_seal"}])
+        code, out = self.run_tool("export")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("seal", out)  # nothing left to fill in
+        markers = read_rows(self.src / "markers.csv")
+        lake = [m for m in markers if m["entry"] == "lake-1"]
+        self.assertEqual([m["tags"] for m in lake], ["poison_seal", "fire_seal"])
+        self.assertIn("Marker differences: 0", self.run_tool("compare")[1])
+        # A wrong seal is reported both ways, and so is a missing one.
+        lake[0]["tags"], lake[1]["tags"] = "frost_seal", ""
+        game_data.write_csv(self.src / "markers.csv", game_data.MARKER_HEADER, markers)
+        out = self.run_tool("compare")[1]
+        self.assertIn(f"{lake[0]['id']}: the game says 'poison_seal', the CSV does not", out)
+        self.assertIn(f"{lake[0]['id']}: 'frost_seal' in the CSV, the game does not say so", out)
+        self.assertIn(f"{lake[1]['id']}: the game says 'fire_seal', the CSV does not", out)
+        # A chest of a Xuanyu Hand entry with no seal in the game (Tian Dou has one), and a seal not seen yet.
+        found = chests({"box_a": 12345})
+        self.assertFalse(found["box_a"]["tags"] & game_data.FULL_TAGS)
+        shutil.rmtree(self.src)
+        out = self.run_tool("export")[1]
+        self.assertIn("left out, Xuanyu Hand seal of a kind the site has no tag for: box_a (EffectId 12345)", out)
+        self.assertIn(f"to fill in: {lake[1]['id']}: nothing, if the chest has no seal in-game", out)
+        self.assertNotIn(f"to fill in: {lake[0]['id']}", out)
+        # An entry that mixes both skills: a sealed chest needs no question, the other one does.
+        found = chests({"box_a": 90226}, "使用钩爪和玄玉手，找到地图内剩余的其他唐门宝箱。")
+        self.assertEqual([(found[k]["tags"], found[k]["hook_unconfirmed"]) for k in ("box_a", "box_b")],
+                         [({"fire_seal"}, False), (set(), True)])
 
     def test_export_never_overwrites_a_map_with_markers(self):
         self.src.mkdir(parents=True)
