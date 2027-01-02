@@ -118,11 +118,26 @@ The counters of the game's exploration UI, per region and category (SPEC §4.2):
   one more to open it. In Nuoding's Cooperative Chests One and Two (tutorials) the pad is so close that the
   player on it reaches the chest.
 - A pad stays active for a while after the player leaves it, so fewer players can manage by running and dashing
-  between the pads and the chest (owner, in-game). The first number of `operation_npc.UnactivateCondParams`
-  seems to set that time: 0 in Nuoding and Sunset Forest, 40 in the Suotuo chest at (402, 128), and 3 in all
-  the others. Its unit is not settled: the owner puts the Suotuo pads at 20 seconds, not 40 (2027-01-02).
+  between the pads and the chest (owner, in-game). The first number of `operation_npc.UnactivateCondParams` is
+  that time in seconds: 0 in Nuoding and Sunset Forest, 40 in the Suotuo chest at (402, 128), and 3 in all the
+  others. Measured on the owner's video of Tian Dou's (193, 589), a 3 (2027-01-02, two runs): the glow starts
+  to fade about half a second after the player leaves and is cut off 3 seconds later, and the chest's seal is
+  back 4 to 4.3 seconds after the player left.
+- The glow does not tell how long the Suotuo pads last. In the owner's video of one (2027-01-02) it has shrunk
+  to nothing about 27 seconds after the player leaves, which fits the same effect at a quarter of its speed
+  (`SpecialUnactivateEffect` `90191,0.25`, only on these pads). By the table the pad still counts until 40
+  seconds; that was not seen in-game, since the chest's seal only reacts to its three pads together.
 - The Suotuo pads last that long because they are far apart in a field of tall wheat, hard to see unless the
   camera looks down from above (owner, in-game).
+
+- Nuoding's Cooperative Chest Four has no pads and no seal: one player walks up the cliff and opens it (owner,
+  in-game, 2027-01-02).
+- **Pads that raise platforms:** two of Nuoding's challenge chests use pads in another way. While a player stands
+  on one, platforms appear for the others, and they vanish at once when the player leaves; a second pad at the
+  top lets the one left behind come up. They are Pillar of Empty Path I, with pads at (282, 263) and (248, 213),
+  and Pillar of Empty Path V, with pads at (351, 399) and (333, 401). Both can be done alone by jumping up the
+  rock wall; V can also be reached by jumping down from the Flower Sea, which skips its pillar too (owner,
+  in-game, 2027-01-02).
 
 ## Chests outside the counters
 
