@@ -271,7 +271,7 @@
   {"id": "nuoding-0270", "type": "chest_challenge", "entry": "pillar-empty-path-2", "x": 629, "y": 508, "pillar": {"x": 557, "y": 505}},
   {"id": "nuoding-0271", "type": "chest_challenge", "entry": "pillar-empty-path-3", "x": 844, "y": 749, "pillar": {"x": 848, "y": 721}},
   {"id": "nuoding-0272", "type": "chest_challenge", "entry": "pillar-empty-path-4", "x": 678, "y": 481, "pillar": {"x": 616, "y": 458}},
-  {"id": "nuoding-0273", "type": "chest_challenge", "entry": "pillar-empty-path-5", "x": 361, "y": 434, "pillar": {"x": 360, "y": 390}},
+  {"id": "nuoding-0273", "type": "chest_challenge", "entry": "pillar-empty-path-5", "x": 361, "y": 434, "players": 2, "pillar": {"x": 360, "y": 390}},
   {"id": "nuoding-0274", "type": "chest_challenge", "entry": "pillar-empty-path-6", "x": 459, "y": 409, "pillar": {"x": 433, "y": 393}},
   {"id": "nuoding-0275", "type": "chest_contract", "entry": "dragonwood-coffer-1", "x": 476, "y": 447, "contract": "wood"},
   {"id": "nuoding-0276", "type": "chest_contract", "entry": "dragonwood-coffer-2", "x": 359, "y": 887, "contract": "wood"},
