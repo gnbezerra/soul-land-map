@@ -59,7 +59,9 @@ TRIGGER_NAMES = {"4": "item", "8": "task", "20": "mount", "22": "other"}
 # game's 遮蔽 (inside a box or under a rock, SPEC 4.4). The invisible (隐形) Tang Sect chests are not hidden,
 # although the game's English calls them "hidden" too: they need the Purple Demon Eye (紫极魔瞳), so they are
 # purple_demon_eye only.
-DESC_TAGS = {"钩爪": "grappling_hook", "紫极魔瞳": "purple_demon_eye", "遮蔽": "hidden"}
+LAMP_HINT = "蜥骸之火"  # the skill Lizard Skeleton Fire, which lights the fog lamps
+DESC_TAGS = {"钩爪": "grappling_hook", "紫极魔瞳": "purple_demon_eye", "遮蔽": "hidden",
+             LAMP_HINT: "lizard_skeleton_fire"}
 # Xuanyu Hand chests carry a poison (Lv. 1), fire or frost (Lv. 2) seal, told by xuanyuhand_npc.EffectId, the
 # seal's visual effect. It matched all 45 seals the owner had tagged in-game (2027-01-01).
 SEAL_EFFECTS = {90223: "poison_seal", 90226: "fire_seal", 90228: "frost_seal"}
@@ -70,7 +72,7 @@ HOOK_HINT = "钩爪"
 # gauge says 杀气).
 KILLING_INTENT_HINT = "杀意"
 # Tags the game data can tell (guarded: box_npc.BoxType 8; killing_intent: BoxType 8 in a 杀意 entry; hidden:
-# also a ShowNpc chest; the seals: xuanyuhand_npc). Others, like a grappling hook needed by one chest of an entry, are about where the
+# also a ShowNpc chest no fog lamp reveals; the seals: xuanyuhand_npc). Others, like a grappling hook needed by one chest of an entry, are about where the
 # chest is.
 DERIVED_TAGS = {"guarded", "killing_intent", "hidden", *DESC_TAGS.values(), *SEAL_EFFECTS.values()}
 # Tags the game data tells in full, so a CSV that has one the game does not is wrong too.
@@ -220,7 +222,9 @@ class Region:
             if kind == "chest_normal":
                 if boxes.get(npc_id, {}).get("BoxType") == 8:
                     item["tags"].add("killing_intent" if KILLING_INTENT_HINT in entry["desc"]["zh"] else "guarded")
-                if npc["Script"] == "ShowNpc":
+                # A ShowNpc chest is not there until something reveals it: a blow to what hides it, or, for the
+                # Mixed Area's Mist Chests, lighting the fog lamp beside it (lizard_skeleton_fire, not hidden).
+                if npc["Script"] == "ShowNpc" and LAMP_HINT not in entry["desc"]["zh"]:
                     item["tags"].add("hidden")
                 if npc_id in seals:
                     if seals[npc_id] in SEAL_EFFECTS:
@@ -730,7 +734,7 @@ def compare(region, map_id, src_dir, maps):
     section(f"Region (exploration value cap in the game: {region.value_cap})", problems)
     section("Not exported or not checkable from the game data", [f"{why}: {what}" for why, what in region.skipped])
     say("\nNot in the game tables, so not compared: tags other than guarded, killing_intent, purple_demon_eye,"
-        " hidden and the seals; players; pillar_x/pillar_y; marker notes and howtos; links; portals and their destination.")
+        " lizard_skeleton_fire, hidden and the seals; players; pillar_x/pillar_y; marker notes and howtos; links; portals and their destination.")
     return "\n".join(out)
 
 

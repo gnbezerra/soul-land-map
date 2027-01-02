@@ -567,6 +567,18 @@ class CommandLine(unittest.TestCase):
         self.assertNotIn(mixed, self.run_tool("compare")[1])
         self.assertNotIn("the game says 'hidden'", out)
 
+    def test_a_chest_revealed_by_a_fog_lamp_is_not_hidden(self):
+        # The Mixed Area's Mist Chests are ShowNpc, like the hidden ones, but Lizard Skeleton Fire reveals them.
+        npc_cols, npcs = TABLES["scene_static_npc"]
+        npcs = [{**n, "Script": "ShowNpc"} if n["NpcID"] in ("box_a", "box_g") else n for n in npcs]
+        game = Path(self.tmp.name) / "lamps"
+        make_game(game, {**TABLES, "scene_static_npc": (npc_cols, npcs)},
+                  zh={**ZH, "D101": "使用蜥骸之火点亮雾灯，找到地图内所有的初级迷雾宝箱。"})
+        region = game_data.Region(GameFiles(game), SCENE)
+        tags = {i["source"]: i["tags"] for i in region.items}
+        self.assertEqual(tags["box_a"], {"lizard_skeleton_fire"})
+        self.assertEqual(tags["box_g"], {"guarded", "hidden"})
+
     def test_seals_from_the_xuanyu_hand_table(self):
         def chests(effects, d101="使用玄玉手，找到地图内所有散落的元素唐门宝箱。"):
             seal_cols, _ = TABLES["xuanyuhand_npc"]

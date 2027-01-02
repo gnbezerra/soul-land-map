@@ -188,7 +188,7 @@ a player cannot do yet:
 | `purple_demon_eye` | only visible with the Purple Demon Eye: the game's invisible (隐形) and transformed (变形) Tang Sect chests, although the game's English calls the invisible ones "hidden" too |
 | `guarded` | guarded by a few weak monsters |
 | `killing_intent` | City of Slaughter: a chest sealed until the player touches a stone statue nearby with at least 30 Killing Intent, the region's own mechanic (`docs/GAME-NOTES.md` "Regions") |
-| `hidden` | the game's 遮蔽: inside a box, a bush or under a rock, reached by striking it. The Purple Demon Eye only highlights it, so it is not tagged `purple_demon_eye`. |
+| `hidden` | the game's 遮蔽: inside a box, a bush or under a rock, reached by striking it. The Purple Demon Eye only highlights it, so it is not tagged `purple_demon_eye`. The Mixed Area's Mist Chests, which appear once the fog lamp beside them is lit, are `lizard_skeleton_fire`, not `hidden`. |
 | `ghostly_trace` | needs the Tang Sect skill Ghostly Trace |
 | `poison_seal`, `fire_seal`, `frost_seal` | from Suotuo on: a chest in green gas, on fire, or in an icy mist with snowflakes (frost, first seen in the Mixed Area), opened only with the Tang Sect skill Xuanyu Hand (level 1 for poison, 2 for fire and frost). The tag is the seal the player sees; its hint names the skill level. |
 | `wind_chime_feather`, `lizard_skeleton_fire` | from the Mixed Area on: needs the skill Wind Chime Feather (to jump high on its mushrooms and reach high places) or Lizard Skeleton Fire (to light its fog lamps). The tags use the skills' own names (`docs/GAME-NOTES.md` "The game's texts"). |
