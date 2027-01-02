@@ -292,7 +292,7 @@
   {"id": "tian-dou-0291", "type": "crystal", "entry": "tian-dou-city-crystal", "entryIndex": 9, "x": 587, "y": 535},
   {"id": "tian-dou-0292", "type": "crystal", "entry": "tian-dou-city-crystal", "entryIndex": 10, "x": 687, "y": 615},
   {"id": "tian-dou-0293", "type": "crystal", "entry": "tian-dou-city-crystal", "entryIndex": 11, "x": 766, "y": 473},
-  {"id": "tian-dou-0294", "type": "encounter", "entry": "love-in-flight", "x": 516, "y": 482},
+  {"id": "tian-dou-0294", "type": "encounter", "entry": "love-in-flight", "x": 516, "y": 482, "tags": ["double_jump"]},
   {"id": "tian-dou-0295", "type": "encounter", "entry": "soldiers-martial-arts-day-1", "x": 440, "y": 369},
   {"id": "tian-dou-0296", "type": "encounter", "entry": "soldiers-martial-arts-day-2", "x": 440, "y": 369},
   {"id": "tian-dou-0297", "type": "encounter", "entry": "soldiers-martial-arts-day-3", "x": 440, "y": 369},
