@@ -135,6 +135,10 @@ TABLES = {
     "xuanyuhand_npc": (cols("Id:string Level EffectId EffectDisapperId"), [
         {"Id": "box_elsewhere", "Level": 1, "EffectId": 90223, "EffectDisapperId": 90225},
     ]),
+    "operationunlock_box_npc": (cols("Id:string SearchArea:float"), [{"Id": "box_elsewhere", "SearchArea": 40.0}]),
+    "operation_npc": (cols("Id:string Type ActivateCondParams:string"), []),
+    "interactive_npc": (cols("Id NpcId:string TriggerRadius:float"), [
+        {"Id": 1, "NpcId": "box_coop", "TriggerRadius": 2.0}]),
     "magic_pupil_npc": (cols("Id:string Level Type Guide"), [
         {"Id": "nd_Newactivitybox_normal_A_01", "Level": 1, "Type": 2, "Guide": 1},
         {"Id": "nd_Newactivitybox_normal_A_02", "Level": 1, "Type": 2, "Guide": 1},
@@ -566,6 +570,40 @@ class CommandLine(unittest.TestCase):
         game_data.write_csv(self.src / "markers.csv", game_data.MARKER_HEADER, markers)
         self.assertNotIn(mixed, self.run_tool("compare")[1])
         self.assertNotIn("the game says 'hidden'", out)
+
+    def test_players_from_the_pads_around_a_coop_chest(self):
+        def players(distances, area=40.0):
+            npc_cols, npcs = TABLES["scene_static_npc"]
+            pads = [npc(f"pad_{n}", 500 + d, 500, "RandomNpc") for n, d in enumerate(distances)]
+            # None of these counts: a mechanism that is no pad, a pad for stones, and a pad of another region.
+            others = [npc("pillar", 501, 500, "RandomNpc"), npc("stone_pad", 501, 500, "RandomNpc"),
+                      npc("far_pad", 501, 500, "RandomNpc", scene=5)]
+            op_cols, _ = TABLES["operation_npc"]
+            ops = [{"Id": f"pad_{n}", "Type": 1, "ActivateCondParams": "1:player"} for n in range(len(distances))]
+            ops += [{"Id": "pillar", "Type": 0}, {"Id": "stone_pad", "Type": 1, "ActivateCondParams": "2:stone_1"},
+                    {"Id": "far_pad", "Type": 1, "ActivateCondParams": "1:player"}]
+            area_cols, _ = TABLES["operationunlock_box_npc"]
+            self.game = Path(self.tmp.name) / f"pads{len(list(Path(self.tmp.name).iterdir()))}"
+            # A pad may have several identical rows (City of Slaughter's do): it still counts once.
+            make_game(self.game, {**TABLES, "scene_static_npc": (npc_cols, npcs + pads + pads + others),
+                                  "operation_npc": (op_cols, ops),
+                                  "operationunlock_box_npc": (area_cols, [{"Id": "box_coop", "SearchArea": area}])})
+            region = game_data.Region(GameFiles(self.game), SCENE)
+            return next(i for i in region.items if i["source"] == "box_coop")["extra"]["players"]
+
+        self.assertIsNone(players([]))
+        self.assertEqual(players([1.5]), "1")           # the chest is within reach from the pad
+        self.assertEqual(players([14.0, 20.0], 15.0), "2")  # the second pad is out of the search area
+        self.assertEqual(players([5.0, 10.0, 31.0]), "4")
+        code, out = self.run_tool("export")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn(": players", out)
+        markers = read_rows(self.src / "markers.csv")
+        [coop] = [m for m in markers if m["type"] == "chest_coop"]
+        self.assertEqual(coop["players"], "4")
+        coop["players"] = "3"
+        game_data.write_csv(self.src / "markers.csv", game_data.MARKER_HEADER, markers)
+        self.assertIn(f"{coop['id']}: players '3' in the CSV, '4' in the game", self.run_tool("compare")[1])
 
     def test_a_chest_revealed_by_a_fog_lamp_is_not_hidden(self):
         # The Mixed Area's Mist Chests are ShowNpc, like the hidden ones, but Lizard Skeleton Fire reveals them.

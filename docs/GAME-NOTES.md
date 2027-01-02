@@ -112,6 +112,18 @@ The counters of the game's exploration UI, per region and category (SPEC §4.2):
     `BoxType` 8, the type of chests guarded by monsters, but no monster guards them, so their tag is
     `killing_intent`, not `guarded`.
 
+## Cooperative chests
+
+- Pads on the floor near the chest unlock it while a player stands on each, so it takes one player per pad and
+  one more to open it. In Nuoding's Cooperative Chests One and Two (tutorials) the pad is so close that the
+  player on it reaches the chest.
+- A pad stays active for a while after the player leaves it, so fewer players can manage by running and dashing
+  between the pads and the chest (owner, in-game). The first number of `operation_npc.UnactivateCondParams`
+  seems to set that time: 0 in Nuoding and Sunset Forest, 40 in the Suotuo chest at (402, 128), and 3 in all
+  the others. Its unit is not settled: the owner puts the Suotuo pads at 20 seconds, not 40 (2027-01-02).
+- The Suotuo pads last that long because they are far apart in a field of tall wheat, hard to see unless the
+  camera looks down from above (owner, in-game).
+
 ## Chests outside the counters
 
 Some chests (`TreasureBox` NPCs in `scene_static_npc`) are not in `scene_explore`, so no exploration counter,

@@ -20,6 +20,9 @@ Where things come from (tables in the game's config folder, read by game_tables.
     box_npc, nofight_npc   chest kind (guarded or Killing Intent, Purple Demon Eye); names of teleports and viewpoints
     activity_explore_value the chests that appear once all the normal chests are open (Nuoding only), in
                            groups such as nd_Newactivitybox_good_B_07; no counter in the game lists them
+    operationunlock_box_npc  chests that pads on the floor unlock (co-op), and how far to look for their pads
+    operation_npc          the pads (Type 1) among other mechanisms, and what activates them
+    interactive_npc        how close a player must be to open a chest (TriggerRadius)
     magic_pupil_npc        objects that need the Purple Demon Eye (Type 2)
     xuanyuhand_npc         chests that need the Xuanyu Hand: skill level, and the effect of their seal
     discover_controller*   Divine Trials: puzzle or combat, trigger NPC, name, stars and CP per layer
@@ -32,6 +35,7 @@ Where things come from (tables in the game's config folder, read by game_tables.
 import argparse
 import csv
 import json
+import math
 import re
 import sys
 from collections import Counter, defaultdict
@@ -219,6 +223,8 @@ class Region:
             item = self._item(kind, npc_id, game_xy(npc["BornPos"]), note=note_id, index=index[note_id],
                               height=npc["BornPos"][1])
             item["extra"].update(extra)
+            if kind == "chest_coop":
+                item["extra"]["players"] = self._coop_players(npc_id, npc["BornPos"])
             if kind == "chest_normal":
                 if boxes.get(npc_id, {}).get("BoxType") == 8:
                     item["tags"].add("killing_intent" if KILLING_INTENT_HINT in entry["desc"]["zh"] else "guarded")
@@ -270,6 +276,22 @@ class Region:
                                      f"{cid}: {layers} in scene_explore, {len(stages)} in discover_controller_level"))
             if not npc:
                 self.skipped.append(("no position for the trial's trigger NPC", f"{cid} ({c.get('TriggerNpc')})"))
+
+    def _coop_players(self, npc_id, pos):
+        """Players a co-op chest needs, as text: one on each of its pads, and one more to open it, unless a pad
+        is so close that whoever stands on it reaches the chest (Nuoding's tutorials). None when the chest has
+        no pads in the tables. Matched the players collected in-game for all 14 with pads (2027-01-02)."""
+        area = next((r["SearchArea"] for r in self.game.rows("operationunlock_box_npc") if r["Id"] == npc_id), None)
+        if area is None:
+            return None
+        reach = next((r["TriggerRadius"] for r in self.game.rows("interactive_npc") if r["NpcId"] == npc_id), 0)
+        pads = {r["Id"] for r in self.game.rows("operation_npc")
+                if r["Type"] == 1 and "player" in r["ActivateCondParams"]}
+        distances = [math.dist(pos, n["BornPos"]) for i, n in self.npc.items() if i in pads]
+        distances = [d for d in distances if d <= area]
+        if not distances:
+            return None
+        return str(len(distances) + (min(distances) > reach))
 
     def _name_unnamed_entries(self):
         """A listed entry with no NoteName shows its one object's own name in the game's list (Xing Dou Great
@@ -507,8 +529,9 @@ def export(region, map_id, out_dir):
     for n, item in enumerate(exported, 1):
         mid = f"{map_id}-{n:04d}"
         kind = item["type"]
-        if kind == "chest_coop":
-            todo.append(f"{mid}: players (chest_coop; the build warns while the map is a draft, then requires it)")
+        if kind == "chest_coop" and not item["extra"].get("players"):
+            todo.append(f"{mid}: players (the tables have no pads for this chest, so check in-game that it is a "
+                        "chest_coop too; the build warns while the map is a draft, then requires it)")
         if item.get("seal_missing"):
             todo.append(f"{mid}: nothing, if the chest has no seal in-game (its entry is of Xuanyu Hand chests, but "
                         "the game gives it no seal)")
@@ -734,7 +757,7 @@ def compare(region, map_id, src_dir, maps):
     section(f"Region (exploration value cap in the game: {region.value_cap})", problems)
     section("Not exported or not checkable from the game data", [f"{why}: {what}" for why, what in region.skipped])
     say("\nNot in the game tables, so not compared: tags other than guarded, killing_intent, purple_demon_eye,"
-        " lizard_skeleton_fire, hidden and the seals; players; pillar_x/pillar_y; marker notes and howtos; links; portals and their destination.")
+        " lizard_skeleton_fire, hidden and the seals; players of chests with no pads in the tables; pillar_x/pillar_y; marker notes and howtos; links; portals and their destination.")
     return "\n".join(out)
 
 

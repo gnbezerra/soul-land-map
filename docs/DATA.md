@@ -203,6 +203,7 @@ What comes from the tables:
 | the decryption chest kinds and the contract elements | the entry's English name ("Cooperative Chest" anywhere in it, "Pillar of Empty Path", "High-Level Chest" anywhere in it, the Coffers' elements), else `box_npc` (`BoxType` 8, a chest guarded by a boss, is a `chest_boss`). `BoxType` alone does not tell co-op from challenge chests: Nuoding's mix 5, 9 and 12 |
 | the tags `guarded`, `killing_intent`, `hidden`, `grappling_hook`, `purple_demon_eye` and `lizard_skeleton_fire` | `box_npc` (`BoxType` 8 is `guarded`, or `killing_intent` when the entry's Chinese description names 杀意), the NPC's `Script` (`ShowNpc`, a chest not there until something reveals it, is `hidden`, unless a fog lamp does) and the entry's Chinese description: 遮蔽 is `hidden`, 钩爪 `grappling_hook`, 紫极魔瞳 `purple_demon_eye`, 蜥骸之火 `lizard_skeleton_fire`. The invisible (隐形) Tang Sect chests are `purple_demon_eye` only, although the game's English calls them "hidden" too |
 | the tags `poison_seal`, `fire_seal` and `frost_seal` | `xuanyuhand_npc`: a chest with a seal has a row there, and `EffectId` tells which (90223 poison, 90226 fire, 90228 frost). It matched all 45 seals tagged in-game (2027-01-01). A seal with another `EffectId` is listed as left out |
+| the `players` of co-op chests | the pads around the chest: `operationunlock_box_npc` gives the `SearchArea` to look in, and each `operation_npc` of `Type` 1 that a player activates is a pad. One player per pad plus one to open the chest, or none extra when a pad is within the chest's `TriggerRadius` (`interactive_npc`), as in Nuoding's tutorials. It matched the `players` collected in-game for all 14 co-op chests with pads (2027-01-02) |
 | Divine Trial names, subtypes, stars and recommended CP | `discover_controller*` |
 | the `level` of combat stages | each layer's `Condition` in `discover_controller_level`, a `player_condition` row (`Type` 1, `Param` `1,<level>`); it matched all 80 levels collected in-game in Nuoding and Suotuo (2026-11-22) |
 | teleport, viewpoint and book names | `box_npc`, `nofight_npc` |
@@ -220,7 +221,9 @@ Objects the game counts but lists in no entry get an entry of the site's own, `u
 
 Not in the tables, so still collected in-game:
 
-- the `players` of co-op chests;
+- the `players` of the co-op chests with no pads in the tables (Nuoding's Cooperative Chest Four), and of
+  challenge chests. No pads may also mean that a "Cooperative Chest" is a challenge chest, as two of Tian
+  Dou's are: `export` asks;
 - the location-specific tags;
 - whether a chest with no seal needs the Grappling Hook, in an entry that names both the hook and the Xuanyu
   Hand (Xing Dou Great Forest's Tang Sect Chest Three): `export` asks for it and `compare` checks the tag.
@@ -341,12 +344,11 @@ The steps, in order (each one is described above or under "Assets"):
    a screenshot of the game's exploration panel. The tables do not always say what the game shows: the
    milestones were once read from a column that gave 150 to 1500 for a cap of 565 (Xing Dou Great Forest).
 7. **Build** (`build_data.py <id>`) right after the export, and read the warnings. On a draft map the build
-   accepts co-op chests without `players` (one warning each), so the map works on the local site before any
-   in-game work. CI checks every map in `maps.json` on its own.
+   accepts co-op chests without `players` (one warning each, for those `export` could not tell), so the map
+   works on the local site before any in-game work. CI checks every map in `maps.json` on its own.
 8. **Check the calibration** with a few points the owner measures ("Calibration"). The owner reads them on
    the built map on the local site, so ask for them before the rest of the in-game data, not with it.
-9. **Complete the data in-game** ("Game data" lists what the tables lack), the co-op players among it, and
-   build again.
+9. **Complete the data in-game** ("Game data" lists what the tables lack), and build again.
 10. **Record it** in the docs, with the draft. Every region touches these:
     - `docs/GAME-NOTES.md` "Exploration counts": a row of the counters table, and a bullet with the
       exploration value cap, where the counters were checked, and the region's quirks seen in-game;
